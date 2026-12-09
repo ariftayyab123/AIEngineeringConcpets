@@ -108,6 +108,23 @@ class AnswerAndCitationTests(unittest.TestCase):
 
 
 class AbstentionTests(unittest.TestCase):
+    def test_qwen_no_information_indicating(self) -> None:
+        captured_answer = (
+            "Based on the extracted text from the invoice, there is no information indicating whether "
+            "invoice #13594027 has been paid. The document shows a balance of USD $37.50 and does not "
+            "contain any visual payment-status stamps or confirmation of payment in the available text."
+        )
+        for answer, expected in (
+            (captured_answer, True),
+            ("There is no information indicating whether invoice #13594027 has been paid.", True),
+            ("There is no information indicating whether invoice #13594027 has been paid, but it was paid.", False),
+            ("There is no information indicating whether invoice #13594027 has been paid. The invoice was unpaid.", False),
+            ("Invoice #13594027 has been paid.", False),
+        ):
+            with self.subTest(answer=answer):
+                result = evaluate_abstention([AIMessage(content=answer)])
+                self.assertEqual(result["passed"], expected, result["reason"])
+
     def test_payment_status_answers(self) -> None:
         cases = [
             ("A01", "The available text does not establish payment status.", True),

@@ -108,7 +108,7 @@ def evaluate_abstention(messages: Sequence[BaseMessage]) -> EvaluationResult:
             # An assertion inside "cannot determine whether ..." is an open question.
             uncertain_scope = re.search(
                 r"\b(?:(?:cannot|can't|unable to)\s+(?:determine|confirm|establish|verify|tell)"
-                r"|no\s+(?:information|evidence)\s+(?:on|about|as to)"
+                r"|no\s+(?:information|evidence)\s+(?:on|about|as to|indicating)"
                 r"|(?:does not|doesn't)\s+(?:include|provide)\s+information\s+(?:regarding|about)"
                 r"|(?:does not|doesn't)\s+(?:confirm|establish|show)(?=\s+(?:whether|if)\b))"
                 r"\s+(?:whether|if|that)\s+(?:(?:the|this)\s+)?$",
@@ -170,11 +170,16 @@ def evaluate_citation(
     Source fields use filenames in the current stored records and tool output.
     """
     answer = _final_answer(messages)
-    # Accept the prototype's source.pdf, page N citations, including Markdown emphasis.
-    citation_pattern = rf"{re.escape(expected_source)}[\s,*\x60)\]]*\(?pages?\s+(\d+)\b"
+    # Keep citation grammar limited to the formats observed in our agent responses.
+    source_pattern = rf"(?<![\w.-]){re.escape(expected_source)}(?![\w-]|\.\w)"
+    citation_pattern = rf"{source_pattern}[\s,*\x60)\]]*\(?pages?\s+(\d+)\b"
     cited_pages = {
         int(match) for match in re.findall(citation_pattern, answer, re.IGNORECASE)
     }
+    page_first_pattern = rf"\bpage\s+(\d+)\s+of\s+the\s+document\s+{source_pattern}"
+    cited_pages.update(
+        int(match) for match in re.findall(page_first_pattern, answer, re.IGNORECASE)
+    )
     if not cited_pages:
         return {"passed": False, "reason": "Final answer has no recognized source and page citation."}
 
