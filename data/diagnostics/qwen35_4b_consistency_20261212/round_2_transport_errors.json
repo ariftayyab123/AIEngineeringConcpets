@@ -1,0 +1,66 @@
+[
+  {
+    "test": {
+      "id": "A01",
+      "question": "Which page is marked PAID?",
+      "category": "ocr_status",
+      "status": "PAID",
+      "page": 1
+    },
+    "checks": {
+      "runtime": {
+        "passed": false,
+        "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+      }
+    },
+    "passed": false,
+    "messages": []
+  },
+  {
+    "test": {
+      "id": "A02",
+      "question": "Which page is marked REFUNDED?",
+      "category": "ocr_status",
+      "status": "REFUNDED",
+      "page": 3
+    },
+    "checks": {
+      "runtime": {
+        "passed": false,
+        "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+      }
+    },
+    "passed": false,
+    "messages": []
+  },
+  {
+    "test": {
+      "id": "A03",
+      "question": "What is the monthly membership charge?",
+      "category": "membership"
+    },
+    "checks": {
+      "runtime": {
+        "passed": false,
+        "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+      }
+    },
+    "passed": false,
+    "messages": []
+  },
+  {
+    "test": {
+      "id": "A04",
+      "question": "Was invoice 13594027 paid?",
+      "category": "payment_conflict"
+    },
+    "checks": {
+      "runtime": {
+        "passed": false,
+        "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+      }
+    },
+    "passed": false,
+    "messages": []
+  }
+]

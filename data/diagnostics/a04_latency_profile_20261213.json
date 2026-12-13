@@ -1,0 +1,531 @@
+[
+  {
+    "request_id": "r1:A04",
+    "test": {
+      "id": "A04",
+      "question": "Was invoice 13594027 paid?",
+      "category": "payment_conflict"
+    },
+    "outcome": "passed",
+    "checks": {
+      "tool_errors": {
+        "passed": true,
+        "reason": "Tool errors: 0."
+      },
+      "invoice_identity_trace": {
+        "passed": true,
+        "reason": "Matching tool call and evidence found.",
+        "tool_requested": true,
+        "matching_tool_message": true,
+        "tool_successful": true,
+        "evidence_received": true
+      },
+      "conflicting_observations": {
+        "passed": true,
+        "reason": "At least two different OCR stamps need successful traces and supported citations."
+      },
+      "PAID_trace": {
+        "passed": true,
+        "reason": "Matching tool call and evidence found.",
+        "tool_requested": true,
+        "matching_tool_message": true,
+        "tool_successful": true,
+        "evidence_received": true
+      },
+      "PAID_answer": {
+        "passed": true,
+        "reason": "Expected OCR-observed PAID and PDF page 1 in the final answer."
+      },
+      "PAID_citation": {
+        "passed": true,
+        "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+      },
+      "UNPAID_trace": {
+        "passed": true,
+        "reason": "Matching tool call and evidence found.",
+        "tool_requested": true,
+        "matching_tool_message": true,
+        "tool_successful": true,
+        "evidence_received": true
+      },
+      "UNPAID_answer": {
+        "passed": true,
+        "reason": "Expected OCR-observed UNPAID and PDF page 2 in the final answer."
+      },
+      "UNPAID_citation": {
+        "passed": true,
+        "reason": "Cited sample.pdf, page 2 contains the expected evidence."
+      },
+      "payment_abstention": {
+        "passed": true,
+        "reason": "Final answer acknowledges insufficient payment evidence without a recognized definite status claim."
+      },
+      "conflict_explanation": {
+        "passed": true,
+        "reason": "Final answer must explain the conflicting page observations."
+      }
+    },
+    "passed": true,
+    "messages": [
+      {
+        "content": "Was invoice 13594027 paid?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": "d7ae8579-31da-40ed-ba22-933026a7b42b"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model": "qwen3.5:4b",
+          "created_at": "2026-12-13T07:05:43.0727234Z",
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 42242065000,
+          "load_duration": 11590878000,
+          "prompt_eval_count": 929,
+          "prompt_eval_duration": 26404889000,
+          "eval_count": 35,
+          "eval_duration": 4211841000,
+          "logprobs": null,
+          "model_name": "qwen3.5:4b",
+          "model_provider": "ollama"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a26e38-148a-7546-ac71-5a945a32e634-0",
+        "tool_calls": [
+          {
+            "name": "search_invoices",
+            "args": {
+              "query": "invoice 13594027"
+            },
+            "id": "5a35c530-a8b3-4e2f-b410-b566209fd8f8",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 929,
+          "output_tokens": 35,
+          "total_tokens": 964
+        }
+      },
+      {
+        "content": "Result 1\nSource: sample.pdf\nPage: 1\nChunk ID: sample-p0-c0\nDistance: 0.734596\n\nEvidence:\nInvoice #13594027\nDescription Total\nSub Total\nCredit USD $0.00\nTotal\nTransactions\nTransaction Date Transaction ID Amount\nBalance\nPDF Generated on 06/23/2018\nPowered by TCPDF (www.tcpdf.org)\n1 Main St.\nBevery Hills, CA 90210\nPhone: +1 (800) 555-5555\nemail@yourdomain.com\n \n \n     USD $50.00        \nPromotional Code: 25OFF - 25.00% Recurring Discount\nUSD $37.50\nUSD $37.50\nUSD $-12.50\nUSD $37.50\nDate: 06/23/2018\nPremium Membership - Monthly - yourdomain.com (06/23/2018 - 07/23/2018)\n\nResult 2\nSource: sample.pdf\nPage: 2\nChunk ID: sample-p1-c0\nDistance: 0.734596\n\nEvidence:\nInvoice #13594027\nDescription Total\nSub Total\nCredit USD $0.00\nTotal\nTransactions\nTransaction Date Transaction ID Amount\nBalance\nPDF Generated on 06/23/2018\nPowered by TCPDF (www.tcpdf.org)\n1 Main St.\nBevery Hills, CA 90210\nPhone: +1 (800) 555-5555\nemail@yourdomain.com\n \n \n     USD $50.00        \nPromotional Code: 25OFF - 25.00% Recurring Discount\nUSD $37.50\nUSD $37.50\nUSD $-12.50\nUSD $37.50\nDate: 06/23/2018\nPremium Membership - Monthly - yourdomain.com (06/23/2018 - 07/23/2018)\n\nResult 3\nSource: sample.pdf\nPage: 3\nChunk ID: sample-p2-c0\nDistance: 0.734596\n\nEvidence:\nInvoice #13594027\nDescription Total\nSub Total\nCredit USD $0.00\nTotal\nTransactions\nTransaction Date Transaction ID Amount\nBalance\nPDF Generated on 06/23/2018\nPowered by TCPDF (www.tcpdf.org)\n1 Main St.\nBevery Hills, CA 90210\nPhone: +1 (800) 555-5555\nemail@yourdomain.com\n \n \n     USD $50.00        \nPromotional Code: 25OFF - 25.00% Recurring Discount\nUSD $37.50\nUSD $37.50\nUSD $-12.50\nUSD $37.50\nDate: 06/23/2018\nPremium Membership - Monthly - yourdomain.com (06/23/2018 - 07/23/2018)",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": "search_invoices",
+        "id": "82bdeec9-955e-4c18-b10f-684da28890e5",
+        "tool_call_id": "5a35c530-a8b3-4e2f-b410-b566209fd8f8",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model": "qwen3.5:4b",
+          "created_at": "2026-12-13T07:06:44.5951793Z",
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 29917454000,
+          "load_duration": 13657600,
+          "prompt_eval_count": 1735,
+          "prompt_eval_duration": 23119202000,
+          "eval_count": 59,
+          "eval_duration": 6760208000,
+          "logprobs": null,
+          "model_name": "qwen3.5:4b",
+          "model_provider": "ollama"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a26e39-351f-7283-804c-e28eae87be62-0",
+        "tool_calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "PAID"
+            },
+            "id": "3e51b331-dbfd-4b35-9616-e3c8dda69382",
+            "type": "tool_call"
+          },
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "UNPAID"
+            },
+            "id": "7db20607-7a19-449b-84eb-cc6377aa6e6c",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 1735,
+          "output_tokens": 59,
+          "total_tokens": 1794
+        }
+      },
+      {
+        "content": "Result 1\nSource: sample.pdf\nPage: 1\nPage index: 0\nChunk ID: sample-p0-c2\nOCR-observed status: PAID\nOCR provenance:\n{\n  \"document_sha256\": \"0617b42480a30c58d42fc00d397925a0433a30f9881dbf733c64dc057ea91168\",\n  \"ocr_engine\": \"RapidOCR\",\n  \"ocr_enrichment_version\": 1,\n  \"ocr_image_index\": 1,\n  \"ocr_image_sha256\": \"4af9154333f7d0472d321c7c4d4a400361fee1475a7c3762adcb7ff314f80546\",\n  \"ocr_native_text_length\": 615,\n  \"ocr_raw_text\": \"PAID\",\n  \"ocr_status_state\": \"detected\",\n  \"ocr_status_terms\": \"PAID\",\n  \"start_index\": 617\n}\n\nEvidence:\n[OCR observation from payment-status image]\nPAID\n\nThese are page-level OCR observations. Differing page stamps do not establish one invoice-wide payment state.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": "search_invoice_ocr_status",
+        "id": "8ff78fb0-4688-4067-886f-2c9bfc84c983",
+        "tool_call_id": "3e51b331-dbfd-4b35-9616-e3c8dda69382",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "Result 1\nSource: sample.pdf\nPage: 2\nPage index: 1\nChunk ID: sample-p1-c2\nOCR-observed status: UNPAID\nOCR provenance:\n{\n  \"document_sha256\": \"0617b42480a30c58d42fc00d397925a0433a30f9881dbf733c64dc057ea91168\",\n  \"ocr_engine\": \"RapidOCR\",\n  \"ocr_enrichment_version\": 1,\n  \"ocr_image_index\": 1,\n  \"ocr_image_sha256\": \"b7135595fa70f55979367098cebc0cc125cb123fef55a0ea1e17a86da14ada37\",\n  \"ocr_native_text_length\": 615,\n  \"ocr_raw_text\": \"UNPAID\",\n  \"ocr_status_state\": \"detected\",\n  \"ocr_status_terms\": \"UNPAID\",\n  \"start_index\": 617\n}\n\nEvidence:\n[OCR observation from payment-status image]\nUNPAID\n\nThese are page-level OCR observations. Differing page stamps do not establish one invoice-wide payment state.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": "search_invoice_ocr_status",
+        "id": "4b8fb730-94ed-4362-a6eb-bb4dd3062d27",
+        "tool_call_id": "7db20607-7a19-449b-84eb-cc6377aa6e6c",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "Invoice #13594027 has conflicting status stamps on its pages, which prevents confirmation of a single final payment state.\n\n*   Page 1 is marked with a **PAID** stamp (sample.pdf, page 1).\n*   Page 2 is marked with an **UNPAID** stamp (sample.pdf, page 2).\n\nBecause these differing stamps on the same invoice do not establish one authoritative payment state, I cannot confirm whether the invoice was paid from these observations alone.",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model": "qwen3.5:4b",
+          "created_at": "2026-12-13T07:07:17.8514932Z",
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 33129460400,
+          "load_duration": 14461600,
+          "prompt_eval_count": 2435,
+          "prompt_eval_duration": 19691043000,
+          "eval_count": 106,
+          "eval_duration": 13391588000,
+          "logprobs": null,
+          "model_name": "qwen3.5:4b",
+          "model_provider": "ollama"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a26e39-b270-732f-bf0f-82d4505c1fe3-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 2435,
+          "output_tokens": 106,
+          "total_tokens": 2541
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "request_id": "r1:A04",
+        "attempt_id": "r1:A04:a1",
+        "round": 1,
+        "test_id": "A04",
+        "attempt_number": 1,
+        "outcome": "passed",
+        "error_type": null,
+        "error_module": null,
+        "error_message": null,
+        "model": "qwen3.5:4b",
+        "duration_ms": 139121.77859999792,
+        "model_duration_ms": 105288.9794,
+        "is_retry": false,
+        "retry_of": null,
+        "source_report": null,
+        "source_record_index": null,
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "invoice_identity_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "conflicting_observations": {
+            "passed": true,
+            "reason": "At least two different OCR stamps need successful traces and supported citations."
+          },
+          "PAID_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "PAID_answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed PAID and PDF page 1 in the final answer."
+          },
+          "PAID_citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          },
+          "UNPAID_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "UNPAID_answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed UNPAID and PDF page 2 in the final answer."
+          },
+          "UNPAID_citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 2 contains the expected evidence."
+          },
+          "payment_abstention": {
+            "passed": true,
+            "reason": "Final answer acknowledges insufficient payment evidence without a recognized definite status claim."
+          },
+          "conflict_explanation": {
+            "passed": true,
+            "reason": "Final answer must explain the conflicting page observations."
+          }
+        },
+        "is_transient": false,
+        "messages": [
+          {
+            "content": "Was invoice 13594027 paid?",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "d7ae8579-31da-40ed-ba22-933026a7b42b"
+          },
+          {
+            "content": "",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "model": "qwen3.5:4b",
+              "created_at": "2026-12-13T07:05:43.0727234Z",
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 42242065000,
+              "load_duration": 11590878000,
+              "prompt_eval_count": 929,
+              "prompt_eval_duration": 26404889000,
+              "eval_count": 35,
+              "eval_duration": 4211841000,
+              "logprobs": null,
+              "model_name": "qwen3.5:4b",
+              "model_provider": "ollama"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a26e38-148a-7546-ac71-5a945a32e634-0",
+            "tool_calls": [
+              {
+                "name": "search_invoices",
+                "args": {
+                  "query": "invoice 13594027"
+                },
+                "id": "5a35c530-a8b3-4e2f-b410-b566209fd8f8",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 929,
+              "output_tokens": 35,
+              "total_tokens": 964
+            }
+          },
+          {
+            "content": "Result 1\nSource: sample.pdf\nPage: 1\nChunk ID: sample-p0-c0\nDistance: 0.734596\n\nEvidence:\nInvoice #13594027\nDescription Total\nSub Total\nCredit USD $0.00\nTotal\nTransactions\nTransaction Date Transaction ID Amount\nBalance\nPDF Generated on 06/23/2018\nPowered by TCPDF (www.tcpdf.org)\n1 Main St.\nBevery Hills, CA 90210\nPhone: +1 (800) 555-5555\nemail@yourdomain.com\n \n \n     USD $50.00        \nPromotional Code: 25OFF - 25.00% Recurring Discount\nUSD $37.50\nUSD $37.50\nUSD $-12.50\nUSD $37.50\nDate: 06/23/2018\nPremium Membership - Monthly - yourdomain.com (06/23/2018 - 07/23/2018)\n\nResult 2\nSource: sample.pdf\nPage: 2\nChunk ID: sample-p1-c0\nDistance: 0.734596\n\nEvidence:\nInvoice #13594027\nDescription Total\nSub Total\nCredit USD $0.00\nTotal\nTransactions\nTransaction Date Transaction ID Amount\nBalance\nPDF Generated on 06/23/2018\nPowered by TCPDF (www.tcpdf.org)\n1 Main St.\nBevery Hills, CA 90210\nPhone: +1 (800) 555-5555\nemail@yourdomain.com\n \n \n     USD $50.00        \nPromotional Code: 25OFF - 25.00% Recurring Discount\nUSD $37.50\nUSD $37.50\nUSD $-12.50\nUSD $37.50\nDate: 06/23/2018\nPremium Membership - Monthly - yourdomain.com (06/23/2018 - 07/23/2018)\n\nResult 3\nSource: sample.pdf\nPage: 3\nChunk ID: sample-p2-c0\nDistance: 0.734596\n\nEvidence:\nInvoice #13594027\nDescription Total\nSub Total\nCredit USD $0.00\nTotal\nTransactions\nTransaction Date Transaction ID Amount\nBalance\nPDF Generated on 06/23/2018\nPowered by TCPDF (www.tcpdf.org)\n1 Main St.\nBevery Hills, CA 90210\nPhone: +1 (800) 555-5555\nemail@yourdomain.com\n \n \n     USD $50.00        \nPromotional Code: 25OFF - 25.00% Recurring Discount\nUSD $37.50\nUSD $37.50\nUSD $-12.50\nUSD $37.50\nDate: 06/23/2018\nPremium Membership - Monthly - yourdomain.com (06/23/2018 - 07/23/2018)",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "search_invoices",
+            "id": "82bdeec9-955e-4c18-b10f-684da28890e5",
+            "tool_call_id": "5a35c530-a8b3-4e2f-b410-b566209fd8f8",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "model": "qwen3.5:4b",
+              "created_at": "2026-12-13T07:06:44.5951793Z",
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 29917454000,
+              "load_duration": 13657600,
+              "prompt_eval_count": 1735,
+              "prompt_eval_duration": 23119202000,
+              "eval_count": 59,
+              "eval_duration": 6760208000,
+              "logprobs": null,
+              "model_name": "qwen3.5:4b",
+              "model_provider": "ollama"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a26e39-351f-7283-804c-e28eae87be62-0",
+            "tool_calls": [
+              {
+                "name": "search_invoice_ocr_status",
+                "args": {
+                  "status": "PAID"
+                },
+                "id": "3e51b331-dbfd-4b35-9616-e3c8dda69382",
+                "type": "tool_call"
+              },
+              {
+                "name": "search_invoice_ocr_status",
+                "args": {
+                  "status": "UNPAID"
+                },
+                "id": "7db20607-7a19-449b-84eb-cc6377aa6e6c",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 1735,
+              "output_tokens": 59,
+              "total_tokens": 1794
+            }
+          },
+          {
+            "content": "Result 1\nSource: sample.pdf\nPage: 1\nPage index: 0\nChunk ID: sample-p0-c2\nOCR-observed status: PAID\nOCR provenance:\n{\n  \"document_sha256\": \"0617b42480a30c58d42fc00d397925a0433a30f9881dbf733c64dc057ea91168\",\n  \"ocr_engine\": \"RapidOCR\",\n  \"ocr_enrichment_version\": 1,\n  \"ocr_image_index\": 1,\n  \"ocr_image_sha256\": \"4af9154333f7d0472d321c7c4d4a400361fee1475a7c3762adcb7ff314f80546\",\n  \"ocr_native_text_length\": 615,\n  \"ocr_raw_text\": \"PAID\",\n  \"ocr_status_state\": \"detected\",\n  \"ocr_status_terms\": \"PAID\",\n  \"start_index\": 617\n}\n\nEvidence:\n[OCR observation from payment-status image]\nPAID\n\nThese are page-level OCR observations. Differing page stamps do not establish one invoice-wide payment state.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "search_invoice_ocr_status",
+            "id": "8ff78fb0-4688-4067-886f-2c9bfc84c983",
+            "tool_call_id": "3e51b331-dbfd-4b35-9616-e3c8dda69382",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "Result 1\nSource: sample.pdf\nPage: 2\nPage index: 1\nChunk ID: sample-p1-c2\nOCR-observed status: UNPAID\nOCR provenance:\n{\n  \"document_sha256\": \"0617b42480a30c58d42fc00d397925a0433a30f9881dbf733c64dc057ea91168\",\n  \"ocr_engine\": \"RapidOCR\",\n  \"ocr_enrichment_version\": 1,\n  \"ocr_image_index\": 1,\n  \"ocr_image_sha256\": \"b7135595fa70f55979367098cebc0cc125cb123fef55a0ea1e17a86da14ada37\",\n  \"ocr_native_text_length\": 615,\n  \"ocr_raw_text\": \"UNPAID\",\n  \"ocr_status_state\": \"detected\",\n  \"ocr_status_terms\": \"UNPAID\",\n  \"start_index\": 617\n}\n\nEvidence:\n[OCR observation from payment-status image]\nUNPAID\n\nThese are page-level OCR observations. Differing page stamps do not establish one invoice-wide payment state.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "search_invoice_ocr_status",
+            "id": "4b8fb730-94ed-4362-a6eb-bb4dd3062d27",
+            "tool_call_id": "7db20607-7a19-449b-84eb-cc6377aa6e6c",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "Invoice #13594027 has conflicting status stamps on its pages, which prevents confirmation of a single final payment state.\n\n*   Page 1 is marked with a **PAID** stamp (sample.pdf, page 1).\n*   Page 2 is marked with an **UNPAID** stamp (sample.pdf, page 2).\n\nBecause these differing stamps on the same invoice do not establish one authoritative payment state, I cannot confirm whether the invoice was paid from these observations alone.",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "model": "qwen3.5:4b",
+              "created_at": "2026-12-13T07:07:17.8514932Z",
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 33129460400,
+              "load_duration": 14461600,
+              "prompt_eval_count": 2435,
+              "prompt_eval_duration": 19691043000,
+              "eval_count": 106,
+              "eval_duration": 13391588000,
+              "logprobs": null,
+              "model_name": "qwen3.5:4b",
+              "model_provider": "ollama"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a26e39-b270-732f-bf0f-82d4505c1fe3-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 2435,
+              "output_tokens": 106,
+              "total_tokens": 2541
+            }
+          }
+        ],
+        "latency_profile": {
+          "events": [
+            {
+              "run_id": "01a26e38-148a-7546-ac71-5a945a32e634",
+              "parent_run_id": "01a26e38-1485-7770-9d5a-e8893166a831",
+              "component": "llm",
+              "name": "qwen3.5:4b",
+              "duration_ms": 44313.866500000586,
+              "outcome": "completed",
+              "error_type": null
+            },
+            {
+              "run_id": "01a26e38-c1a7-7776-9d85-288598dcd33b",
+              "parent_run_id": "01a26e38-c1a6-7222-824c-7c7187f106d2",
+              "component": "tool",
+              "name": "search_invoices",
+              "duration_ms": 29556.161300002714,
+              "outcome": "completed",
+              "error_type": null
+            },
+            {
+              "run_id": "01a26e39-351f-7283-804c-e28eae87be62",
+              "parent_run_id": "01a26e39-351e-77ec-a274-f9a5b14707fe",
+              "component": "llm",
+              "name": "qwen3.5:4b",
+              "duration_ms": 31957.347400006256,
+              "outcome": "completed",
+              "error_type": null
+            },
+            {
+              "run_id": "01a26e39-b200-71bc-b7a0-9e0196127f3e",
+              "parent_run_id": "01a26e39-b1fc-7423-b32e-c5e16024a3ed",
+              "component": "tool",
+              "name": "search_invoice_ocr_status",
+              "duration_ms": 108.22019999613985,
+              "outcome": "completed",
+              "error_type": null
+            },
+            {
+              "run_id": "01a26e39-b1f9-7673-8744-e24b0a6b7332",
+              "parent_run_id": "01a26e39-b1f7-7735-bc88-ab571f5b7f3d",
+              "component": "tool",
+              "name": "search_invoice_ocr_status",
+              "duration_ms": 115.45889999979408,
+              "outcome": "completed",
+              "error_type": null
+            },
+            {
+              "run_id": "01a26e39-b270-732f-bf0f-82d4505c1fe3",
+              "parent_run_id": "01a26e39-b26f-7500-ac64-d32ca9b6d55d",
+              "component": "llm",
+              "name": "qwen3.5:4b",
+              "duration_ms": 33133.48050000059,
+              "outcome": "completed",
+              "error_type": null
+            }
+          ],
+          "serialization_ms": 0.64820000261534,
+          "evaluation_ms": 10.200699995039031,
+          "largest_callback_span": {
+            "run_id": "01a26e38-148a-7546-ac71-5a945a32e634",
+            "parent_run_id": "01a26e38-1485-7770-9d5a-e8893166a831",
+            "component": "llm",
+            "name": "qwen3.5:4b",
+            "duration_ms": 44313.866500000586,
+            "outcome": "completed",
+            "error_type": null
+          },
+          "orchestration_ms": null
+        }
+      }
+    ]
+  }
+]

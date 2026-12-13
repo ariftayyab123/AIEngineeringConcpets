@@ -1,11 +1,16 @@
 import argparse
+from copy import deepcopy
 from functools import cache
 from math import isfinite
 from numbers import Real
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
+from chromadb import Collection
+from chromadb.api.types import QueryResult, Where
 from langchain_huggingface import HuggingFaceEmbeddings
+from langsmith import traceable
 
+from embeddings.embed_pdf_chunks import ChunkMetadata
 from embeddings.embedding_experiment import MODEL_NAME, VECTOR_DIMENSIONS
 from vectorstore.chroma_experiment import open_invoice_collection
 
@@ -19,35 +24,62 @@ class InvoiceChunk(TypedDict):
     source: str
     page: int
     distance: float
+    metadata: NotRequired[ChunkMetadata]
 
 
 @cache
+@traceable(name="embedding-initialization", run_type="chain", process_outputs=lambda _: {})
 def _embedding_model() -> HuggingFaceEmbeddings:
     return HuggingFaceEmbeddings(model_name=MODEL_NAME, model_kwargs={"device": "cpu"})
 
 
-def search_invoice_chunks(question: str, limit: int = 3) -> list[InvoiceChunk]:
-    """Return ranked invoice chunks with their source metadata and distances."""
+@traceable(name="query-embedding", run_type="chain", process_inputs=lambda _: {}, process_outputs=lambda _: {})
+def _embed_query(model: HuggingFaceEmbeddings, question: str) -> list[float]:
+    return model.embed_query(question)
+
+
+@traceable(name="chromadb-lookup", run_type="chain", process_inputs=lambda _: {}, process_outputs=lambda _: {})
+def _query_collection(collection: Collection, vector: list[float], limit: int, *, where: Where | None = None):
+    filters = {"where": where} if where is not None else {}
+    return collection.query(
+        query_embeddings=[vector],
+        n_results=limit,
+        include=["documents", "metadatas", "distances"],
+        **filters,
+    )
+
+
+def _query_vector(question: str) -> list[float]:
+    vector = _embed_query(_embedding_model(), question)
+    if len(vector) != VECTOR_DIMENSIONS or not all(map(isfinite, vector)):
+        raise ValueError(f"Expected a query vector with {VECTOR_DIMENSIONS} finite values.")
+    return vector
+
+
+def search_invoice_chunks(
+    question: str,
+    limit: int = 3,
+    *,
+    collection: Collection | None = None,
+) -> list[InvoiceChunk]:
+    """Return ranked chunks; the agent's default remains the native-text collection."""
     question = question.strip()
     if not question:
         raise ValueError("Question must contain text.")
     if type(limit) is not int or limit < 1:
         raise ValueError("Limit must be a positive integer.")
 
-    collection = open_invoice_collection()
+    if collection is None:
+        collection = open_invoice_collection()
     count = collection.count()
     if count == 0:
         return []
 
-    query_vector = _embedding_model().embed_query(question)
-    if len(query_vector) != VECTOR_DIMENSIONS or not all(map(isfinite, query_vector)):
-        raise ValueError(f"Expected a query vector with {VECTOR_DIMENSIONS} finite values.")
+    results = _query_collection(collection, _query_vector(question), min(limit, count))
+    return _parse_chunks(results)
 
-    results = collection.query(
-        query_embeddings=[query_vector],
-        n_results=min(limit, count),
-        include=["documents", "metadatas", "distances"],
-    )
+
+def _parse_chunks(results: QueryResult) -> list[InvoiceChunk]:
     ids = results["ids"]
     if not ids or not ids[0]:
         return []
@@ -71,7 +103,10 @@ def search_invoice_chunks(question: str, limit: int = 3) -> list[InvoiceChunk]:
         if isinstance(distance, bool) or not isinstance(distance, Real) or not isfinite(distance):
             raise ValueError(f"Record {record_id} has a distance that is not a finite number.")
         chunks.append(
-            {"id": record_id, "text": text, "source": source, "page": page, "distance": distance}
+            {
+                "id": record_id, "text": text, "source": source, "page": page,
+                "distance": distance, "metadata": deepcopy(chunk_metadata),
+            }
         )
     return chunks
 
@@ -87,7 +122,7 @@ def main() -> None:
     count = collection.count()
     for question in questions:
         try:
-            chunks = search_invoice_chunks(question)
+            chunks = search_invoice_chunks(question, collection=collection)
         except ValueError as error:
             raise SystemExit(str(error)) from error
         print(f"Question: {question}")

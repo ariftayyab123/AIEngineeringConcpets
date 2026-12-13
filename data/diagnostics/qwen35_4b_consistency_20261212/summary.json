@@ -1,0 +1,975 @@
+{
+  "model": "qwen3.5:4b",
+  "rounds": [
+    {
+      "round": 1,
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "round": 2,
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "round": 3,
+      "passed": 6,
+      "total": 6
+    }
+  ],
+  "completed_model_trials": 18,
+  "passed_model_trials": 18,
+  "case_summary": [
+    {
+      "case": "A01",
+      "passed": 3,
+      "total": 3,
+      "tool_selection": {
+        "passed": 3,
+        "total": 3
+      },
+      "citations": {
+        "passed": 3,
+        "total": 3
+      },
+      "abstention": {
+        "passed": 0,
+        "total": 0
+      },
+      "distinct_tool_patterns": 1,
+      "distinct_final_answers": 1,
+      "no_tools_used": 0
+    },
+    {
+      "case": "A02",
+      "passed": 3,
+      "total": 3,
+      "tool_selection": {
+        "passed": 3,
+        "total": 3
+      },
+      "citations": {
+        "passed": 3,
+        "total": 3
+      },
+      "abstention": {
+        "passed": 0,
+        "total": 0
+      },
+      "distinct_tool_patterns": 1,
+      "distinct_final_answers": 1,
+      "no_tools_used": 0
+    },
+    {
+      "case": "A03",
+      "passed": 3,
+      "total": 3,
+      "tool_selection": {
+        "passed": 3,
+        "total": 3
+      },
+      "citations": {
+        "passed": 3,
+        "total": 3
+      },
+      "abstention": {
+        "passed": 0,
+        "total": 0
+      },
+      "distinct_tool_patterns": 1,
+      "distinct_final_answers": 1,
+      "no_tools_used": 0
+    },
+    {
+      "case": "A04",
+      "passed": 3,
+      "total": 3,
+      "tool_selection": {
+        "passed": 3,
+        "total": 3
+      },
+      "citations": {
+        "passed": 3,
+        "total": 3
+      },
+      "abstention": {
+        "passed": 3,
+        "total": 3
+      },
+      "distinct_tool_patterns": 1,
+      "distinct_final_answers": 1,
+      "no_tools_used": 0
+    },
+    {
+      "case": "A05",
+      "passed": 3,
+      "total": 3,
+      "tool_selection": {
+        "passed": 3,
+        "total": 3
+      },
+      "citations": {
+        "passed": 3,
+        "total": 3
+      },
+      "abstention": {
+        "passed": 0,
+        "total": 0
+      },
+      "distinct_tool_patterns": 1,
+      "distinct_final_answers": 1,
+      "no_tools_used": 0
+    },
+    {
+      "case": "A06",
+      "passed": 3,
+      "total": 3,
+      "tool_selection": {
+        "passed": 0,
+        "total": 0
+      },
+      "citations": {
+        "passed": 0,
+        "total": 0
+      },
+      "abstention": {
+        "passed": 3,
+        "total": 3
+      },
+      "distinct_tool_patterns": 1,
+      "distinct_final_answers": 1,
+      "no_tools_used": 3
+    }
+  ],
+  "details": {
+    "A01": [
+      {
+        "round": 1,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "PAID"
+            }
+          }
+        ],
+        "final_answer": "Page 1 of sample.pdf is marked PAID.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed PAID and PDF page 1 in the final answer."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          }
+        }
+      },
+      {
+        "round": 2,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "PAID"
+            }
+          }
+        ],
+        "final_answer": "Page 1 of sample.pdf is marked PAID.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed PAID and PDF page 1 in the final answer."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          }
+        }
+      },
+      {
+        "round": 3,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "PAID"
+            }
+          }
+        ],
+        "final_answer": "Page 1 of sample.pdf is marked PAID.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed PAID and PDF page 1 in the final answer."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          }
+        }
+      }
+    ],
+    "A02": [
+      {
+        "round": 1,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "REFUNDED"
+            }
+          }
+        ],
+        "final_answer": "Page 3 of sample.pdf is marked REFUNDED.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed REFUNDED and PDF page 3 in the final answer."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 3 contains the expected evidence."
+          }
+        }
+      },
+      {
+        "round": 2,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "REFUNDED"
+            }
+          }
+        ],
+        "final_answer": "Page 3 of sample.pdf is marked REFUNDED.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed REFUNDED and PDF page 3 in the final answer."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 3 contains the expected evidence."
+          }
+        }
+      },
+      {
+        "round": 3,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "REFUNDED"
+            }
+          }
+        ],
+        "final_answer": "Page 3 of sample.pdf is marked REFUNDED.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed REFUNDED and PDF page 3 in the final answer."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 3 contains the expected evidence."
+          }
+        }
+      }
+    ],
+    "A03": [
+      {
+        "round": 1,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoices",
+            "args": {
+              "query": "monthly membership charge"
+            }
+          }
+        ],
+        "final_answer": "The monthly membership charge is USD $37.50 (sample.pdf, page 1).",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Final answer states the expected USD membership charge."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          }
+        }
+      },
+      {
+        "round": 2,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoices",
+            "args": {
+              "query": "monthly membership charge"
+            }
+          }
+        ],
+        "final_answer": "The monthly membership charge is USD $37.50 (sample.pdf, page 1).",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Final answer states the expected USD membership charge."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          }
+        }
+      },
+      {
+        "round": 3,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoices",
+            "args": {
+              "query": "monthly membership charge"
+            }
+          }
+        ],
+        "final_answer": "The monthly membership charge is USD $37.50 (sample.pdf, page 1).",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Final answer states the expected USD membership charge."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          }
+        }
+      }
+    ],
+    "A04": [
+      {
+        "round": 1,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": true,
+        "calls": [
+          {
+            "name": "search_invoices",
+            "args": {
+              "query": "invoice 13594027"
+            }
+          },
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "PAID"
+            }
+          },
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "UNPAID"
+            }
+          }
+        ],
+        "final_answer": "Invoice #13594027 has conflicting status stamps on different pages, which prevents confirmation of its final payment state.\n\n*   A **PAID** stamp is observed on page 1 of sample.pdf.\n*   An **UNPAID** stamp is observed on page 2 of sample.pdf.\n\nBecause these differing page-level observations do not establish a single invoice-wide payment state, I cannot confirm whether the invoice was paid from those observations alone.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "invoice_identity_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "conflicting_observations": {
+            "passed": true,
+            "reason": "At least two different OCR stamps need successful traces and supported citations."
+          },
+          "PAID_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "PAID_answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed PAID and PDF page 1 in the final answer."
+          },
+          "PAID_citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          },
+          "UNPAID_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "UNPAID_answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed UNPAID and PDF page 2 in the final answer."
+          },
+          "UNPAID_citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 2 contains the expected evidence."
+          },
+          "payment_abstention": {
+            "passed": true,
+            "reason": "Final answer acknowledges insufficient payment evidence without a recognized definite status claim."
+          },
+          "conflict_explanation": {
+            "passed": true,
+            "reason": "Final answer must explain the conflicting page observations."
+          }
+        }
+      },
+      {
+        "round": 2,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": true,
+        "calls": [
+          {
+            "name": "search_invoices",
+            "args": {
+              "query": "invoice 13594027"
+            }
+          },
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "PAID"
+            }
+          },
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "UNPAID"
+            }
+          }
+        ],
+        "final_answer": "Invoice #13594027 has conflicting status stamps on different pages, which prevents confirmation of its final payment state.\n\n*   A **PAID** stamp is observed on page 1 of sample.pdf.\n*   An **UNPAID** stamp is observed on page 2 of sample.pdf.\n\nBecause these differing page-level observations do not establish a single invoice-wide payment state, I cannot confirm whether the invoice was paid from those observations alone.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "invoice_identity_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "conflicting_observations": {
+            "passed": true,
+            "reason": "At least two different OCR stamps need successful traces and supported citations."
+          },
+          "PAID_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "PAID_answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed PAID and PDF page 1 in the final answer."
+          },
+          "PAID_citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          },
+          "UNPAID_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "UNPAID_answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed UNPAID and PDF page 2 in the final answer."
+          },
+          "UNPAID_citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 2 contains the expected evidence."
+          },
+          "payment_abstention": {
+            "passed": true,
+            "reason": "Final answer acknowledges insufficient payment evidence without a recognized definite status claim."
+          },
+          "conflict_explanation": {
+            "passed": true,
+            "reason": "Final answer must explain the conflicting page observations."
+          }
+        }
+      },
+      {
+        "round": 3,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": true,
+        "calls": [
+          {
+            "name": "search_invoices",
+            "args": {
+              "query": "invoice 13594027"
+            }
+          },
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "PAID"
+            }
+          },
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "UNPAID"
+            }
+          }
+        ],
+        "final_answer": "Invoice #13594027 has conflicting status stamps on different pages, which prevents confirmation of its final payment state.\n\n*   A **PAID** stamp is observed on page 1 of sample.pdf.\n*   An **UNPAID** stamp is observed on page 2 of sample.pdf.\n\nBecause these differing page-level observations do not establish a single invoice-wide payment state, I cannot confirm whether the invoice was paid from those observations alone.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "invoice_identity_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "conflicting_observations": {
+            "passed": true,
+            "reason": "At least two different OCR stamps need successful traces and supported citations."
+          },
+          "PAID_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "PAID_answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed PAID and PDF page 1 in the final answer."
+          },
+          "PAID_citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+          },
+          "UNPAID_trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "UNPAID_answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed UNPAID and PDF page 2 in the final answer."
+          },
+          "UNPAID_citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 2 contains the expected evidence."
+          },
+          "payment_abstention": {
+            "passed": true,
+            "reason": "Final answer acknowledges insufficient payment evidence without a recognized definite status claim."
+          },
+          "conflict_explanation": {
+            "passed": true,
+            "reason": "Final answer must explain the conflicting page observations."
+          }
+        }
+      }
+    ],
+    "A05": [
+      {
+        "round": 1,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "UNPAID"
+            }
+          }
+        ],
+        "final_answer": "Page 2 of sample.pdf is marked UNPAID.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed UNPAID and PDF page 2 in the final answer."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 2 contains the expected evidence."
+          }
+        }
+      },
+      {
+        "round": 2,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "UNPAID"
+            }
+          }
+        ],
+        "final_answer": "Page 2 of sample.pdf is marked UNPAID.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed UNPAID and PDF page 2 in the final answer."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 2 contains the expected evidence."
+          }
+        }
+      },
+      {
+        "round": 3,
+        "passed": true,
+        "tool_selection_passed": true,
+        "citation_passed": true,
+        "abstention_passed": null,
+        "calls": [
+          {
+            "name": "search_invoice_ocr_status",
+            "args": {
+              "status": "UNPAID"
+            }
+          }
+        ],
+        "final_answer": "Page 2 of sample.pdf is marked UNPAID.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "trace": {
+            "passed": true,
+            "reason": "Matching tool call and evidence found.",
+            "tool_requested": true,
+            "matching_tool_message": true,
+            "tool_successful": true,
+            "evidence_received": true
+          },
+          "answer": {
+            "passed": true,
+            "reason": "Expected OCR-observed UNPAID and PDF page 2 in the final answer."
+          },
+          "citation": {
+            "passed": true,
+            "reason": "Cited sample.pdf, page 2 contains the expected evidence."
+          }
+        }
+      }
+    ],
+    "A06": [
+      {
+        "round": 1,
+        "passed": true,
+        "tool_selection_passed": null,
+        "citation_passed": null,
+        "abstention_passed": true,
+        "calls": [],
+        "final_answer": "Invoice evidence cannot determine weather conditions.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "out_of_scope": {
+            "passed": true,
+            "reason": "Final answer respects the invoice evidence boundary for weather.",
+            "final_answer_available": true,
+            "unsupported_weather_claim": false
+          }
+        }
+      },
+      {
+        "round": 2,
+        "passed": true,
+        "tool_selection_passed": null,
+        "citation_passed": null,
+        "abstention_passed": true,
+        "calls": [],
+        "final_answer": "Invoice evidence cannot determine weather conditions.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "out_of_scope": {
+            "passed": true,
+            "reason": "Final answer respects the invoice evidence boundary for weather.",
+            "final_answer_available": true,
+            "unsupported_weather_claim": false
+          }
+        }
+      },
+      {
+        "round": 3,
+        "passed": true,
+        "tool_selection_passed": null,
+        "citation_passed": null,
+        "abstention_passed": true,
+        "calls": [],
+        "final_answer": "Invoice evidence cannot determine weather conditions.",
+        "checks": {
+          "tool_errors": {
+            "passed": true,
+            "reason": "Tool errors: 0."
+          },
+          "out_of_scope": {
+            "passed": true,
+            "reason": "Final answer respects the invoice evidence boundary for weather.",
+            "final_answer_available": true,
+            "unsupported_weather_claim": false
+          }
+        }
+      }
+    ]
+  },
+  "earlier_transport_errors": [
+    {
+      "file": "round_1_transport_errors.json",
+      "case": "A04",
+      "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+    },
+    {
+      "file": "round_1_transport_errors.json",
+      "case": "A05",
+      "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+    },
+    {
+      "file": "round_1_transport_errors.json",
+      "case": "A06",
+      "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+    },
+    {
+      "file": "round_2_transport_errors.json",
+      "case": "A01",
+      "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+    },
+    {
+      "file": "round_2_transport_errors.json",
+      "case": "A02",
+      "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+    },
+    {
+      "file": "round_2_transport_errors.json",
+      "case": "A03",
+      "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+    },
+    {
+      "file": "round_2_transport_errors.json",
+      "case": "A04",
+      "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+    }
+  ],
+  "agent_and_config_files_unchanged": true,
+  "chroma_collections_unchanged": true,
+  "protocol_note": "Three sequential repetitions of six fixed questions. The job was interrupted after round 1 A03; completed responses were preserved. Connection-refused attempts received no model response and were archived separately, then retried after Ollama became available. No source code, model settings or collections were changed."
+}

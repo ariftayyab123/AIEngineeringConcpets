@@ -1,0 +1,23 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "collection": "invoice_chunks",
+  "repetitions": 5,
+  "cold_duration_ms": 23409.795600004145,
+  "warm_durations_ms": [
+    20.121700006711762,
+    19.218800000089686,
+    18.041499999526422,
+    18.352500002947636,
+    19.021200001589023
+  ],
+  "median_warm_ms": 19.021200001589023,
+  "cache_hits": 5,
+  "cache_misses": 1,
+  "cold_chunk_ids": [
+    "sample-p0-c1",
+    "sample-p1-c1",
+    "sample-p3-c1"
+  ],
+  "retrieval_results_equal": true,
+  "created_at_utc": "2026-12-13T08:05:25.934884+00:00"
+}

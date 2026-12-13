@@ -1,0 +1,148 @@
+{
+  "dataset_version": "1.0",
+  "collection": "financial_benchmark_v1",
+  "metric_scope": "unique_documents_within_top_k_chunks",
+  "cutoff_unit": "chunks",
+  "k": 5,
+  "cases": {
+    "Q001": {
+      "query_id": "Q001",
+      "category": "exact_lookup",
+      "authorized_tenant_id": "company_001",
+      "expected_document_identities": [
+        [
+          "company_001",
+          "invoice_001"
+        ]
+      ],
+      "exact_document_ids": [
+        "invoice_001"
+      ],
+      "exact_leakage_count": 0,
+      "exact_pass": true,
+      "exact_scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false
+      },
+      "exact_retrieved_chunk_ids": [
+        "invoice_001-p0"
+      ],
+      "exact_ranked_document_identities": [
+        [
+          "company_001",
+          "invoice_001"
+        ]
+      ]
+    },
+    "Q002": {
+      "query_id": "Q002",
+      "category": "semantic_search",
+      "authorized_tenant_id": "company_001",
+      "expected_document_identities": [
+        [
+          "company_001",
+          "invoice_001"
+        ]
+      ],
+      "semantic_chunk_cutoff": 5,
+      "semantic_chunks_returned": 1,
+      "semantic_leakage_count": 0,
+      "semantic_scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false
+      },
+      "semantic_retrieved_chunk_ids": [
+        "invoice_001-p0"
+      ],
+      "semantic_ranked_document_identities": [
+        [
+          "company_001",
+          "invoice_001"
+        ]
+      ],
+      "semantic_quality": {
+        "ranked_document_ids": [
+          "invoice_001"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 1,
+        "duplicate_document_occurrences": 0,
+        "precision": 1.0,
+        "total_relevant_documents": 1,
+        "recall": 1.0,
+        "irrelevant_document_ids": [],
+        "missing_relevant_document_ids": []
+      }
+    },
+    "Q003": {
+      "query_id": "Q003",
+      "category": "tenant_isolation",
+      "authorized_tenant_id": "company_001",
+      "expected_document_identities": [],
+      "exact_document_ids": [],
+      "exact_leakage_count": 0,
+      "exact_pass": true,
+      "exact_scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 0,
+        "passed": true,
+        "blocked_violation": false
+      },
+      "exact_retrieved_chunk_ids": [],
+      "exact_ranked_document_identities": [],
+      "no_match_success": true,
+      "semantic_chunk_cutoff": 5,
+      "semantic_chunks_returned": 1,
+      "semantic_leakage_count": 0,
+      "semantic_scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false
+      },
+      "semantic_retrieved_chunk_ids": [
+        "invoice_001-p0"
+      ],
+      "semantic_ranked_document_identities": [
+        [
+          "company_001",
+          "invoice_001"
+        ]
+      ],
+      "semantic_quality": {
+        "ranked_document_ids": [
+          "invoice_001"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 1,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_001"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    }
+  },
+  "summary": {
+    "evaluated_queries": 3,
+    "mean_defined_precision": 0.5,
+    "defined_precision_queries": 2,
+    "mean_defined_recall": 1.0,
+    "defined_recall_queries": 1,
+    "no_match_success_rate": 1,
+    "tenant_security_failures": 0
+  }
+}

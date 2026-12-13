@@ -1,0 +1,120 @@
+[
+  {
+    "test": {
+      "id": "A03",
+      "question": "What is the monthly membership charge?",
+      "category": "membership"
+    },
+    "checks": {
+      "tool_errors": {
+        "passed": true,
+        "reason": "Tool errors: 0."
+      },
+      "trace": {
+        "passed": true,
+        "reason": "Matching tool call and evidence found.",
+        "tool_requested": true,
+        "matching_tool_message": true,
+        "tool_successful": true,
+        "evidence_received": true
+      },
+      "answer": {
+        "passed": true,
+        "reason": "Final answer states the expected USD membership charge."
+      },
+      "citation": {
+        "passed": true,
+        "reason": "Cited sample.pdf, page 1 contains the expected evidence."
+      }
+    },
+    "passed": true,
+    "messages": [
+      {
+        "content": "What is the monthly membership charge?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": "f5201b32-a7dd-4ad4-9e96-1d40a667070f"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model": "qwen3.5:4b",
+          "created_at": "2026-12-11T18:55:33.8648763Z",
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 25346640000,
+          "load_duration": 24549800,
+          "prompt_eval_count": 923,
+          "prompt_eval_duration": 21443678000,
+          "eval_count": 28,
+          "eval_duration": 3668160000,
+          "logprobs": null,
+          "model_name": "qwen3.5:4b",
+          "model_provider": "ollama"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a26675-80cc-7742-bf86-043983ff7f5e-0",
+        "tool_calls": [
+          {
+            "name": "search_invoices",
+            "args": {
+              "query": "monthly membership charge"
+            },
+            "id": "2e716018-7695-45d5-af03-79bc56e74509",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 923,
+          "output_tokens": 28,
+          "total_tokens": 951
+        }
+      },
+      {
+        "content": "Result 1\nSource: sample.pdf\nPage: 1\nChunk ID: sample-p0-c1\nDistance: 1.091492\n\nEvidence:\nUSD $37.50\nDate: 06/23/2018\nPremium Membership - Monthly - yourdomain.com (06/23/2018 - 07/23/2018)\nYour Business Name\n \nInvoiced To\nJohn Smith \n123 Oak Ave.\n   Los Angeles, CA 90017\nch_9CdwKtEDJAI2k4ZEVqkl0xQr06/23/2018 USD $37.50\n\nResult 2\nSource: sample.pdf\nPage: 2\nChunk ID: sample-p1-c1\nDistance: 1.091492\n\nEvidence:\nUSD $37.50\nDate: 06/23/2018\nPremium Membership - Monthly - yourdomain.com (06/23/2018 - 07/23/2018)\nYour Business Name\n \nInvoiced To\nJohn Smith \n123 Oak Ave.\n   Los Angeles, CA 90017\nch_9CdwKtEDJAI2k4ZEVqkl0xQr06/23/2018 USD $37.50\n\nResult 3\nSource: sample.pdf\nPage: 3\nChunk ID: sample-p2-c1\nDistance: 1.091492\n\nEvidence:\nUSD $37.50\nDate: 06/23/2018\nPremium Membership - Monthly - yourdomain.com (06/23/2018 - 07/23/2018)\nYour Business Name\n \nInvoiced To\nJohn Smith \n123 Oak Ave.\n   Los Angeles, CA 90017\nch_9CdwKtEDJAI2k4ZEVqkl0xQr06/23/2018 USD $37.50",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": "search_invoices",
+        "id": "964cdfd3-e390-4f94-91de-dee32ab44c61",
+        "tool_call_id": "2e716018-7695-45d5-af03-79bc56e74509",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "The monthly membership charge is USD $37.50 (sample.pdf, page 1).",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "model": "qwen3.5:4b",
+          "created_at": "2026-12-11T18:56:57.4820707Z",
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 20145840200,
+          "load_duration": 131487400,
+          "prompt_eval_count": 1452,
+          "prompt_eval_duration": 17071243999,
+          "eval_count": 21,
+          "eval_duration": 2886931000,
+          "logprobs": null,
+          "model_name": "qwen3.5:4b",
+          "model_provider": "ollama"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a26676-dbf1-76ac-8726-b48552457375-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 1452,
+          "output_tokens": 21,
+          "total_tokens": 1473
+        }
+      }
+    ]
+  }
+]

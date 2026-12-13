@@ -1,0 +1,51 @@
+{
+  "created_at_utc": "2026-12-13T08:01:43.875632+00:00",
+  "endpoint": "http://localhost:11434/api/generate",
+  "ollama_version": "0.40.22",
+  "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "request": {
+    "model": "qwen3.5:4b",
+    "prompt": "A synthetic invoice lists a monthly membership charge of USD $37.50. In one sentence, state the charge and explain whether the charge alone confirms payment.",
+    "stream": false,
+    "think": false,
+    "keep_alive": "5m",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 96
+    }
+  },
+  "unloaded_before_cold": false,
+  "scope": "Cold means absent from Ollama's loaded models; OS caches were not reset. Warm may reuse same-prompt cache.",
+  "runs": {
+    "cold": {
+      "resident_before": false,
+      "wall_ms": 20918.79329999938,
+      "ollama_ms": {
+        "total_duration": 18893.3497,
+        "load_duration": 11572.6094,
+        "prompt_eval_duration": 1399.23,
+        "eval_duration": 5897.614
+      },
+      "prompt_eval_count": 45,
+      "eval_count": 53,
+      "done_reason": "stop",
+      "response": "The monthly membership charge listed on the synthetic invoice is USD $37.50; however, this amount alone does not confirm payment because an invoice merely represents a debt or a request for funds rather than evidence that the money has actually been transferred or received."
+    },
+    "warm": {
+      "resident_before": true,
+      "wall_ms": 8350.36509999918,
+      "ollama_ms": {
+        "total_duration": 6312.7169,
+        "load_duration": 14.7893,
+        "prompt_eval_duration": 217.339,
+        "eval_duration": 6050.555
+      },
+      "prompt_eval_count": 45,
+      "eval_count": 53,
+      "done_reason": "stop",
+      "response": "The monthly membership charge listed on the synthetic invoice is USD $37.50; however, this amount alone does not confirm payment because an invoice merely represents a debt or a request for funds rather than evidence that the money has actually been transferred or received."
+    }
+  },
+  "wall_speedup": 2.505135170676721
+}

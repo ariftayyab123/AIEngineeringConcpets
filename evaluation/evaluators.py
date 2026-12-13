@@ -158,37 +158,63 @@ def evaluate_invoice_number(
     return {"passed": False, "reason": "Final answer does not identify the expected invoice number."}
 
 
+def extract_source_page_references(answer: str, expected_source: str) -> list[tuple[int, int]]:
+    """Parse source-bound page numbers, lists and inclusive ranges.
+
+    Accept ``sample.pdf, pages 1, 2, and 3`` and ``pages 1-3 of sample.pdf``,
+    including their singular forms. Each tuple is an inclusive page interval;
+    ranges are not expanded. Separate mentions of a filename and page numbers
+    are insufficient. Markdown bold/code markers are ignored.
+    """
+    answer = answer.replace("**", "").replace("`", "")
+    source = rf"(?<![\w.-]){re.escape(expected_source)}(?![\w-]|\.\w)"
+    item = r"\d+(?:\s*[-–]\s*\d+)?"
+    page_list = rf"{item}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+){item})*"
+    patterns = (
+        rf"{source}[\s,*)\]]*\(?pages?\s+({page_list})(?![\w–-]|\.\d)",
+        rf"\bpages?\s+({page_list})\s+of\s+(?:the\s+document\s+)?{source}",
+    )
+    references: list[tuple[int, int]] = []
+    for pattern in patterns:
+        for expression in re.findall(pattern, answer, re.IGNORECASE):
+            intervals: list[tuple[int, int]] = []
+            for first, last in re.findall(r"(\d+)(?:\s*[-–]\s*(\d+))?", expression):
+                start, end = int(first), int(last or first)
+                if start < 1 or end < start:
+                    intervals = []
+                    break
+                intervals.append((start, end))
+            references.extend(intervals)
+    return sorted(set(references))
+
+
 def evaluate_citation(
     messages: Sequence[BaseMessage],
     expected_tool: str,
     expected_source: str,
     expected_evidence: str,
     expected_description: str,
+    *,
+    argument_name: str = "query",
+    expected_argument: str | None = None,
 ) -> EvaluationResult:
     """Match a final source-page citation to a successful retrieved evidence block.
 
     Source fields use filenames in the current stored records and tool output.
     """
-    answer = _final_answer(messages)
-    # Keep citation grammar limited to the formats observed in our agent responses.
-    source_pattern = rf"(?<![\w.-]){re.escape(expected_source)}(?![\w-]|\.\w)"
-    citation_pattern = rf"{source_pattern}[\s,*\x60)\]]*\(?pages?\s+(\d+)\b"
-    cited_pages = {
-        int(match) for match in re.findall(citation_pattern, answer, re.IGNORECASE)
-    }
-    page_first_pattern = rf"\bpage\s+(\d+)\s+of\s+the\s+document\s+{source_pattern}"
-    cited_pages.update(
-        int(match) for match in re.findall(page_first_pattern, answer, re.IGNORECASE)
-    )
-    if not cited_pages:
+    cited_references = extract_source_page_references(_final_answer(messages), expected_source)
+    if not cited_references:
         return {"passed": False, "reason": "Final answer has no recognized source and page citation."}
 
     pending_ids: set[str] = set()
     for message in messages[:-1]:
         if isinstance(message, AIMessage):
             for call in message.tool_calls:
-                query = call["args"].get("query")
-                if call["name"] == expected_tool and isinstance(query, str) and query.strip() and call.get("id"):
+                argument = call["args"].get(argument_name)
+                if (
+                    call["name"] == expected_tool and isinstance(argument, str) and argument.strip()
+                    and (expected_argument is None or argument == expected_argument) and call.get("id")
+                ):
                     pending_ids.add(call["id"])
         if not isinstance(message, ToolMessage) or message.tool_call_id not in pending_ids:
             continue
@@ -201,7 +227,7 @@ def evaluate_citation(
             _, separator, evidence = block.partition("\nEvidence:\n")
             if (
                 source and source.group(1).strip() == expected_source
-                and page and int(page.group(1)) in cited_pages
+                and page and any(start <= int(page.group(1)) <= end for start, end in cited_references)
                 and separator and re.search(rf"{re.escape(expected_evidence)}(?!\d)", evidence)
                 and expected_description in evidence
             ):
@@ -216,6 +242,9 @@ def evaluate_tool_trace(
     messages: Sequence[BaseMessage],
     expected_tool: str,
     expected_evidence: str,
+    *,
+    argument_name: str = "query",
+    expected_argument: str | None = None,
 ) -> TraceResult:
     """Check that the expected tool executed and returned evidence."""
     if not expected_tool.strip() or not expected_evidence.strip():
@@ -224,7 +253,7 @@ def evaluate_tool_trace(
     pending_ids: set[str] = set()
     result: TraceResult = {
         "passed": False,
-        "reason": "No expected tool request with a valid query and call ID was found.",
+        "reason": f"No expected tool request with a valid {argument_name} and call ID was found.",
         "tool_requested": False,
         "matching_tool_message": False,
         "tool_successful": False,
@@ -233,11 +262,12 @@ def evaluate_tool_trace(
     for message in messages:
         if isinstance(message, AIMessage):
             for call in message.tool_calls:
-                query = call["args"].get("query")
+                argument = call["args"].get(argument_name)
                 call_id = call.get("id")
                 if (
                     call["name"] == expected_tool
-                    and isinstance(query, str) and query.strip()
+                    and isinstance(argument, str) and argument.strip()
+                    and (expected_argument is None or argument == expected_argument)
                     and isinstance(call_id, str) and call_id.strip()
                 ):
                     pending_ids.add(call_id)

@@ -5,11 +5,17 @@ import chromadb
 
 CHROMA_DIRECTORY = Path(__file__).resolve().parents[1] / "data" / "chroma_db"
 COLLECTION_NAME = "invoice_chunks"
+OCR_COLLECTION_NAME = "invoice_chunks_ocr_v1"
+FINANCIAL_BENCHMARK_COLLECTION = "financial_benchmark_v1"
+
+
+def open_collection(name: str) -> chromadb.Collection:
+    client = chromadb.PersistentClient(path=CHROMA_DIRECTORY)
+    return client.get_collection(name=name, embedding_function=None)
 
 
 def open_invoice_collection() -> chromadb.Collection:
-    client = chromadb.PersistentClient(path=CHROMA_DIRECTORY)
-    return client.get_collection(name=COLLECTION_NAME, embedding_function=None)
+    return open_collection(COLLECTION_NAME)
 
 
 def main() -> None:

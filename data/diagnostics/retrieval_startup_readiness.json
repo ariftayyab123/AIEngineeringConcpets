@@ -1,0 +1,8 @@
+{
+  "mode": "startup",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "collection": "invoice_chunks",
+  "collection_count": 8,
+  "startup_to_ready_ms": 22514.44410000113,
+  "created_at_utc": "2026-12-13T08:09:25.856241+00:00"
+}

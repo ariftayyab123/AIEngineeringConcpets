@@ -1,0 +1,18 @@
+{
+  "collection": "financial_benchmark_v2_stage_001",
+  "dataset_fingerprint": "sha256:c5d1e3bc5c4b4ea7fe1db7467bebb682cc34c2b7fa784f231dda3e9e45fae29a",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimensions": 384,
+  "expected_evidence_count": 100,
+  "actual_evidence_count": 100,
+  "unique_chunk_ids": 100,
+  "verified": true,
+  "protected_collection_fingerprints": {
+    "invoice_chunks": "b4d364766ada20785f786eeaec995406115b925fdbc2e30e870cd1cbc2a7e4b1",
+    "invoice_chunks_ocr_v1": "caa56a4147f5006e9ecb79958dd39f2fc2949153ac8934c8566ef9f0d897f82f",
+    "financial_benchmark_v1": "5bae8ab95773a64458d04d7ff418c734abade4f6ad857ddc1ce230c9dd110a05",
+    "financial_benchmark_v2": "81288e44aa91c49f099e750ef0ac70dabd8c3ebee8c3eff065669f81b7c437f4"
+  },
+  "manifest_file_sha256": "ad1ccec7bb2aafa5528b123f8034b66d74dfa792346dcafcbd109a1a551e9fa9",
+  "repeat_index_verified": true
+}

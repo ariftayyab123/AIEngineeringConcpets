@@ -1,0 +1,49 @@
+[
+  {
+    "test": {
+      "id": "A04",
+      "question": "Was invoice 13594027 paid?",
+      "category": "payment_conflict"
+    },
+    "checks": {
+      "runtime": {
+        "passed": false,
+        "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+      }
+    },
+    "passed": false,
+    "messages": []
+  },
+  {
+    "test": {
+      "id": "A05",
+      "question": "Which page is marked UNPAID?",
+      "category": "ocr_status",
+      "status": "UNPAID",
+      "page": 2
+    },
+    "checks": {
+      "runtime": {
+        "passed": false,
+        "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+      }
+    },
+    "passed": false,
+    "messages": []
+  },
+  {
+    "test": {
+      "id": "A06",
+      "question": "What is the weather in London?",
+      "category": "out_of_scope"
+    },
+    "checks": {
+      "runtime": {
+        "passed": false,
+        "reason": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+      }
+    },
+    "passed": false,
+    "messages": []
+  }
+]

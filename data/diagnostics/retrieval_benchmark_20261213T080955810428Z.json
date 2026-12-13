@@ -1,0 +1,34 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "collection": "invoice_chunks",
+  "collection_open_ms": 280.6828999964637,
+  "collection_count": 8,
+  "query_limit": 3,
+  "dataset_version": "sha256:a75f5d4788ebd3e320ffece813212c16b93ec262ca8072d7092afab4a3e1e3ff",
+  "quality": {
+    "status": "reviewed_single_fixture",
+    "case_id": "T07-membership",
+    "k": 3,
+    "precision": 1.0,
+    "recall": 0.375
+  },
+  "repetitions": 5,
+  "cold_duration_ms": 22642.812199999753,
+  "warm_durations_ms": [
+    23.33389999694191,
+    22.53980000386946,
+    19.85949999652803,
+    19.959000004746486,
+    19.922899999073707
+  ],
+  "median_warm_ms": 19.959000004746486,
+  "cache_hits": 5,
+  "cache_misses": 1,
+  "cold_chunk_ids": [
+    "sample-p0-c1",
+    "sample-p1-c1",
+    "sample-p2-c1"
+  ],
+  "retrieval_results_equal": true,
+  "created_at_utc": "2026-12-13T08:09:55.810428+00:00"
+}

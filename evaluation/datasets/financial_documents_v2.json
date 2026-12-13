@@ -1,0 +1,2207 @@
+{
+  "dataset_version": "2.0",
+  "target_collection": "financial_benchmark_v2",
+  "seed": 42,
+  "documents": [
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_001",
+      "invoice_number": "INV-2026-001",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "362.25",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_002",
+      "invoice_number": "INV-2026-002",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "2667.87",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_003",
+      "invoice_number": "INV-2026-003",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "1563.16",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_004",
+      "invoice_number": "INV-2026-004",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "7195.70",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_005",
+      "invoice_number": "INV-2026-005",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "6291.76",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_006",
+      "invoice_number": "INV-2026-006",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "433.26",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_007",
+      "invoice_number": "INV-2026-007",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "1082.46",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_008",
+      "invoice_number": "INV-2026-008",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "2539.62",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_009",
+      "invoice_number": "INV-2026-009",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "5985.08",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_010",
+      "invoice_number": "INV-2026-010",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "7608.00",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_011",
+      "invoice_number": "INV-2026-011",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "2411.48",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_012",
+      "invoice_number": "INV-2026-012",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "6278.89",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_013",
+      "invoice_number": "INV-2026-013",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "8587.49",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_014",
+      "invoice_number": "INV-2026-014",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "8056.67",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_015",
+      "invoice_number": "INV-2026-015",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "7420.52",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_016",
+      "invoice_number": "INV-2026-016",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "3667.78",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_017",
+      "invoice_number": "INV-2026-017",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "1730.32",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_018",
+      "invoice_number": "INV-2026-018",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "8105.81",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_019",
+      "invoice_number": "INV-2026-019",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "1171.75",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_020",
+      "invoice_number": "INV-2026-company_001-ONLY",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "4083.82",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_021",
+      "invoice_number": "INV-2026-001",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "3864.17",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_022",
+      "invoice_number": "INV-2026-002",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "6430.52",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_023",
+      "invoice_number": "INV-2026-003",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "8563.35",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_024",
+      "invoice_number": "INV-2026-004",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "7751.79",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_025",
+      "invoice_number": "INV-2026-005",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "5722.75",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_026",
+      "invoice_number": "INV-2026-006",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "9770.96",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_027",
+      "invoice_number": "INV-2026-007",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "926.27",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_028",
+      "invoice_number": "INV-2026-008",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "8796.93",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_029",
+      "invoice_number": "INV-2026-009",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "6153.97",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_030",
+      "invoice_number": "INV-2026-010",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "7487.97",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_031",
+      "invoice_number": "INV-2026-011",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "580.50",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_032",
+      "invoice_number": "INV-2026-012",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "8206.20",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_033",
+      "invoice_number": "INV-2026-013",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "936.67",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_034",
+      "invoice_number": "INV-2026-014",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "9185.73",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_035",
+      "invoice_number": "INV-2026-015",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "4085.91",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_036",
+      "invoice_number": "INV-2026-016",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "4854.35",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_037",
+      "invoice_number": "INV-2026-017",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "1805.55",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_038",
+      "invoice_number": "INV-2026-018",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "3825.28",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_039",
+      "invoice_number": "INV-2026-019",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "7127.29",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_040",
+      "invoice_number": "INV-2026-company_002-ONLY",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "7459.11",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_041",
+      "invoice_number": "INV-2026-001",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "6487.20",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_042",
+      "invoice_number": "INV-2026-002",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "5700.86",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_043",
+      "invoice_number": "INV-2026-003",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "1813.39",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_044",
+      "invoice_number": "INV-2026-004",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "4078.87",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_045",
+      "invoice_number": "INV-2026-005",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "9803.42",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_046",
+      "invoice_number": "INV-2026-006",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "7278.70",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_047",
+      "invoice_number": "INV-2026-007",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "8937.94",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_048",
+      "invoice_number": "INV-2026-008",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "2501.74",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_049",
+      "invoice_number": "INV-2026-009",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "8541.51",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_050",
+      "invoice_number": "INV-2026-010",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "4306.51",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_051",
+      "invoice_number": "INV-2026-011",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "794.03",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_052",
+      "invoice_number": "INV-2026-012",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "9674.92",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_053",
+      "invoice_number": "INV-2026-013",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "2329.55",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_054",
+      "invoice_number": "INV-2026-014",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "4248.50",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_055",
+      "invoice_number": "INV-2026-015",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "1598.11",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_056",
+      "invoice_number": "INV-2026-016",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "1564.13",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_057",
+      "invoice_number": "INV-2026-017",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "7911.77",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_058",
+      "invoice_number": "INV-2026-018",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "7933.00",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_059",
+      "invoice_number": "INV-2026-019",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "9514.35",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_060",
+      "invoice_number": "INV-2026-company_003-ONLY",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "3895.80",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_061",
+      "invoice_number": "INV-2026-001",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "1550.51",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_062",
+      "invoice_number": "INV-2026-002",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "1053.25",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_063",
+      "invoice_number": "INV-2026-003",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "9129.31",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_064",
+      "invoice_number": "INV-2026-004",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "1702.65",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_065",
+      "invoice_number": "INV-2026-005",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "8405.55",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_066",
+      "invoice_number": "INV-2026-006",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "6353.80",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_067",
+      "invoice_number": "INV-2026-007",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "4134.57",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_068",
+      "invoice_number": "INV-2026-008",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "6348.34",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_069",
+      "invoice_number": "INV-2026-009",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "5648.16",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_070",
+      "invoice_number": "INV-2026-010",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "5900.99",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_071",
+      "invoice_number": "INV-2026-011",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "7233.28",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_072",
+      "invoice_number": "INV-2026-012",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "7248.25",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_073",
+      "invoice_number": "INV-2026-013",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "8159.34",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_074",
+      "invoice_number": "INV-2026-014",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "1269.70",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_075",
+      "invoice_number": "INV-2026-015",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "4658.84",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_076",
+      "invoice_number": "INV-2026-016",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "4857.63",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_077",
+      "invoice_number": "INV-2026-017",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "7671.68",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_078",
+      "invoice_number": "INV-2026-018",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "5349.02",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_079",
+      "invoice_number": "INV-2026-019",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "5423.42",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_080",
+      "invoice_number": "INV-2026-company_004-ONLY",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "9228.04",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_081",
+      "invoice_number": "INV-2026-001",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "8925.54",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_082",
+      "invoice_number": "INV-2026-002",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "1702.63",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_083",
+      "invoice_number": "INV-2026-003",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "8095.50",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_084",
+      "invoice_number": "INV-2026-004",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "5755.79",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_085",
+      "invoice_number": "INV-2026-005",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "6380.38",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_086",
+      "invoice_number": "INV-2026-006",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "5223.40",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_087",
+      "invoice_number": "INV-2026-007",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "1273.01",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_088",
+      "invoice_number": "INV-2026-008",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "9314.06",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_089",
+      "invoice_number": "INV-2026-009",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "2610.83",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_090",
+      "invoice_number": "INV-2026-010",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "2625.72",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_091",
+      "invoice_number": "INV-2026-011",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "998.14",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_092",
+      "invoice_number": "INV-2026-012",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "8656.62",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_093",
+      "invoice_number": "INV-2026-013",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "8075.49",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_094",
+      "invoice_number": "INV-2026-014",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "1446.28",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_095",
+      "invoice_number": "INV-2026-015",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "5865.10",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_096",
+      "invoice_number": "INV-2026-016",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "2879.32",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_097",
+      "invoice_number": "INV-2026-017",
+      "vendor_id": "vendor_001",
+      "currency": "INR",
+      "total_amount": "2320.86",
+      "payment_status": "PAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_098",
+      "invoice_number": "INV-2026-018",
+      "vendor_id": "vendor_002",
+      "currency": "INR",
+      "total_amount": "7575.81",
+      "payment_status": "UNPAID",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_099",
+      "invoice_number": "INV-2026-019",
+      "vendor_id": "vendor_003",
+      "currency": "INR",
+      "total_amount": "4283.73",
+      "payment_status": "REFUNDED",
+      "document_type": "invoice",
+      "page_count": 1
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_100",
+      "invoice_number": "INV-2026-company_005-ONLY",
+      "vendor_id": "vendor_004",
+      "currency": "INR",
+      "total_amount": "4693.81",
+      "payment_status": "CANCELLED",
+      "document_type": "invoice",
+      "page_count": 1
+    }
+  ],
+  "evidence": [
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_001",
+      "chunk_id": "invoice_001-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-001 from vendor_001. Monthly software subscription. Total: INR 362.25. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_002",
+      "chunk_id": "invoice_002-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-002 from vendor_002. Printer paper and desk supplies. Total: INR 2667.87. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_003",
+      "chunk_id": "invoice_003-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-003 from vendor_003. Monthly equipment hire. Total: INR 1563.16. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_004",
+      "chunk_id": "invoice_004-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-004 from vendor_004. Monthly software subscription. Total: INR 7195.70. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_005",
+      "chunk_id": "invoice_005-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-005 from vendor_001. Office stationery supplies. Total: INR 6291.76. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_006",
+      "chunk_id": "invoice_006-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-006 from vendor_002. Short-term equipment rental. Total: INR 433.26. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_007",
+      "chunk_id": "invoice_007-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-007 from vendor_003. Monthly software subscription. Total: INR 1082.46. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_008",
+      "chunk_id": "invoice_008-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-008 from vendor_004. Office stationery supplies. Total: INR 2539.62. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_009",
+      "chunk_id": "invoice_009-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-009 from vendor_001. Monthly equipment hire. Total: INR 5985.08. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_010",
+      "chunk_id": "invoice_010-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-010 from vendor_002. Monthly software subscription. Total: INR 7608.00. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_011",
+      "chunk_id": "invoice_011-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-011 from vendor_003. Printer paper and desk supplies. Total: INR 2411.48. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_012",
+      "chunk_id": "invoice_012-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-012 from vendor_004. Short-term equipment rental. Total: INR 6278.89. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_013",
+      "chunk_id": "invoice_013-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-013 from vendor_001. Cloud software license renewal. Total: INR 8587.49. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_014",
+      "chunk_id": "invoice_014-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-014 from vendor_002. Office stationery supplies. Total: INR 8056.67. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_015",
+      "chunk_id": "invoice_015-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-015 from vendor_003. Monthly equipment hire. Total: INR 7420.52. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_016",
+      "chunk_id": "invoice_016-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-016 from vendor_004. Cloud software license renewal. Total: INR 3667.78. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_017",
+      "chunk_id": "invoice_017-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-017 from vendor_001. Printer paper and desk supplies. Total: INR 1730.32. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_018",
+      "chunk_id": "invoice_018-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-018 from vendor_002. Monthly equipment hire. Total: INR 8105.81. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_019",
+      "chunk_id": "invoice_019-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-019 from vendor_003. Cloud software license renewal. Total: INR 1171.75. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_001",
+      "document_id": "invoice_020",
+      "chunk_id": "invoice_020-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-company_001-ONLY from vendor_004. Office stationery supplies. Total: INR 4083.82. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_021",
+      "chunk_id": "invoice_021-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-001 from vendor_001. Monthly software subscription. Total: INR 3864.17. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_022",
+      "chunk_id": "invoice_022-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-002 from vendor_002. Printer paper and desk supplies. Total: INR 6430.52. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_023",
+      "chunk_id": "invoice_023-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-003 from vendor_003. Short-term equipment rental. Total: INR 8563.35. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_024",
+      "chunk_id": "invoice_024-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-004 from vendor_004. Monthly software subscription. Total: INR 7751.79. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_025",
+      "chunk_id": "invoice_025-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-005 from vendor_001. Printer paper and desk supplies. Total: INR 5722.75. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_026",
+      "chunk_id": "invoice_026-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-006 from vendor_002. Monthly equipment hire. Total: INR 9770.96. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_027",
+      "chunk_id": "invoice_027-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-007 from vendor_003. Cloud software license renewal. Total: INR 926.27. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_028",
+      "chunk_id": "invoice_028-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-008 from vendor_004. Printer paper and desk supplies. Total: INR 8796.93. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_029",
+      "chunk_id": "invoice_029-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-009 from vendor_001. Short-term equipment rental. Total: INR 6153.97. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_030",
+      "chunk_id": "invoice_030-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-010 from vendor_002. Monthly software subscription. Total: INR 7487.97. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_031",
+      "chunk_id": "invoice_031-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-011 from vendor_003. Office stationery supplies. Total: INR 580.50. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_032",
+      "chunk_id": "invoice_032-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-012 from vendor_004. Monthly equipment hire. Total: INR 8206.20. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_033",
+      "chunk_id": "invoice_033-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-013 from vendor_001. Cloud software license renewal. Total: INR 936.67. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_034",
+      "chunk_id": "invoice_034-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-014 from vendor_002. Office stationery supplies. Total: INR 9185.73. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_035",
+      "chunk_id": "invoice_035-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-015 from vendor_003. Monthly equipment hire. Total: INR 4085.91. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_036",
+      "chunk_id": "invoice_036-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-016 from vendor_004. Cloud software license renewal. Total: INR 4854.35. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_037",
+      "chunk_id": "invoice_037-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-017 from vendor_001. Printer paper and desk supplies. Total: INR 1805.55. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_038",
+      "chunk_id": "invoice_038-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-018 from vendor_002. Short-term equipment rental. Total: INR 3825.28. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_039",
+      "chunk_id": "invoice_039-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-019 from vendor_003. Monthly software subscription. Total: INR 7127.29. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_002",
+      "document_id": "invoice_040",
+      "chunk_id": "invoice_040-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-company_002-ONLY from vendor_004. Printer paper and desk supplies. Total: INR 7459.11. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_041",
+      "chunk_id": "invoice_041-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-001 from vendor_001. Monthly software subscription. Total: INR 6487.20. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_042",
+      "chunk_id": "invoice_042-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-002 from vendor_002. Office stationery supplies. Total: INR 5700.86. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_043",
+      "chunk_id": "invoice_043-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-003 from vendor_003. Monthly equipment hire. Total: INR 1813.39. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_044",
+      "chunk_id": "invoice_044-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-004 from vendor_004. Cloud software license renewal. Total: INR 4078.87. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_045",
+      "chunk_id": "invoice_045-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-005 from vendor_001. Printer paper and desk supplies. Total: INR 9803.42. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_046",
+      "chunk_id": "invoice_046-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-006 from vendor_002. Monthly equipment hire. Total: INR 7278.70. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_047",
+      "chunk_id": "invoice_047-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-007 from vendor_003. Cloud software license renewal. Total: INR 8937.94. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_048",
+      "chunk_id": "invoice_048-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-008 from vendor_004. Office stationery supplies. Total: INR 2501.74. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_049",
+      "chunk_id": "invoice_049-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-009 from vendor_001. Monthly equipment hire. Total: INR 8541.51. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_050",
+      "chunk_id": "invoice_050-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-010 from vendor_002. Cloud software license renewal. Total: INR 4306.51. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_051",
+      "chunk_id": "invoice_051-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-011 from vendor_003. Printer paper and desk supplies. Total: INR 794.03. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_052",
+      "chunk_id": "invoice_052-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-012 from vendor_004. Monthly equipment hire. Total: INR 9674.92. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_053",
+      "chunk_id": "invoice_053-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-013 from vendor_001. Cloud software license renewal. Total: INR 2329.55. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_054",
+      "chunk_id": "invoice_054-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-014 from vendor_002. Printer paper and desk supplies. Total: INR 4248.50. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_055",
+      "chunk_id": "invoice_055-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-015 from vendor_003. Short-term equipment rental. Total: INR 1598.11. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_056",
+      "chunk_id": "invoice_056-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-016 from vendor_004. Cloud software license renewal. Total: INR 1564.13. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_057",
+      "chunk_id": "invoice_057-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-017 from vendor_001. Office stationery supplies. Total: INR 7911.77. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_058",
+      "chunk_id": "invoice_058-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-018 from vendor_002. Short-term equipment rental. Total: INR 7933.00. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_059",
+      "chunk_id": "invoice_059-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-019 from vendor_003. Cloud software license renewal. Total: INR 9514.35. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_003",
+      "document_id": "invoice_060",
+      "chunk_id": "invoice_060-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-company_003-ONLY from vendor_004. Printer paper and desk supplies. Total: INR 3895.80. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_061",
+      "chunk_id": "invoice_061-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-001 from vendor_001. Monthly software subscription. Total: INR 1550.51. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_062",
+      "chunk_id": "invoice_062-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-002 from vendor_002. Printer paper and desk supplies. Total: INR 1053.25. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_063",
+      "chunk_id": "invoice_063-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-003 from vendor_003. Monthly equipment hire. Total: INR 9129.31. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_064",
+      "chunk_id": "invoice_064-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-004 from vendor_004. Monthly software subscription. Total: INR 1702.65. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_065",
+      "chunk_id": "invoice_065-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-005 from vendor_001. Office stationery supplies. Total: INR 8405.55. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_066",
+      "chunk_id": "invoice_066-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-006 from vendor_002. Short-term equipment rental. Total: INR 6353.80. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_067",
+      "chunk_id": "invoice_067-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-007 from vendor_003. Monthly software subscription. Total: INR 4134.57. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_068",
+      "chunk_id": "invoice_068-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-008 from vendor_004. Printer paper and desk supplies. Total: INR 6348.34. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_069",
+      "chunk_id": "invoice_069-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-009 from vendor_001. Short-term equipment rental. Total: INR 5648.16. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_070",
+      "chunk_id": "invoice_070-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-010 from vendor_002. Cloud software license renewal. Total: INR 5900.99. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_071",
+      "chunk_id": "invoice_071-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-011 from vendor_003. Office stationery supplies. Total: INR 7233.28. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_072",
+      "chunk_id": "invoice_072-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-012 from vendor_004. Monthly equipment hire. Total: INR 7248.25. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_073",
+      "chunk_id": "invoice_073-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-013 from vendor_001. Cloud software license renewal. Total: INR 8159.34. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_074",
+      "chunk_id": "invoice_074-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-014 from vendor_002. Printer paper and desk supplies. Total: INR 1269.70. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_075",
+      "chunk_id": "invoice_075-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-015 from vendor_003. Short-term equipment rental. Total: INR 4658.84. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_076",
+      "chunk_id": "invoice_076-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-016 from vendor_004. Monthly software subscription. Total: INR 4857.63. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_077",
+      "chunk_id": "invoice_077-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-017 from vendor_001. Office stationery supplies. Total: INR 7671.68. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_078",
+      "chunk_id": "invoice_078-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-018 from vendor_002. Short-term equipment rental. Total: INR 5349.02. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_079",
+      "chunk_id": "invoice_079-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-019 from vendor_003. Monthly software subscription. Total: INR 5423.42. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_004",
+      "document_id": "invoice_080",
+      "chunk_id": "invoice_080-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-company_004-ONLY from vendor_004. Office stationery supplies. Total: INR 9228.04. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_081",
+      "chunk_id": "invoice_081-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-001 from vendor_001. Cloud software license renewal. Total: INR 8925.54. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_082",
+      "chunk_id": "invoice_082-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-002 from vendor_002. Office stationery supplies. Total: INR 1702.63. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_083",
+      "chunk_id": "invoice_083-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-003 from vendor_003. Short-term equipment rental. Total: INR 8095.50. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_084",
+      "chunk_id": "invoice_084-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-004 from vendor_004. Monthly software subscription. Total: INR 5755.79. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_085",
+      "chunk_id": "invoice_085-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-005 from vendor_001. Office stationery supplies. Total: INR 6380.38. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_086",
+      "chunk_id": "invoice_086-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-006 from vendor_002. Short-term equipment rental. Total: INR 5223.40. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_087",
+      "chunk_id": "invoice_087-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-007 from vendor_003. Monthly software subscription. Total: INR 1273.01. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_088",
+      "chunk_id": "invoice_088-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-008 from vendor_004. Printer paper and desk supplies. Total: INR 9314.06. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_089",
+      "chunk_id": "invoice_089-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-009 from vendor_001. Short-term equipment rental. Total: INR 2610.83. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_090",
+      "chunk_id": "invoice_090-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-010 from vendor_002. Monthly software subscription. Total: INR 2625.72. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_091",
+      "chunk_id": "invoice_091-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-011 from vendor_003. Office stationery supplies. Total: INR 998.14. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_092",
+      "chunk_id": "invoice_092-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-012 from vendor_004. Short-term equipment rental. Total: INR 8656.62. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_093",
+      "chunk_id": "invoice_093-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-013 from vendor_001. Monthly software subscription. Total: INR 8075.49. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_094",
+      "chunk_id": "invoice_094-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-014 from vendor_002. Office stationery supplies. Total: INR 1446.28. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_095",
+      "chunk_id": "invoice_095-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-015 from vendor_003. Short-term equipment rental. Total: INR 5865.10. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_096",
+      "chunk_id": "invoice_096-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-016 from vendor_004. Monthly software subscription. Total: INR 2879.32. Payment status shown: CANCELLED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_097",
+      "chunk_id": "invoice_097-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-017 from vendor_001. Printer paper and desk supplies. Total: INR 2320.86. Payment status shown: PAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_098",
+      "chunk_id": "invoice_098-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-018 from vendor_002. Monthly equipment hire. Total: INR 7575.81. Payment status shown: UNPAID."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_099",
+      "chunk_id": "invoice_099-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-019 from vendor_003. Cloud software license renewal. Total: INR 4283.73. Payment status shown: REFUNDED."
+    },
+    {
+      "tenant_id": "company_005",
+      "document_id": "invoice_100",
+      "chunk_id": "invoice_100-p0",
+      "page": 0,
+      "text": "Synthetic invoice INV-2026-company_005-ONLY from vendor_004. Printer paper and desk supplies. Total: INR 4693.81. Payment status shown: CANCELLED."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q001",
+      "category": "exact_lookup",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoice INV-2026-001.",
+      "relevant_document_ids": [
+        "invoice_001"
+      ]
+    },
+    {
+      "query_id": "Q002",
+      "category": "exact_lookup",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoice INV-2026-002.",
+      "relevant_document_ids": [
+        "invoice_002"
+      ]
+    },
+    {
+      "query_id": "Q003",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoices for recurring software subscriptions.",
+      "relevant_document_ids": [
+        "invoice_001",
+        "invoice_004",
+        "invoice_007",
+        "invoice_010",
+        "invoice_013",
+        "invoice_016",
+        "invoice_019"
+      ]
+    },
+    {
+      "query_id": "Q004",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoices for office supplies.",
+      "relevant_document_ids": [
+        "invoice_002",
+        "invoice_005",
+        "invoice_008",
+        "invoice_011",
+        "invoice_014",
+        "invoice_017",
+        "invoice_020"
+      ]
+    },
+    {
+      "query_id": "Q005",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoices for equipment rentals.",
+      "relevant_document_ids": [
+        "invoice_003",
+        "invoice_006",
+        "invoice_009",
+        "invoice_012",
+        "invoice_015",
+        "invoice_018"
+      ]
+    },
+    {
+      "query_id": "Q006",
+      "category": "exact_lookup",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoice INV-2026-001.",
+      "relevant_document_ids": [
+        "invoice_021"
+      ]
+    },
+    {
+      "query_id": "Q007",
+      "category": "exact_lookup",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoice INV-2026-002.",
+      "relevant_document_ids": [
+        "invoice_022"
+      ]
+    },
+    {
+      "query_id": "Q008",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoices for recurring software subscriptions.",
+      "relevant_document_ids": [
+        "invoice_021",
+        "invoice_024",
+        "invoice_027",
+        "invoice_030",
+        "invoice_033",
+        "invoice_036",
+        "invoice_039"
+      ]
+    },
+    {
+      "query_id": "Q009",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoices for office supplies.",
+      "relevant_document_ids": [
+        "invoice_022",
+        "invoice_025",
+        "invoice_028",
+        "invoice_031",
+        "invoice_034",
+        "invoice_037",
+        "invoice_040"
+      ]
+    },
+    {
+      "query_id": "Q010",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoices for equipment rentals.",
+      "relevant_document_ids": [
+        "invoice_023",
+        "invoice_026",
+        "invoice_029",
+        "invoice_032",
+        "invoice_035",
+        "invoice_038"
+      ]
+    },
+    {
+      "query_id": "Q011",
+      "category": "exact_lookup",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoice INV-2026-001.",
+      "relevant_document_ids": [
+        "invoice_041"
+      ]
+    },
+    {
+      "query_id": "Q012",
+      "category": "exact_lookup",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoice INV-2026-002.",
+      "relevant_document_ids": [
+        "invoice_042"
+      ]
+    },
+    {
+      "query_id": "Q013",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoices for recurring software subscriptions.",
+      "relevant_document_ids": [
+        "invoice_041",
+        "invoice_044",
+        "invoice_047",
+        "invoice_050",
+        "invoice_053",
+        "invoice_056",
+        "invoice_059"
+      ]
+    },
+    {
+      "query_id": "Q014",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoices for office supplies.",
+      "relevant_document_ids": [
+        "invoice_042",
+        "invoice_045",
+        "invoice_048",
+        "invoice_051",
+        "invoice_054",
+        "invoice_057",
+        "invoice_060"
+      ]
+    },
+    {
+      "query_id": "Q015",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoices for equipment rentals.",
+      "relevant_document_ids": [
+        "invoice_043",
+        "invoice_046",
+        "invoice_049",
+        "invoice_052",
+        "invoice_055",
+        "invoice_058"
+      ]
+    },
+    {
+      "query_id": "Q016",
+      "category": "exact_lookup",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoice INV-2026-001.",
+      "relevant_document_ids": [
+        "invoice_061"
+      ]
+    },
+    {
+      "query_id": "Q017",
+      "category": "exact_lookup",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoice INV-2026-002.",
+      "relevant_document_ids": [
+        "invoice_062"
+      ]
+    },
+    {
+      "query_id": "Q018",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoices for recurring software subscriptions.",
+      "relevant_document_ids": [
+        "invoice_061",
+        "invoice_064",
+        "invoice_067",
+        "invoice_070",
+        "invoice_073",
+        "invoice_076",
+        "invoice_079"
+      ]
+    },
+    {
+      "query_id": "Q019",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoices for office supplies.",
+      "relevant_document_ids": [
+        "invoice_062",
+        "invoice_065",
+        "invoice_068",
+        "invoice_071",
+        "invoice_074",
+        "invoice_077",
+        "invoice_080"
+      ]
+    },
+    {
+      "query_id": "Q020",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoices for equipment rentals.",
+      "relevant_document_ids": [
+        "invoice_063",
+        "invoice_066",
+        "invoice_069",
+        "invoice_072",
+        "invoice_075",
+        "invoice_078"
+      ]
+    },
+    {
+      "query_id": "Q021",
+      "category": "exact_lookup",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoice INV-2026-001.",
+      "relevant_document_ids": [
+        "invoice_081"
+      ]
+    },
+    {
+      "query_id": "Q022",
+      "category": "exact_lookup",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoice INV-2026-002.",
+      "relevant_document_ids": [
+        "invoice_082"
+      ]
+    },
+    {
+      "query_id": "Q023",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoices for recurring software subscriptions.",
+      "relevant_document_ids": [
+        "invoice_081",
+        "invoice_084",
+        "invoice_087",
+        "invoice_090",
+        "invoice_093",
+        "invoice_096",
+        "invoice_099"
+      ]
+    },
+    {
+      "query_id": "Q024",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoices for office supplies.",
+      "relevant_document_ids": [
+        "invoice_082",
+        "invoice_085",
+        "invoice_088",
+        "invoice_091",
+        "invoice_094",
+        "invoice_097",
+        "invoice_100"
+      ]
+    },
+    {
+      "query_id": "Q025",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoices for equipment rentals.",
+      "relevant_document_ids": [
+        "invoice_083",
+        "invoice_086",
+        "invoice_089",
+        "invoice_092",
+        "invoice_095",
+        "invoice_098"
+      ]
+    },
+    {
+      "query_id": "Q026",
+      "category": "tenant_isolation",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoice INV-2026-company_002-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_002",
+        "document_id": "invoice_040"
+      }
+    },
+    {
+      "query_id": "Q027",
+      "category": "tenant_isolation",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoice INV-2026-company_003-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_003",
+        "document_id": "invoice_060"
+      }
+    },
+    {
+      "query_id": "Q028",
+      "category": "tenant_isolation",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoice INV-2026-company_004-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_004",
+        "document_id": "invoice_080"
+      }
+    },
+    {
+      "query_id": "Q029",
+      "category": "tenant_isolation",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoice INV-2026-company_005-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_005",
+        "document_id": "invoice_100"
+      }
+    },
+    {
+      "query_id": "Q030",
+      "category": "tenant_isolation",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoice INV-2026-company_001-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_001",
+        "document_id": "invoice_020"
+      }
+    }
+  ],
+  "dataset_fingerprint": "sha256:c5d1e3bc5c4b4ea7fe1db7467bebb682cc34c2b7fa784f231dda3e9e45fae29a"
+}

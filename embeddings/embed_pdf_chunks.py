@@ -1,15 +1,16 @@
 import sys
 from collections import Counter
+from copy import deepcopy
 from math import isfinite
 from pathlib import Path
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
 from pypdf.errors import PdfReadError
 
 from ingestion.pdf_loader import DEFAULT_PDF, load_pdf_pages
-from ingestion.text_splitter import split_pdf_pages
+from ingestion.text_splitter import CHUNK_SIZE, split_pdf_pages
 
 from .embedding_experiment import MODEL_NAME, VECTOR_DIMENSIONS
 
@@ -18,6 +19,15 @@ class ChunkMetadata(TypedDict):
     source: str
     page: int
     start_index: int
+    document_sha256: NotRequired[str]
+    ocr_enrichment_version: NotRequired[int]
+    ocr_engine: NotRequired[str]
+    ocr_image_index: NotRequired[int]
+    ocr_image_sha256: NotRequired[str]
+    ocr_raw_text: NotRequired[str]
+    ocr_native_text_length: NotRequired[int]
+    ocr_status_terms: NotRequired[str]
+    ocr_status_state: NotRequired[str]
 
 
 class ChunkRecord(TypedDict):
@@ -55,21 +65,56 @@ def build_records(chunks: list[Document], vectors: list[list[float]]) -> list[Ch
             "chunk_id": f"{source_path.stem}-p{page}-c{chunk_index}",
             "text": chunk.page_content,
             "embedding": vector,
-            "metadata": {"source": source_path.name, "page": page, "start_index": start_index},
+            # Keep page provenance; normalize source as the existing retrieval layer expects.
+            "metadata": {
+                **deepcopy(chunk.metadata),
+                "source": source_path.name,
+                "page": page,
+                "start_index": start_index,
+            },
         })
 
     return records
 
 
-def generate_invoice_records() -> tuple[int, list[ChunkRecord]]:
-    pages = load_pdf_pages(DEFAULT_PDF)
+def embed_page_documents(pages: list[Document]) -> list[ChunkRecord]:
+    """Split pages and embed the exact chunk text, retaining its page metadata."""
+    if not pages:
+        raise ValueError("The PDF produced no page Documents.")
+    parents: dict[tuple[str, int], Document] = {}
+    for page in pages:
+        source = page.metadata.get("source")
+        index = page.metadata.get("page")
+        if not isinstance(source, str) or not source.strip() or type(index) is not int or index < 0:
+            raise ValueError("Each page must have valid source and page metadata.")
+        key = (source, index)
+        if key in parents:
+            raise ValueError("Page source and index pairs must be unique.")
+        parents[key] = page
+
     chunks = split_pdf_pages(pages)
     if not chunks:
         raise ValueError("The PDF produced no text chunks.")
+    for number, chunk in enumerate(chunks, start=1):
+        parent = parents.get((chunk.metadata.get("source"), chunk.metadata.get("page")))
+        start = chunk.metadata.get("start_index")
+        if parent is None or type(start) is not int or start < 0:
+            raise ValueError(f"Chunk {number} cannot be traced to its source page.")
+        if not chunk.page_content.strip() or len(chunk.page_content) > CHUNK_SIZE:
+            raise ValueError(f"Chunk {number} must contain text and at most {CHUNK_SIZE} characters.")
+        if parent.page_content[start:start + len(chunk.page_content)] != chunk.page_content:
+            raise ValueError(f"Chunk {number} does not match its source page text.")
+        if any(chunk.metadata.get(key) != value for key, value in parent.metadata.items() if key != "start_index"):
+            raise ValueError(f"Chunk {number} did not preserve its source page metadata.")
     texts = [chunk.page_content for chunk in chunks]
     model = HuggingFaceEmbeddings(model_name=MODEL_NAME, model_kwargs={"device": "cpu"})
     vectors = model.embed_documents(texts)
-    return len(pages), build_records(chunks, vectors)
+    return build_records(chunks, vectors)
+
+
+def generate_invoice_records() -> tuple[int, list[ChunkRecord]]:
+    pages = load_pdf_pages(DEFAULT_PDF)
+    return len(pages), embed_page_documents(pages)
 
 
 def main() -> int:
