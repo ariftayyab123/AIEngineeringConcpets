@@ -14,11 +14,21 @@ from .invoice_agent import TOOLS, build_invoice_agent
 
 
 class ToolCallingTestModel(FakeMessagesListChatModel):
+    # Purpose: Provide the bind tools helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: tools, **kwargs
+    # Output: Return the computed result.
+    # Design: Keep the helper local to the test scenario.
     def bind_tools(self, tools, **kwargs):
         return self
 
 
 class InvoiceAgentTests(unittest.TestCase):
+    # Purpose: Check both tools share one model initialization.
+    # Why: Detect a regression in invoice agent.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_both_tools_share_one_model_initialization(self) -> None:
         model = ToolCallingTestModel(responses=[AIMessage(content="test")])
         with patch("agent.invoice_agent.initialize_model", return_value=model) as initialize:
@@ -28,6 +38,11 @@ class InvoiceAgentTests(unittest.TestCase):
         self.assertIs(create.call_args.kwargs["model"], model)
         self.assertEqual([tool.name for tool in TOOLS], ["search_invoices", "search_invoice_ocr_status"])
 
+    # Purpose: Check runtime executes tools and preserves matching call ids.
+    # Why: Detect a regression in invoice agent.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_runtime_executes_tools_and_preserves_matching_call_ids(self) -> None:
         semantic_chunk = {
             "id": "sample-p0-c0", "source": "sample.pdf", "page": 0, "distance": 0.2,

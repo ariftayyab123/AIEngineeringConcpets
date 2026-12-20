@@ -18,6 +18,11 @@ from .ocr_enrichment import (
 
 
 class PageEnrichmentTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self) -> None:
         self.pdf_path = Path("data/sample.pdf").resolve()
         self.document_hash = sha256(b"sample PDF").hexdigest()
@@ -31,6 +36,11 @@ class PageEnrichmentTests(unittest.TestCase):
         ]
         self.observations = [self.observation(0, "paid"), self.observation(1, "UNPAID")]
 
+    # Purpose: Provide the observation helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: page (int), raw_text (str)
+    # Output: Return PageOcrObservation.
+    # Design: Keep the helper local to the test scenario.
     def observation(self, page: int, raw_text: str) -> PageOcrObservation:
         return {
             "document_sha256": self.document_hash,
@@ -41,6 +51,11 @@ class PageEnrichmentTests(unittest.TestCase):
             "raw_text": raw_text,
         }
 
+    # Purpose: Provide the enrich helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: observations (list[PageOcrObservation] | None)
+    # Output: Return list[Document].
+    # Design: Keep the helper local to the test scenario.
     def enrich(self, observations: list[PageOcrObservation] | None = None) -> list[Document]:
         return enrich_page_documents(
             self.pages,
@@ -49,6 +64,11 @@ class PageEnrichmentTests(unittest.TestCase):
             document_sha256=self.document_hash,
         )
 
+    # Purpose: Check preserves original text metadata and document identity.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_preserves_original_text_metadata_and_document_identity(self) -> None:
         before = deepcopy(self.pages)
         enriched = self.enrich()
@@ -66,6 +86,11 @@ class PageEnrichmentTests(unittest.TestCase):
         enriched[0].metadata["custom"]["labels"].append("copy only")
         self.assertEqual(self.pages, before)
 
+    # Purpose: Check matches page indexes instead of list positions.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_matches_page_indexes_instead_of_list_positions(self) -> None:
         self.pages.reverse()
         enriched = self.enrich()
@@ -73,6 +98,11 @@ class PageEnrichmentTests(unittest.TestCase):
         self.assertEqual([page.metadata["ocr_raw_text"] for page in enriched], ["UNPAID", "paid"])
         self.assertEqual([page.metadata["ocr_status_terms"] for page in enriched], ["UNPAID", "PAID"])
 
+    # Purpose: Check empty unrecognized and ambiguous ocr.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_empty_unrecognized_and_ambiguous_ocr(self) -> None:
         for raw_text, state, terms in (
             ("", "not_detected", ""),
@@ -92,6 +122,11 @@ class PageEnrichmentTests(unittest.TestCase):
                     self.pages[0].page_content + (OCR_HEADER + raw_text if raw_text.strip() else ""),
                 )
 
+    # Purpose: Check rejects missing duplicate unknown and wrong document observations.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_rejects_missing_duplicate_unknown_and_wrong_document_observations(self) -> None:
         wrong_document = {**self.observations[0], "document_sha256": sha256(b"other PDF").hexdigest()}
         for observations, message in (
@@ -106,6 +141,11 @@ class PageEnrichmentTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     self.enrich(observations)
 
+    # Purpose: Check rejects invalid pages and repeated enrichment.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_rejects_invalid_pages_and_repeated_enrichment(self) -> None:
         for metadata, message in (
             ({"page": -1}, "page indexes"),
@@ -125,6 +165,11 @@ class PageEnrichmentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no pages"):
             enrich_page_documents([], [], pdf_path=self.pdf_path, document_sha256=self.document_hash)
 
+    # Purpose: Check rejects invalid observation provenance.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_rejects_invalid_observation_provenance(self) -> None:
         for field, value in (
             ("image_index", True), ("image_index", -1),
@@ -140,6 +185,11 @@ class PageEnrichmentTests(unittest.TestCase):
 
 
 class SampleEnrichmentTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self) -> None:
         self.directory = TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
@@ -175,9 +225,19 @@ class SampleEnrichmentTests(unittest.TestCase):
         self.addCleanup(ocr_patch.stop)
         self.ocr = ocr_patch.start()
 
+    # Purpose: Provide the load helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: No explicit arguments.
+    # Output: Return tuple[list[Document], list[Document]].
+    # Design: Keep the helper local to the test scenario.
     def load(self) -> tuple[list[Document], list[Document]]:
         return load_enriched_sample_pages(self.pdf_path, self.image_dir)
 
+    # Purpose: Check verifies images and retains inputs without writes.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_verifies_images_and_retains_inputs_without_writes(self) -> None:
         before = {path: path.read_bytes() for path in [self.pdf_path, *self.paths]}
         original_documents = deepcopy(self.documents)
@@ -191,6 +251,11 @@ class SampleEnrichmentTests(unittest.TestCase):
         self.assertEqual({path: path.read_bytes() for path in before}, before)
         self.assertEqual(set(self.root.rglob("*")), {self.pdf_path, self.image_dir, *self.paths})
 
+    # Purpose: Check rejects missing or swapped images before ocr.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_rejects_missing_or_swapped_images_before_ocr(self) -> None:
         self.paths[0].write_bytes(self.paths[1].read_bytes())
         with self.assertRaisesRegex(ValueError, "does not match PDF page 1"):
@@ -201,6 +266,11 @@ class SampleEnrichmentTests(unittest.TestCase):
             self.load()
         self.ocr.assert_not_called()
 
+    # Purpose: Check rejects invalid pdf paths before loading.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_rejects_invalid_pdf_paths_before_loading(self) -> None:
         other = self.root / "sample.txt"
         other.touch()
@@ -212,6 +282,11 @@ class SampleEnrichmentTests(unittest.TestCase):
         self.loader.assert_not_called()
         self.ocr.assert_not_called()
 
+    # Purpose: Check rejects unreviewed page count and incomplete extraction.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_rejects_unreviewed_page_count_and_incomplete_extraction(self) -> None:
         self.reader.return_value.pages = self.pdf_pages[:3]
         with self.assertRaisesRegex(ValueError, "requires four pages"):
@@ -222,11 +297,21 @@ class SampleEnrichmentTests(unittest.TestCase):
             self.load()
         self.ocr.assert_not_called()
 
+    # Purpose: Check rejects inputs changed during ocr.
+    # Why: Detect a regression in ocr enrichment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_rejects_inputs_changed_during_ocr(self) -> None:
         for path, message in ((self.pdf_path, "PDF changed"), (self.paths[0], "images changed")):
             with self.subTest(path=path):
                 original_bytes = path.read_bytes()
 
+                # Purpose: Provide the change input helper for this test.
+                # Why: Reuse the fixture or simulated operation.
+                # Input: _image_directory (Path)
+                # Output: Return list.
+                # Design: Keep the helper local to the test scenario.
                 def change_input(_image_directory: Path) -> list:
                     path.write_bytes(b"changed during OCR")
                     return self.results

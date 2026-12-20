@@ -26,6 +26,11 @@ class OcrStatusEvidence(TypedDict):
     metadata: ChunkMetadata
 
 
+# Purpose: Retrieve actual stamp evidence by exact status.
+# Why: Provide page-level observations with verified provenance.
+# Input: status (str)
+# Output: List of validated OCR evidence.
+# Design: Reject unsupported statuses and skip invalid candidates; propagate database failures.
 def search_ocr_status_evidence(status: str) -> list[OcrStatusEvidence]:
     """Return validated OCR evidence for a controlled uppercase status term.
 
@@ -96,6 +101,11 @@ def search_ocr_status_evidence(status: str) -> list[OcrStatusEvidence]:
     return sorted(evidence, key=lambda item: (item["source"], item["page"], item["id"]))
 
 
+# Purpose: Inspect exact OCR status evidence.
+# Why: Allow the ocr evidence search workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Read validated OCR status evidence from the existing collection.")
     parser.add_argument("statuses", nargs="*", metavar="STATUS", help="Controlled OCR statuses; defaults to all four.")

@@ -8,6 +8,11 @@ from langchain.tools import tool
 from retrieval.ocr_evidence_search import SUPPORTED_STATUSES, search_ocr_status_evidence
 
 
+# Purpose: Retrieve and format OCR stamp evidence.
+# Why: Give the agent source pages and observed status words.
+# Input: status (Literal['PAID', 'UNPAID', 'REFUNDED', 'CANCELLED'])
+# Output: Formatted evidence text.
+# Design: Use controlled uppercase status terms and one-based pages.
 @tool
 def search_invoice_ocr_status(status: Literal["PAID", "UNPAID", "REFUNDED", "CANCELLED"]) -> str:
     """Return validated OCR status-stamp evidence with source pages and provenance.
@@ -41,6 +46,11 @@ def search_invoice_ocr_status(status: Literal["PAID", "UNPAID", "REFUNDED", "CAN
     )
 
 
+# Purpose: Run the OCR status tool example.
+# Why: Allow the ocr status search tool workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     print(f"Tool: {search_invoice_ocr_status.name}")
     print(f"Input schema: {json.dumps(search_invoice_ocr_status.args, sort_keys=True)}")

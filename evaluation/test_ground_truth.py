@@ -8,6 +8,11 @@ from .ground_truth import REVIEWED_CHUNKS
 
 
 class GroundTruthTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self) -> None:
         self.ids = list(REVIEWED_CHUNKS)
         self.records = {
@@ -21,6 +26,11 @@ class GroundTruthTests(unittest.TestCase):
         self.collection = Mock()
         self.collection.get.return_value = self.records
 
+    # Purpose: Check ranked id mapping.
+    # Why: Detect a regression in ground truth.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_ranked_id_mapping(self) -> None:
         # Mixed synthetic labels expose accidental reliance on text or record order.
         labels = {key: int(index < 6) for index, key in enumerate(self.ids)}
@@ -40,6 +50,11 @@ class GroundTruthTests(unittest.TestCase):
         self.assertIn("Precision@3: 0.67", output.getvalue())
         self.assertIn("Recall@3: 0.333", output.getvalue())
 
+    # Purpose: Check unknown retrieved id.
+    # Why: Detect a regression in ground truth.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_unknown_retrieved_id(self) -> None:
         chunks = [
             {"id": "unknown", "text": "test", "source": "sample.pdf", "page": 0, "distance": 1.0},
@@ -54,6 +69,11 @@ class GroundTruthTests(unittest.TestCase):
         ):
             experiment.main()
 
+    # Purpose: Check changed stored text.
+    # Why: Detect a regression in ground truth.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_changed_stored_text(self) -> None:
         self.records["documents"][0] = "Changed text"
         with (

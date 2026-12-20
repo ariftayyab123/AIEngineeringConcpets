@@ -22,10 +22,20 @@ CHECKS = {"answer": {"passed": True, "reason": "Supported answer."}}
 
 
 class AgentAttemptTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self):
         self.agent = Mock()
         self.result = {"messages": [AIMessage(content="Supported answer.")]}
 
+    # Purpose: Check transient failure then success keeps both timed attempts.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_transient_failure_then_success_keeps_both_timed_attempts(self):
         self.agent.invoke.side_effect = [httpx.ConnectError("connection refused"), self.result]
         with (
@@ -56,6 +66,11 @@ class AgentAttemptTests(unittest.TestCase):
         self.assertEqual(summary["metrics"]["end_to_end_attempt_success"], 0.5)
         self.assertEqual(summary["metrics"]["final_request_success_after_retry"], 1.0)
 
+    # Purpose: Check error categories preserve original exception classes and timing.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_error_categories_preserve_original_exception_classes_and_timing(self):
         for error, outcome, transient in (
             (httpx.ConnectTimeout("connect timed out"), "transport_error", True),
@@ -80,6 +95,11 @@ class AgentAttemptTests(unittest.TestCase):
                 self.assertFalse(report["passed"])
                 sleep.assert_not_called()
 
+    # Purpose: Check timeout retry is bounded and never loses failed attempts.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_timeout_retry_is_bounded_and_never_loses_failed_attempts(self):
         for error in (httpx.ConnectTimeout("connect"), httpx.ReadTimeout("read")):
             with self.subTest(exception=type(error).__name__):
@@ -97,6 +117,11 @@ class AgentAttemptTests(unittest.TestCase):
                 self.assertEqual(summary["metrics"]["transport_reliability"], 0.0)
                 self.assertIsNone(summary["metrics"]["conditional_success"])
 
+    # Purpose: Check quality failure is not retried.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_quality_failure_is_not_retried(self):
         self.agent.invoke.return_value = self.result
         checks = {"citation": {"passed": False, "reason": "Missing citation."}}
@@ -111,6 +136,11 @@ class AgentAttemptTests(unittest.TestCase):
         self.assertEqual(report["checks"], checks)
         self.assertTrue(report["messages"])
 
+    # Purpose: Check unexpected execution and evaluator errors are not retried.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_unexpected_execution_and_evaluator_errors_are_not_retried(self):
         self.agent.invoke.side_effect = ValueError("bad input")
         with patch(f"{ATTEMPTS}.sleep") as sleep:
@@ -130,6 +160,11 @@ class AgentAttemptTests(unittest.TestCase):
         self.assertFalse(attempt["is_transient"])
         self.assertTrue(attempt["messages"])
 
+    # Purpose: Check wrapped timeout keeps wrapper type and handles context cycles.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_wrapped_timeout_keeps_wrapper_type_and_handles_context_cycles(self):
         wrapped = ConnectionError("provider wrapper")
         wrapped.__cause__ = httpx.ReadTimeout("read timed out")
@@ -152,6 +187,11 @@ class AgentAttemptTests(unittest.TestCase):
         unknown.__context__ = unknown
         self.assertEqual(classify_runtime_failure(unknown), ("execution_error", False))
 
+    # Purpose: Check invalid retry configuration fails before execution.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_retry_configuration_fails_before_execution(self):
         for options in (
             {"max_attempts": 0}, {"max_attempts": True}, {"max_attempts": 6},
@@ -164,6 +204,11 @@ class AgentAttemptTests(unittest.TestCase):
                     run_case_attempts(self.agent, CASE, model="qwen3.5:4b", **options)
         self.agent.invoke.assert_not_called()
 
+    # Purpose: Check cli saves both attempts and preserves existing reports.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_cli_saves_both_attempts_and_preserves_existing_reports(self):
         self.agent.invoke.side_effect = [httpx.ReadTimeout("read timeout"), self.result]
         with TemporaryDirectory() as directory:
@@ -191,6 +236,11 @@ class AgentAttemptTests(unittest.TestCase):
             build.assert_not_called()
             self.assertEqual(output.read_bytes(), before)
 
+    # Purpose: Check cli saves failure duration and returns nonzero.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_cli_saves_failure_duration_and_returns_nonzero(self):
         self.agent.invoke.side_effect = httpx.ConnectTimeout("no connection")
         with TemporaryDirectory() as directory:
@@ -208,6 +258,11 @@ class AgentAttemptTests(unittest.TestCase):
             self.assertEqual(report["attempts"][0]["outcome"], "transport_error")
             self.assertGreaterEqual(report["attempts"][0]["duration_ms"], 0)
 
+    # Purpose: Check aggregation preserves instrumented retries and durations.
+    # Why: Detect a regression in agent attempts.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_aggregation_preserves_instrumented_retries_and_durations(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

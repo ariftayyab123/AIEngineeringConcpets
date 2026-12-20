@@ -11,6 +11,11 @@ from .repeatability_experiment import (
 
 
 class ReliabilityTests(unittest.TestCase):
+    # Purpose: Provide the attempt helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: test_id, outcome, number, previous
+    # Output: Return the computed result.
+    # Design: Keep the helper local to the test scenario.
     def attempt(self, test_id, outcome="passed", number=1, previous=None):
         return {
             "attempt_id": f"r1:{test_id}:a{number}", "round": 1, "test_id": test_id,
@@ -23,6 +28,11 @@ class ReliabilityTests(unittest.TestCase):
             "checks": {},
         }
 
+    # Purpose: Check attempt level denominators include transport errors.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_R01_attempt_level_denominators_include_transport_errors(self):
         attempts = [self.attempt(f"success-{i}") for i in range(18)]
         attempts += [self.attempt(f"error-{i}", "transport_error") for i in range(7)]
@@ -30,6 +40,11 @@ class ReliabilityTests(unittest.TestCase):
         self.assertAlmostEqual(calculate_conditional_success(attempts), 1.0)
         self.assertAlmostEqual(calculate_end_to_end_success(attempts), 0.72)
 
+    # Purpose: Check evaluation failures completed transport.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_R02_evaluation_failures_completed_transport(self):
         attempts = [self.attempt(f"success-{i}") for i in range(8)]
         attempts += [self.attempt(f"failed-{i}", "evaluation_failed") for i in range(2)]
@@ -37,17 +52,32 @@ class ReliabilityTests(unittest.TestCase):
         self.assertAlmostEqual(calculate_conditional_success(attempts), 0.8)
         self.assertAlmostEqual(calculate_end_to_end_success(attempts), 0.8)
 
+    # Purpose: Check no attempts returns undefined.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_R03_no_attempts_returns_undefined(self):
         for metric in (calculate_transport_reliability, calculate_conditional_success, calculate_end_to_end_success, calculate_request_success):
             with self.subTest(metric=metric.__name__):
                 self.assertIsNone(metric([]))
 
+    # Purpose: Check all transport failures.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_R04_all_transport_failures(self):
         attempts = [self.attempt("A01", "transport_error")]
         self.assertEqual(calculate_transport_reliability(attempts), 0.0)
         self.assertIsNone(calculate_conditional_success(attempts))
         self.assertEqual(calculate_end_to_end_success(attempts), 0.0)
 
+    # Purpose: Check retry preserves failure and distinct denominators.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_R05_retry_preserves_failure_and_distinct_denominators(self):
         failure = self.attempt("A04", "transport_error")
         success = self.attempt("A04", number=2, previous=failure["attempt_id"])
@@ -61,12 +91,22 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(attempts, before)
         self.assertEqual(attempts[0]["outcome"], "transport_error")
 
+    # Purpose: Check unknown outcomes raise.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_R06_unknown_outcomes_raise(self):
         for metric in (calculate_transport_reliability, calculate_conditional_success, calculate_end_to_end_success, calculate_request_success):
             with self.subTest(metric=metric.__name__):
                 with self.assertRaisesRegex(ValueError, "Unknown outcome"):
                     metric([self.attempt("A01", "unknown")])
 
+    # Purpose: Check duplicate missing or incorrect retry relationships raise.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_duplicate_missing_or_incorrect_retry_relationships_raise(self):
         first = self.attempt("A01", "transport_error")
         second = self.attempt("A01", number=2, previous=first["attempt_id"])
@@ -82,18 +122,33 @@ class ReliabilityTests(unittest.TestCase):
                     calculate_end_to_end_success(attempts)
         self.assertEqual(calculate_request_success([second, first]), 1.0)
 
+    # Purpose: Check invalid durations and boolean numbers raise.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_durations_and_boolean_numbers_raise(self):
         for field, value in (("duration_ms", -1), ("duration_ms", True), ("duration_ms", float("nan")), ("round", True), ("attempt_number", 0)):
             with self.subTest(field=field, value=value):
                 with self.assertRaises(ValueError):
                     calculate_end_to_end_success([{**self.attempt("A01"), field: value}])
 
+    # Purpose: Check same case in different rounds is a different request.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_same_case_in_different_rounds_is_a_different_request(self):
         attempts = [self.attempt("A01"), {**self.attempt("A01", "transport_error"), "round": 2, "attempt_id": "r2:A01:a1"}]
         self.assertEqual(calculate_request_success(attempts), 0.5)
 
 
 class SavedAttemptImportTests(unittest.TestCase):
+    # Purpose: Check archives and successes become linked attempts without edits.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_archives_and_successes_become_linked_attempts_without_edits(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -120,6 +175,11 @@ class SavedAttemptImportTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Cannot classify"):
                 import_saved_attempts(root, "qwen3.5:4b")
 
+    # Purpose: Check evaluation failure retains failed check details.
+    # Why: Detect a regression in repeatability experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_evaluation_failure_retains_failed_check_details(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

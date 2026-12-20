@@ -13,6 +13,11 @@ from vectorstore.chroma_experiment import FINANCIAL_BENCHMARK_COLLECTION, open_c
 from .benchmark_manifest import validate_benchmark_manifest
 
 
+# Purpose: Remove duplicate document IDs in rank order.
+# Why: Avoid counting multiple chunks from one document more than once.
+# Input: retrieved_chunks (list[dict])
+# Output: Ordered unique IDs.
+# Design: Require a nonempty document ID per chunk.
 def unique_document_ids(retrieved_chunks: list[dict]) -> list[str]:
     """Keep unique document IDs in retrieval order within a verified tenant."""
     ids = [chunk.get("document_id") for chunk in retrieved_chunks]
@@ -21,6 +26,11 @@ def unique_document_ids(retrieved_chunks: list[dict]) -> list[str]:
     return list(dict.fromkeys(ids))
 
 
+# Purpose: Score retrieved document IDs.
+# Why: Measure retrieval coverage and relevance.
+# Input: retrieved_document_ids (list[str]), relevant_document_ids (list[str])
+# Output: Metrics dictionary.
+# Design: Validate IDs and compare against ground truth.
 def evaluate_document_retrieval(
     retrieved_document_ids: list[str], relevant_document_ids: list[str],
 ) -> dict:
@@ -45,6 +55,11 @@ def evaluate_document_retrieval(
     }
 
 
+# Purpose: Count wrong and missing tenant identities.
+# Why: Measure whether evidence respects the authorized scope.
+# Input: retrieved_chunks (list[dict]), authorized_tenant_id (str)
+# Output: Scope report.
+# Design: Count missing metadata and wrong tenant values.
 def evaluate_tenant_scope(retrieved_chunks: list[dict], authorized_tenant_id: str) -> dict:
     """Count wrong and unverifiable tenant identities in returned evidence."""
     if not isinstance(authorized_tenant_id, str) or not authorized_tenant_id.strip():
@@ -60,6 +75,11 @@ def evaluate_tenant_scope(retrieved_chunks: list[dict], authorized_tenant_id: st
             "total_returned_chunks": len(retrieved_chunks), "passed": wrong == missing == 0}
 
 
+# Purpose: Execute retrieval and check tenant metadata.
+# Why: Track scope violations and execution errors in evaluation.
+# Input: fetch, tenant (str)
+# Output: Chunks and scope report.
+# Design: Measure elapsed time and handle scope and execution exceptions.
 def _check_scope(fetch, tenant: str) -> tuple[list[dict], dict]:
     started = perf_counter()
     try:
@@ -74,6 +94,11 @@ def _check_scope(fetch, tenant: str) -> tuple[list[dict], dict]:
     return chunks, {**evaluate_tenant_scope(chunks, tenant), "blocked_violation": False, "retrieval_ms": elapsed}
 
 
+# Purpose: Classify a retrieval case result.
+# Why: Distinguish correct empty results from failures and scope violations.
+# Input: ids (list[str]), relevant (list[str]), scope (dict), exact (bool)
+# Output: Outcome label.
+# Design: Use expected relevant IDs and the scope report.
 def _outcome(ids: list[str], relevant: list[str], scope: dict, *, exact: bool = False) -> str:
     if "execution_error_type" in scope:
         return "execution_error"
@@ -90,6 +115,11 @@ def _outcome(ids: list[str], relevant: list[str], scope: dict, *, exact: bool = 
     return "no_match_success" if exact else "no_results"
 
 
+# Purpose: Evaluate retrieval for the financial benchmark.
+# Why: Measure retrieval quality, scope and latency.
+# Input: manifest (dict), limit (int), collection_name (str | None)
+# Output: Benchmark report dictionary.
+# Design: Require a valid cutoff and compatible collection.
 def run_pilot(manifest: dict, limit: int = 5, *, collection_name: str | None = None) -> dict:
     validate_benchmark_manifest(manifest)
     if type(limit) is not int or limit < 1:
@@ -138,6 +168,11 @@ def run_pilot(manifest: dict, limit: int = 5, *, collection_name: str | None = N
             invoice_number = invoice_numbers[key]
             chunk_ids = []
 
+            # Purpose: Retrieve metadata for the case's exact invoice lookup.
+            # Why: Reuse the same scope check for exact retrieval.
+            # Input: No explicit arguments.
+            # Output: Returned invoice metadata.
+            # Design: Supply the authorized tenant and exact invoice number.
             def fetch_exact():
                 response = lookup_tenant_invoice(
                     collection, authorized_tenant_id=tenant, invoice_number=invoice_number,
@@ -212,6 +247,11 @@ def run_pilot(manifest: dict, limit: int = 5, *, collection_name: str | None = N
             "k": limit, "cases": cases, "summary": summary}
 
 
+# Purpose: Measure financial retrieval quality and tenant scope.
+# Why: Allow the retrieval quality workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and any requested diagnostic files.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)

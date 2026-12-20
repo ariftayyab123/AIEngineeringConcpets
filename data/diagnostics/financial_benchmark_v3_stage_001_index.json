@@ -1,0 +1,10 @@
+{
+  "collection": "financial_benchmark_v3_stage_001",
+  "dataset_fingerprint": "sha256:c462e1830c68b8607c6c997c88cc66d26beb326656ecaeecbe2162bd59f6c996",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimensions": 384,
+  "expected_evidence_count": 1000,
+  "actual_evidence_count": 1000,
+  "unique_chunk_ids": 1000,
+  "verified": true
+}

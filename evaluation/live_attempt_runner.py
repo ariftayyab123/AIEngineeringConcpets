@@ -18,6 +18,11 @@ from .repeatability_experiment import AttemptRecord, Outcome
 from .test_cases import AGENT_TOOL_CASES
 
 
+# Purpose: Classify an exception and retry eligibility.
+# Why: Distinguish transport failures from execution failures.
+# Input: error (Exception)
+# Output: Outcome and retry boolean.
+# Design: Use the transient transport retry allowlist.
 def classify_runtime_failure(error: Exception) -> tuple[Outcome, bool]:
     """Keep transport classification separate from the narrower retry allowlist."""
     current: BaseException | None = error
@@ -32,6 +37,11 @@ def classify_runtime_failure(error: Exception) -> tuple[Outcome, bool]:
     return "execution_error", False
 
 
+# Purpose: Resolve the case, model and agent.
+# Why: Complete setup before timing begins.
+# Input: test_id (str), agent (Runnable | None), model (str | None), case (dict | None)
+# Output: Agent, model identity and case.
+# Design: Require a valid case and model name.
 def _prepare_execution(
     test_id: str, agent: Runnable | None, model: str | None, case: dict | None,
 ) -> tuple[Runnable, str, dict]:
@@ -47,6 +57,11 @@ def _prepare_execution(
     return agent, model, case
 
 
+# Purpose: Validate request and attempt identifiers.
+# Why: Keep diagnostic records linked to the correct request.
+# Input: request_id (str), test_id (str), number (int)
+# Output: No value; raises if invalid.
+# Design: Require nonempty IDs and positive integer attempt number.
 def _validate_identity(request_id: str, test_id: str, number: int) -> None:
     if any(not isinstance(value, str) or not value.strip() for value in (request_id, test_id)):
         raise ValueError("request_id and test_id must contain text.")
@@ -54,6 +69,11 @@ def _validate_identity(request_id: str, test_id: str, number: int) -> None:
         raise ValueError("attempt_number must be a positive integer.")
 
 
+# Purpose: Sum complete provider timing values.
+# Why: Compare provider duration with wall-clock duration.
+# Input: messages (list[dict])
+# Output: Milliseconds or None.
+# Design: Convert Ollama nanoseconds to milliseconds; preserve unknown times.
 def _model_duration_ms(messages: list[dict]) -> float | None:
     """Sum complete Ollama call timings, converting its nanoseconds to milliseconds.
 
@@ -69,6 +89,11 @@ def _model_duration_ms(messages: list[dict]) -> float | None:
     return sum(durations) / 1_000_000
 
 
+# Purpose: Execute and time one agent attempt.
+# Why: Capture outcome and evidence for diagnosis.
+# Input: request_id (str), test_id (str), attempt_number (int), agent (Runnable | None), model (str | None), case (dict | None), round_number (int), profile (bool)
+# Output: Attempt record.
+# Design: Complete setup first; record failures and do not retry here.
 def execute_instrumented_attempt(
     request_id: str, test_id: str, attempt_number: int, *,
     agent: Runnable | None = None, model: str | None = None,
@@ -164,6 +189,11 @@ def execute_instrumented_attempt(
     return attempt
 
 
+# Purpose: Coordinate retries for a logical request.
+# Why: Recover from permitted transient errors and retain attempt history.
+# Input: request_id (str), test_id (str), max_attempts (int), agent (Runnable | None), model (str | None), case (dict | None), round_number (int), retry_delay_seconds (float), profile (bool)
+# Output: Logical request result.
+# Design: Limit attempts and retry eligible transport errors only.
 def execute_request_with_retries(
     request_id: str, test_id: str, max_attempts: int = 2, *,
     agent: Runnable | None = None, model: str | None = None,

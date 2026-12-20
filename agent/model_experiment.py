@@ -8,6 +8,11 @@ from langchain_ollama import ChatOllama
 from langchain_openrouter import ChatOpenRouter
 
 
+# Purpose: Create the configured chat model.
+# Why: Use a common model interface across Ollama and OpenRouter.
+# Input: No explicit arguments.
+# Output: Configured chat model.
+# Design: Require positive timeout and token limit; hosted provider requires a key.
 def initialize_model() -> BaseChatModel:
     load_dotenv(Path(__file__).resolve().parents[1] / ".env")
     provider = os.environ.get("LLM_PROVIDER", "openai_compatible").strip().lower()
@@ -44,6 +49,11 @@ def initialize_model() -> BaseChatModel:
     )
 
 
+# Purpose: Test configured model connectivity.
+# Why: Allow the model experiment workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Validation: Expected an AIMessage with a nonempty text response.
 def main() -> None:
     try:
         model = initialize_model()

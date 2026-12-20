@@ -29,6 +29,11 @@ class PageImages(TypedDict):
     images: list[ImageDetails]
 
 
+# Purpose: Inspect images on each PDF page.
+# Why: Locate image evidence for OCR.
+# Input: pdf_path (Path), output_directory (Path | None)
+# Output: List of image inspection records.
+# Design: Export only when an output directory is supplied.
 def inspect_pdf_images(
     pdf_path: Path, output_directory: Path | None = None
 ) -> list[PageImages]:
@@ -70,6 +75,11 @@ def inspect_pdf_images(
     return records
 
 
+# Purpose: Inspect and optionally export PDF images.
+# Why: Allow the pdf image inspection workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and an integer exit code.
+# Design: Use the module workflow and report its result.
 def main() -> int:
     parser = argparse.ArgumentParser(description="Inspect and optionally export embedded PDF images.")
     parser.add_argument("pdf_path", nargs="?", type=Path, default=DEFAULT_PDF)

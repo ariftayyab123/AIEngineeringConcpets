@@ -25,6 +25,11 @@ class StatusMetadataMatch(TypedDict):
     metadata: ChunkMetadata
 
 
+# Purpose: Find chunks with an exact OCR metadata status.
+# Why: Compare metadata lookup with semantic search.
+# Input: collection (Collection), status (str)
+# Output: Sorted list of metadata matches.
+# Design: Use equality and require complete unique records.
 def get_chunks_by_ocr_status(collection: Collection, status: str) -> list[StatusMetadataMatch]:
     """Return unranked exact metadata matches for a known uppercase status term.
 
@@ -61,6 +66,11 @@ def get_chunks_by_ocr_status(collection: Collection, status: str) -> list[Status
     return sorted(matches, key=lambda match: (match["page"], match["id"]))
 
 
+# Purpose: Print the metadata match and supporting text.
+# Why: Inspect whether the chunk contains the observed OCR evidence.
+# Input: text (str), metadata (ChunkMetadata), status (str)
+# Output: Console output.
+# Design: Display status and source evidence together.
 def _print_evidence(text: str, metadata: ChunkMetadata, status: str) -> None:
     print(f"Requested complete status word in chunk text: {status in detect_status_terms(text)}")
     print("Parent-page OCR metadata:")
@@ -71,6 +81,11 @@ def _print_evidence(text: str, metadata: ChunkMetadata, status: str) -> None:
     print(f"Text:\n{text}")
 
 
+# Purpose: Compare exact OCR metadata and semantic retrieval.
+# Why: Allow the ocr metadata filter experiment workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Validation: A collection changed during the metadata filtering experiment.
 def main() -> None:
     verify_enriched_invoice_records()
     client = chromadb.PersistentClient(path=CHROMA_DIRECTORY)

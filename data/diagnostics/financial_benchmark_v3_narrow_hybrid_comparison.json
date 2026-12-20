@@ -1,0 +1,6504 @@
+{
+  "collection": "financial_benchmark_v3_stage_001",
+  "dataset_fingerprint": "sha256:c462e1830c68b8607c6c997c88cc66d26beb326656ecaeecbe2162bd59f6c996",
+  "query_set_fingerprint": "sha256:3c436d96631417c8a2a4199e94035908ba476f43bd3dc360acf1e9498d0f9b0c",
+  "document_count": 1000,
+  "evidence_count": 1000,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "fusion": "equal reciprocal rank fusion, constant 60; BM25 k1=1.5 b=0.75",
+  "latency_scope": "warm search including per-query tenant corpus fetch and BM25 scoring; nearest-rank p95",
+  "summary": [
+    {
+      "method": "dense",
+      "k": 5,
+      "semantic_samples": 15,
+      "precision": 0.09333333333333334,
+      "recall": 0.04624338624338624,
+      "p50_ms": 29.514400055631995,
+      "p95_ms": 48.02650003693998,
+      "ranking_misses": 48,
+      "mean_recall_ceiling": 0.6383597883597883,
+      "wrong_tenant_chunks": 0,
+      "missing_tenant_chunks": 0,
+      "blocked_scope_errors": 0,
+      "execution_errors": 0,
+      "scope_checks": 20
+    },
+    {
+      "method": "dense",
+      "k": 7,
+      "semantic_samples": 15,
+      "precision": 0.11428571428571428,
+      "recall": 0.07211640211640212,
+      "p50_ms": 29.801199911162257,
+      "p95_ms": 49.686199985444546,
+      "ranking_misses": 63,
+      "mean_recall_ceiling": 0.7603703703703704,
+      "wrong_tenant_chunks": 0,
+      "missing_tenant_chunks": 0,
+      "blocked_scope_errors": 0,
+      "execution_errors": 0,
+      "scope_checks": 20
+    },
+    {
+      "method": "dense",
+      "k": 10,
+      "semantic_samples": 15,
+      "precision": 0.08666666666666667,
+      "recall": 0.07767195767195767,
+      "p50_ms": 29.023699928075075,
+      "p95_ms": 39.38990004826337,
+      "ranking_misses": 86,
+      "mean_recall_ceiling": 0.8952380952380953,
+      "wrong_tenant_chunks": 0,
+      "missing_tenant_chunks": 0,
+      "blocked_scope_errors": 0,
+      "execution_errors": 0,
+      "scope_checks": 20
+    },
+    {
+      "method": "hybrid",
+      "k": 5,
+      "semantic_samples": 15,
+      "precision": 0.17333333333333334,
+      "recall": 0.06656084656084656,
+      "p50_ms": 74.36780002899468,
+      "p95_ms": 250.42529997881502,
+      "ranking_misses": 42,
+      "mean_recall_ceiling": 0.6383597883597883,
+      "wrong_tenant_chunks": 0,
+      "missing_tenant_chunks": 0,
+      "blocked_scope_errors": 0,
+      "execution_errors": 0,
+      "scope_checks": 20
+    },
+    {
+      "method": "hybrid",
+      "k": 7,
+      "semantic_samples": 15,
+      "precision": 0.18095238095238095,
+      "recall": 0.22515873015873017,
+      "p50_ms": 74.39229998271912,
+      "p95_ms": 90.76390007976443,
+      "ranking_misses": 56,
+      "mean_recall_ceiling": 0.7603703703703704,
+      "wrong_tenant_chunks": 0,
+      "missing_tenant_chunks": 0,
+      "blocked_scope_errors": 0,
+      "execution_errors": 0,
+      "scope_checks": 20
+    },
+    {
+      "method": "hybrid",
+      "k": 10,
+      "semantic_samples": 15,
+      "precision": 0.17333333333333334,
+      "recall": 0.26875661375661375,
+      "p50_ms": 72.54760002251714,
+      "p95_ms": 92.05599990673363,
+      "ranking_misses": 73,
+      "mean_recall_ceiling": 0.8952380952380953,
+      "wrong_tenant_chunks": 0,
+      "missing_tenant_chunks": 0,
+      "blocked_scope_errors": 0,
+      "execution_errors": 0,
+      "scope_checks": 20
+    }
+  ],
+  "by_query_type": [
+    {
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 5,
+      "samples": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "p50_ms": 26.915600057691336,
+      "p95_ms": 33.54940004646778,
+      "mean_recall_ceiling": 1.0,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 7,
+      "samples": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "p50_ms": 26.479699998162687,
+      "p95_ms": 35.513700102455914,
+      "mean_recall_ceiling": 1.0,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 10,
+      "samples": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "p50_ms": 26.659599971026182,
+      "p95_ms": 27.97409996856004,
+      "mean_recall_ceiling": 1.0,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 5,
+      "samples": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "p50_ms": 70.6470999866724,
+      "p95_ms": 77.00849999673665,
+      "mean_recall_ceiling": 1.0,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 7,
+      "samples": 5,
+      "precision": 0.05714285714285714,
+      "recall": 0.4,
+      "p50_ms": 70.63860003836453,
+      "p95_ms": 74.53420001547784,
+      "mean_recall_ceiling": 1.0,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 10,
+      "samples": 5,
+      "precision": 0.04,
+      "recall": 0.4,
+      "p50_ms": 70.80430001951754,
+      "p95_ms": 72.54760002251714,
+      "mean_recall_ceiling": 1.0,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 5,
+      "samples": 5,
+      "precision": 0.2,
+      "recall": 0.10317460317460317,
+      "p50_ms": 31.641399953514338,
+      "p95_ms": 48.02650003693998,
+      "mean_recall_ceiling": 0.4575396825396825,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 7,
+      "samples": 5,
+      "precision": 0.2571428571428571,
+      "recall": 0.16412698412698412,
+      "p50_ms": 33.91550004016608,
+      "p95_ms": 49.686199985444546,
+      "mean_recall_ceiling": 0.6405555555555555,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 10,
+      "samples": 5,
+      "precision": 0.2,
+      "recall": 0.18079365079365078,
+      "p50_ms": 32.603600062429905,
+      "p95_ms": 39.38990004826337,
+      "mean_recall_ceiling": 0.8428571428571429,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 5,
+      "samples": 5,
+      "precision": 0.24000000000000002,
+      "recall": 0.08428571428571428,
+      "p50_ms": 78.39469995815307,
+      "p95_ms": 250.42529997881502,
+      "mean_recall_ceiling": 0.4575396825396825,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 7,
+      "samples": 5,
+      "precision": 0.22857142857142856,
+      "recall": 0.12079365079365079,
+      "p50_ms": 76.62800000980496,
+      "p95_ms": 90.76390007976443,
+      "mean_recall_ceiling": 0.6405555555555555,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 10,
+      "samples": 5,
+      "precision": 0.26,
+      "recall": 0.22396825396825396,
+      "p50_ms": 76.58489991445094,
+      "p95_ms": 92.05599990673363,
+      "mean_recall_ceiling": 0.8428571428571429,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 5,
+      "samples": 5,
+      "precision": 0.08,
+      "recall": 0.035555555555555556,
+      "p50_ms": 29.514400055631995,
+      "p95_ms": 29.894999926909804,
+      "mean_recall_ceiling": 0.4575396825396825,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 7,
+      "samples": 5,
+      "precision": 0.08571428571428572,
+      "recall": 0.05222222222222222,
+      "p50_ms": 29.21900001820177,
+      "p95_ms": 31.19210002478212,
+      "mean_recall_ceiling": 0.6405555555555555,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 10,
+      "samples": 5,
+      "precision": 0.060000000000000005,
+      "recall": 0.05222222222222222,
+      "p50_ms": 30.762000009417534,
+      "p95_ms": 37.05220005940646,
+      "mean_recall_ceiling": 0.8428571428571429,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 5,
+      "samples": 5,
+      "precision": 0.28,
+      "recall": 0.1153968253968254,
+      "p50_ms": 74.36780002899468,
+      "p95_ms": 79.21319990418851,
+      "mean_recall_ceiling": 0.4575396825396825,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 7,
+      "samples": 5,
+      "precision": 0.2571428571428571,
+      "recall": 0.15468253968253967,
+      "p50_ms": 76.26699993852526,
+      "p95_ms": 83.1621999386698,
+      "mean_recall_ceiling": 0.6405555555555555,
+      "scope_failures": 0
+    },
+    {
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 10,
+      "samples": 5,
+      "precision": 0.22,
+      "recall": 0.1823015873015873,
+      "p50_ms": 74.88079997710884,
+      "p95_ms": 78.63399991765618,
+      "mean_recall_ceiling": 0.8428571428571429,
+      "scope_failures": 0
+    }
+  ],
+  "exact_negative_checks": [
+    {
+      "query_id": "Q026",
+      "no_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 0,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 2.331600058823824
+      }
+    },
+    {
+      "query_id": "Q027",
+      "no_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 0,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 2.772199921309948
+      }
+    },
+    {
+      "query_id": "Q028",
+      "no_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 0,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 1.9659000681713223
+      }
+    },
+    {
+      "query_id": "Q029",
+      "no_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 0,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 1.9316000398248434
+      }
+    },
+    {
+      "query_id": "Q030",
+      "no_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 0,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 2.1564000053331256
+      }
+    }
+  ],
+  "exact_positive_checks": [
+    {
+      "query_id": "Q001",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 2.281100023537874
+      }
+    },
+    {
+      "query_id": "Q002",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 2.051200019195676
+      }
+    },
+    {
+      "query_id": "Q006",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 2.1069999784231186
+      }
+    },
+    {
+      "query_id": "Q007",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 1.84449995867908
+      }
+    },
+    {
+      "query_id": "Q011",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 1.7769000260159373
+      }
+    },
+    {
+      "query_id": "Q012",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 1.8999999156221747
+      }
+    },
+    {
+      "query_id": "Q016",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 1.8708000425249338
+      }
+    },
+    {
+      "query_id": "Q017",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 3.311700071208179
+      }
+    },
+    {
+      "query_id": "Q021",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 2.324800007045269
+      }
+    },
+    {
+      "query_id": "Q022",
+      "exact_match_success": true,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 1,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 1.852200017310679
+      }
+    }
+  ],
+  "cases": [
+    {
+      "query_id": "N001",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 66.14219991024584
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_001",
+          "invoice_017",
+          "invoice_101",
+          "invoice_053",
+          "invoice_009"
+        ],
+        "relevant_documents_retrieved": 3,
+        "relevant_retrieved": 3,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.6,
+        "total_relevant_documents": 15,
+        "recall": 0.2,
+        "irrelevant_document_ids": [
+          "invoice_001",
+          "invoice_009"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_037",
+          "invoice_061",
+          "invoice_089",
+          "invoice_097",
+          "invoice_113",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N001",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 28.1358000356704
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_093",
+          "invoice_009",
+          "invoice_153",
+          "invoice_057",
+          "invoice_061"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 15,
+        "recall": 0.06666666666666667,
+        "irrelevant_document_ids": [
+          "invoice_093",
+          "invoice_009",
+          "invoice_153",
+          "invoice_057"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_017",
+          "invoice_037",
+          "invoice_053",
+          "invoice_089",
+          "invoice_097",
+          "invoice_101",
+          "invoice_113",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N001",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 65.41889999061823
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_001",
+          "invoice_017",
+          "invoice_101",
+          "invoice_053",
+          "invoice_009",
+          "invoice_093",
+          "invoice_010"
+        ],
+        "relevant_documents_retrieved": 3,
+        "relevant_retrieved": 3,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.42857142857142855,
+        "total_relevant_documents": 15,
+        "recall": 0.2,
+        "irrelevant_document_ids": [
+          "invoice_001",
+          "invoice_009",
+          "invoice_093",
+          "invoice_010"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_037",
+          "invoice_061",
+          "invoice_089",
+          "invoice_097",
+          "invoice_113",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N001",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 31.19210002478212
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_093",
+          "invoice_009",
+          "invoice_153",
+          "invoice_057",
+          "invoice_061",
+          "invoice_001",
+          "invoice_021"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 15,
+        "recall": 0.06666666666666667,
+        "irrelevant_document_ids": [
+          "invoice_093",
+          "invoice_009",
+          "invoice_153",
+          "invoice_057",
+          "invoice_001",
+          "invoice_021"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_017",
+          "invoice_037",
+          "invoice_053",
+          "invoice_089",
+          "invoice_097",
+          "invoice_101",
+          "invoice_113",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N001",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.015699957497418
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_093",
+          "invoice_009",
+          "invoice_153",
+          "invoice_057",
+          "invoice_061",
+          "invoice_001",
+          "invoice_021",
+          "invoice_105",
+          "invoice_133",
+          "invoice_109"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.1,
+        "total_relevant_documents": 15,
+        "recall": 0.06666666666666667,
+        "irrelevant_document_ids": [
+          "invoice_093",
+          "invoice_009",
+          "invoice_153",
+          "invoice_057",
+          "invoice_001",
+          "invoice_021",
+          "invoice_105",
+          "invoice_133",
+          "invoice_109"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_017",
+          "invoice_037",
+          "invoice_053",
+          "invoice_089",
+          "invoice_097",
+          "invoice_101",
+          "invoice_113",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N001",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 68.2024999987334
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_001",
+          "invoice_017",
+          "invoice_101",
+          "invoice_053",
+          "invoice_009",
+          "invoice_093",
+          "invoice_010",
+          "invoice_057",
+          "invoice_061",
+          "invoice_021"
+        ],
+        "relevant_documents_retrieved": 4,
+        "relevant_retrieved": 4,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.4,
+        "total_relevant_documents": 15,
+        "recall": 0.26666666666666666,
+        "irrelevant_document_ids": [
+          "invoice_001",
+          "invoice_009",
+          "invoice_093",
+          "invoice_010",
+          "invoice_057",
+          "invoice_021"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_037",
+          "invoice_089",
+          "invoice_097",
+          "invoice_113",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N002",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.694900006987154
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_093",
+          "invoice_157",
+          "invoice_057",
+          "invoice_009",
+          "invoice_153"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 15,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_093",
+          "invoice_157",
+          "invoice_057",
+          "invoice_009",
+          "invoice_153"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_017",
+          "invoice_037",
+          "invoice_053",
+          "invoice_061",
+          "invoice_089",
+          "invoice_097",
+          "invoice_101",
+          "invoice_113",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N002",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 250.42529997881502
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_101",
+          "invoice_010",
+          "invoice_017",
+          "invoice_053",
+          "invoice_113"
+        ],
+        "relevant_documents_retrieved": 4,
+        "relevant_retrieved": 4,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.8,
+        "total_relevant_documents": 15,
+        "recall": 0.26666666666666666,
+        "irrelevant_document_ids": [
+          "invoice_010"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_037",
+          "invoice_061",
+          "invoice_089",
+          "invoice_097",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N002",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 45.11529998853803
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_093",
+          "invoice_157",
+          "invoice_057",
+          "invoice_009",
+          "invoice_153",
+          "invoice_133",
+          "invoice_061"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 15,
+        "recall": 0.06666666666666667,
+        "irrelevant_document_ids": [
+          "invoice_093",
+          "invoice_157",
+          "invoice_057",
+          "invoice_009",
+          "invoice_153",
+          "invoice_133"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_017",
+          "invoice_037",
+          "invoice_053",
+          "invoice_089",
+          "invoice_097",
+          "invoice_101",
+          "invoice_113",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N002",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 69.66040004044771
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_101",
+          "invoice_010",
+          "invoice_017",
+          "invoice_053",
+          "invoice_113",
+          "invoice_093",
+          "invoice_009"
+        ],
+        "relevant_documents_retrieved": 4,
+        "relevant_retrieved": 4,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.5714285714285714,
+        "total_relevant_documents": 15,
+        "recall": 0.26666666666666666,
+        "irrelevant_document_ids": [
+          "invoice_010",
+          "invoice_093",
+          "invoice_009"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_037",
+          "invoice_061",
+          "invoice_089",
+          "invoice_097",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N002",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 72.89569999556988
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_101",
+          "invoice_010",
+          "invoice_017",
+          "invoice_053",
+          "invoice_113",
+          "invoice_093",
+          "invoice_009",
+          "invoice_057",
+          "invoice_125",
+          "invoice_157"
+        ],
+        "relevant_documents_retrieved": 4,
+        "relevant_retrieved": 4,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.4,
+        "total_relevant_documents": 15,
+        "recall": 0.26666666666666666,
+        "irrelevant_document_ids": [
+          "invoice_010",
+          "invoice_093",
+          "invoice_009",
+          "invoice_057",
+          "invoice_125",
+          "invoice_157"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_037",
+          "invoice_061",
+          "invoice_089",
+          "invoice_097",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N002",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 32.80139993876219
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_093",
+          "invoice_157",
+          "invoice_057",
+          "invoice_009",
+          "invoice_153",
+          "invoice_133",
+          "invoice_061",
+          "invoice_169",
+          "invoice_049",
+          "invoice_109"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.1,
+        "total_relevant_documents": 15,
+        "recall": 0.06666666666666667,
+        "irrelevant_document_ids": [
+          "invoice_093",
+          "invoice_157",
+          "invoice_057",
+          "invoice_009",
+          "invoice_153",
+          "invoice_133",
+          "invoice_169",
+          "invoice_049",
+          "invoice_109"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_017",
+          "invoice_037",
+          "invoice_053",
+          "invoice_089",
+          "invoice_097",
+          "invoice_101",
+          "invoice_113",
+          "invoice_117",
+          "invoice_129",
+          "invoice_137",
+          "invoice_141",
+          "invoice_161",
+          "invoice_181",
+          "invoice_189"
+        ]
+      }
+    },
+    {
+      "query_id": "N003",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 77.00849999673665
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_003",
+          "invoice_009",
+          "invoice_021",
+          "invoice_072",
+          "invoice_015"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_003",
+          "invoice_009",
+          "invoice_021",
+          "invoice_072",
+          "invoice_015"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_001"
+        ]
+      }
+    },
+    {
+      "query_id": "N003",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 32.50189998652786
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_093",
+          "invoice_057",
+          "invoice_153",
+          "invoice_021",
+          "invoice_003"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_093",
+          "invoice_057",
+          "invoice_153",
+          "invoice_021",
+          "invoice_003"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_001"
+        ]
+      }
+    },
+    {
+      "query_id": "N003",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 72.74099998176098
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_003",
+          "invoice_009",
+          "invoice_021",
+          "invoice_072",
+          "invoice_015",
+          "invoice_057",
+          "invoice_001"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 1,
+        "recall": 1.0,
+        "irrelevant_document_ids": [
+          "invoice_003",
+          "invoice_009",
+          "invoice_021",
+          "invoice_072",
+          "invoice_015",
+          "invoice_057"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "N003",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 33.350100042298436
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_093",
+          "invoice_057",
+          "invoice_153",
+          "invoice_021",
+          "invoice_003",
+          "invoice_159",
+          "invoice_009"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_093",
+          "invoice_057",
+          "invoice_153",
+          "invoice_021",
+          "invoice_003",
+          "invoice_159",
+          "invoice_009"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_001"
+        ]
+      }
+    },
+    {
+      "query_id": "N003",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.49379998911172
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_093",
+          "invoice_057",
+          "invoice_153",
+          "invoice_021",
+          "invoice_003",
+          "invoice_159",
+          "invoice_009",
+          "invoice_105",
+          "invoice_017",
+          "invoice_123"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_093",
+          "invoice_057",
+          "invoice_153",
+          "invoice_021",
+          "invoice_003",
+          "invoice_159",
+          "invoice_009",
+          "invoice_105",
+          "invoice_017",
+          "invoice_123"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_001"
+        ]
+      }
+    },
+    {
+      "query_id": "N003",
+      "category": "semantic_search",
+      "tenant_id": "company_001",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 70.80430001951754
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_003",
+          "invoice_009",
+          "invoice_021",
+          "invoice_072",
+          "invoice_015",
+          "invoice_057",
+          "invoice_001",
+          "invoice_018",
+          "invoice_093",
+          "invoice_042"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.1,
+        "total_relevant_documents": 1,
+        "recall": 1.0,
+        "irrelevant_document_ids": [
+          "invoice_003",
+          "invoice_009",
+          "invoice_021",
+          "invoice_072",
+          "invoice_015",
+          "invoice_057",
+          "invoice_018",
+          "invoice_093",
+          "invoice_042"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "N004",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.894999926909804
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_209",
+          "invoice_221",
+          "invoice_281",
+          "invoice_317",
+          "invoice_305"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 8,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_209",
+          "invoice_221",
+          "invoice_281",
+          "invoice_317",
+          "invoice_305"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_242",
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_350",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N004",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 74.1594999562949
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_222",
+          "invoice_202",
+          "invoice_301",
+          "invoice_400",
+          "invoice_206"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 8,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_222",
+          "invoice_202",
+          "invoice_301",
+          "invoice_400",
+          "invoice_206"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_242",
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_350",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N004",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.21900001820177
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_209",
+          "invoice_221",
+          "invoice_281",
+          "invoice_317",
+          "invoice_305",
+          "invoice_365",
+          "invoice_341"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 8,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_209",
+          "invoice_221",
+          "invoice_281",
+          "invoice_317",
+          "invoice_305",
+          "invoice_365",
+          "invoice_341"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_242",
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_350",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N004",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 76.26699993852526
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_222",
+          "invoice_202",
+          "invoice_301",
+          "invoice_400",
+          "invoice_206",
+          "invoice_242",
+          "invoice_217"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 8,
+        "recall": 0.125,
+        "irrelevant_document_ids": [
+          "invoice_222",
+          "invoice_202",
+          "invoice_301",
+          "invoice_400",
+          "invoice_206",
+          "invoice_217"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_350",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N004",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 78.63399991765618
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_222",
+          "invoice_202",
+          "invoice_301",
+          "invoice_400",
+          "invoice_206",
+          "invoice_242",
+          "invoice_217",
+          "invoice_253",
+          "invoice_226",
+          "invoice_209"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.1,
+        "total_relevant_documents": 8,
+        "recall": 0.125,
+        "irrelevant_document_ids": [
+          "invoice_222",
+          "invoice_202",
+          "invoice_301",
+          "invoice_400",
+          "invoice_206",
+          "invoice_217",
+          "invoice_253",
+          "invoice_226",
+          "invoice_209"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_350",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N004",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 30.762000009417534
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_209",
+          "invoice_221",
+          "invoice_281",
+          "invoice_317",
+          "invoice_305",
+          "invoice_365",
+          "invoice_341",
+          "invoice_353",
+          "invoice_245",
+          "invoice_206"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 8,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_209",
+          "invoice_221",
+          "invoice_281",
+          "invoice_317",
+          "invoice_305",
+          "invoice_365",
+          "invoice_341",
+          "invoice_353",
+          "invoice_245",
+          "invoice_206"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_242",
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_350",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N005",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 78.17380002234131
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_222",
+          "invoice_226",
+          "invoice_202",
+          "invoice_298",
+          "invoice_262"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 8,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_222",
+          "invoice_226",
+          "invoice_202",
+          "invoice_298",
+          "invoice_262"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_242",
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_350",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N005",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.354700003750622
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_242",
+          "invoice_350",
+          "invoice_330",
+          "invoice_206",
+          "invoice_222"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.4,
+        "total_relevant_documents": 8,
+        "recall": 0.25,
+        "irrelevant_document_ids": [
+          "invoice_330",
+          "invoice_206",
+          "invoice_222"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N005",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 77.78789999429137
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_222",
+          "invoice_226",
+          "invoice_202",
+          "invoice_298",
+          "invoice_262",
+          "invoice_370",
+          "invoice_250"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 8,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_222",
+          "invoice_226",
+          "invoice_202",
+          "invoice_298",
+          "invoice_262",
+          "invoice_370",
+          "invoice_250"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_242",
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_350",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N005",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 30.985499965026975
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_242",
+          "invoice_350",
+          "invoice_330",
+          "invoice_206",
+          "invoice_222",
+          "invoice_226",
+          "invoice_366"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2857142857142857,
+        "total_relevant_documents": 8,
+        "recall": 0.25,
+        "irrelevant_document_ids": [
+          "invoice_330",
+          "invoice_206",
+          "invoice_222",
+          "invoice_226",
+          "invoice_366"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N005",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 28.066899976693094
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_242",
+          "invoice_350",
+          "invoice_330",
+          "invoice_206",
+          "invoice_222",
+          "invoice_226",
+          "invoice_366",
+          "invoice_342",
+          "invoice_362",
+          "invoice_282"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 8,
+        "recall": 0.25,
+        "irrelevant_document_ids": [
+          "invoice_330",
+          "invoice_206",
+          "invoice_222",
+          "invoice_226",
+          "invoice_366",
+          "invoice_342",
+          "invoice_362",
+          "invoice_282"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_334",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N005",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 67.93559994548559
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_222",
+          "invoice_226",
+          "invoice_202",
+          "invoice_298",
+          "invoice_262",
+          "invoice_370",
+          "invoice_250",
+          "invoice_242",
+          "invoice_334",
+          "invoice_206"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 8,
+        "recall": 0.25,
+        "irrelevant_document_ids": [
+          "invoice_222",
+          "invoice_226",
+          "invoice_202",
+          "invoice_298",
+          "invoice_262",
+          "invoice_370",
+          "invoice_250",
+          "invoice_206"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_302",
+          "invoice_306",
+          "invoice_322",
+          "invoice_350",
+          "invoice_382",
+          "invoice_386"
+        ]
+      }
+    },
+    {
+      "query_id": "N006",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.847800007089972
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_209",
+          "invoice_365",
+          "invoice_221",
+          "invoice_305",
+          "invoice_245"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_209",
+          "invoice_365",
+          "invoice_221",
+          "invoice_305",
+          "invoice_245"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_201"
+        ]
+      }
+    },
+    {
+      "query_id": "N006",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 69.14540007710457
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_317",
+          "invoice_209",
+          "invoice_203",
+          "invoice_221",
+          "invoice_206"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_317",
+          "invoice_209",
+          "invoice_203",
+          "invoice_221",
+          "invoice_206"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_201"
+        ]
+      }
+    },
+    {
+      "query_id": "N006",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.479699998162687
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_209",
+          "invoice_365",
+          "invoice_221",
+          "invoice_305",
+          "invoice_245",
+          "invoice_317",
+          "invoice_341"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_209",
+          "invoice_365",
+          "invoice_221",
+          "invoice_305",
+          "invoice_245",
+          "invoice_317",
+          "invoice_341"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_201"
+        ]
+      }
+    },
+    {
+      "query_id": "N006",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 70.61759999487549
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_317",
+          "invoice_209",
+          "invoice_203",
+          "invoice_221",
+          "invoice_206",
+          "invoice_201",
+          "invoice_245"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 1,
+        "recall": 1.0,
+        "irrelevant_document_ids": [
+          "invoice_317",
+          "invoice_209",
+          "invoice_203",
+          "invoice_221",
+          "invoice_206",
+          "invoice_245"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "N006",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 70.99989999551326
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_317",
+          "invoice_209",
+          "invoice_203",
+          "invoice_221",
+          "invoice_206",
+          "invoice_201",
+          "invoice_245",
+          "invoice_227",
+          "invoice_305",
+          "invoice_281"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.1,
+        "total_relevant_documents": 1,
+        "recall": 1.0,
+        "irrelevant_document_ids": [
+          "invoice_317",
+          "invoice_209",
+          "invoice_203",
+          "invoice_221",
+          "invoice_206",
+          "invoice_245",
+          "invoice_227",
+          "invoice_305",
+          "invoice_281"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "N006",
+      "category": "semantic_search",
+      "tenant_id": "company_002",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 27.97409996856004
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_209",
+          "invoice_365",
+          "invoice_221",
+          "invoice_305",
+          "invoice_245",
+          "invoice_317",
+          "invoice_341",
+          "invoice_281",
+          "invoice_353",
+          "invoice_359"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_209",
+          "invoice_365",
+          "invoice_221",
+          "invoice_305",
+          "invoice_245",
+          "invoice_317",
+          "invoice_341",
+          "invoice_281",
+          "invoice_353",
+          "invoice_359"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_201"
+        ]
+      }
+    },
+    {
+      "query_id": "N007",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 74.6764000505209
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_405",
+          "invoice_443",
+          "invoice_486",
+          "invoice_415",
+          "invoice_463"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 12,
+        "recall": 0.08333333333333333,
+        "irrelevant_document_ids": [
+          "invoice_405",
+          "invoice_443",
+          "invoice_486",
+          "invoice_415"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_423",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N007",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 28.2449999358505
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_409",
+          "invoice_433",
+          "invoice_445",
+          "invoice_457",
+          "invoice_493"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 12,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_409",
+          "invoice_433",
+          "invoice_445",
+          "invoice_457",
+          "invoice_493"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_423",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_463",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N007",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 76.76989992614836
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_405",
+          "invoice_443",
+          "invoice_486",
+          "invoice_415",
+          "invoice_463",
+          "invoice_453",
+          "invoice_409"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 12,
+        "recall": 0.08333333333333333,
+        "irrelevant_document_ids": [
+          "invoice_405",
+          "invoice_443",
+          "invoice_486",
+          "invoice_415",
+          "invoice_453",
+          "invoice_409"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_423",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N007",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 28.787199989892542
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_409",
+          "invoice_433",
+          "invoice_445",
+          "invoice_457",
+          "invoice_493",
+          "invoice_463",
+          "invoice_415"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 12,
+        "recall": 0.08333333333333333,
+        "irrelevant_document_ids": [
+          "invoice_409",
+          "invoice_433",
+          "invoice_445",
+          "invoice_457",
+          "invoice_493",
+          "invoice_415"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_423",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N007",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.023699928075075
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_409",
+          "invoice_433",
+          "invoice_445",
+          "invoice_457",
+          "invoice_493",
+          "invoice_463",
+          "invoice_415",
+          "invoice_517",
+          "invoice_525",
+          "invoice_430"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.1,
+        "total_relevant_documents": 12,
+        "recall": 0.08333333333333333,
+        "irrelevant_document_ids": [
+          "invoice_409",
+          "invoice_433",
+          "invoice_445",
+          "invoice_457",
+          "invoice_493",
+          "invoice_415",
+          "invoice_517",
+          "invoice_525",
+          "invoice_430"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_423",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N007",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 69.80709999334067
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_405",
+          "invoice_443",
+          "invoice_486",
+          "invoice_415",
+          "invoice_463",
+          "invoice_453",
+          "invoice_409",
+          "invoice_511",
+          "invoice_523",
+          "invoice_433"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.1,
+        "total_relevant_documents": 12,
+        "recall": 0.08333333333333333,
+        "irrelevant_document_ids": [
+          "invoice_405",
+          "invoice_443",
+          "invoice_486",
+          "invoice_415",
+          "invoice_453",
+          "invoice_409",
+          "invoice_511",
+          "invoice_523",
+          "invoice_433"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_423",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N008",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 31.641399953514338
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_463",
+          "invoice_415",
+          "invoice_443",
+          "invoice_511",
+          "invoice_523"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 12,
+        "recall": 0.08333333333333333,
+        "irrelevant_document_ids": [
+          "invoice_415",
+          "invoice_443",
+          "invoice_511",
+          "invoice_523"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_423",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N008",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 72.99000001512468
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_443",
+          "invoice_555",
+          "invoice_423",
+          "invoice_507",
+          "invoice_483"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 12,
+        "recall": 0.08333333333333333,
+        "irrelevant_document_ids": [
+          "invoice_443",
+          "invoice_555",
+          "invoice_507",
+          "invoice_483"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_463",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N008",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.660800006240606
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_463",
+          "invoice_415",
+          "invoice_443",
+          "invoice_511",
+          "invoice_523",
+          "invoice_451",
+          "invoice_559"
+        ],
+        "relevant_documents_retrieved": 3,
+        "relevant_retrieved": 3,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.42857142857142855,
+        "total_relevant_documents": 12,
+        "recall": 0.25,
+        "irrelevant_document_ids": [
+          "invoice_415",
+          "invoice_443",
+          "invoice_511",
+          "invoice_523"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_423",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_547",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N008",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 72.4456999450922
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_443",
+          "invoice_555",
+          "invoice_423",
+          "invoice_507",
+          "invoice_483",
+          "invoice_567",
+          "invoice_579"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 12,
+        "recall": 0.08333333333333333,
+        "irrelevant_document_ids": [
+          "invoice_443",
+          "invoice_555",
+          "invoice_507",
+          "invoice_483",
+          "invoice_567",
+          "invoice_579"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_463",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N008",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 76.58489991445094
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_443",
+          "invoice_555",
+          "invoice_423",
+          "invoice_507",
+          "invoice_483",
+          "invoice_567",
+          "invoice_579",
+          "invoice_495",
+          "invoice_415",
+          "invoice_463"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 12,
+        "recall": 0.16666666666666666,
+        "irrelevant_document_ids": [
+          "invoice_443",
+          "invoice_555",
+          "invoice_507",
+          "invoice_483",
+          "invoice_567",
+          "invoice_579",
+          "invoice_495",
+          "invoice_415"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_419",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_451",
+          "invoice_547",
+          "invoice_559",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N008",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.20380001887679
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_463",
+          "invoice_415",
+          "invoice_443",
+          "invoice_511",
+          "invoice_523",
+          "invoice_451",
+          "invoice_559",
+          "invoice_479",
+          "invoice_571",
+          "invoice_419"
+        ],
+        "relevant_documents_retrieved": 4,
+        "relevant_retrieved": 4,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.4,
+        "total_relevant_documents": 12,
+        "recall": 0.3333333333333333,
+        "irrelevant_document_ids": [
+          "invoice_415",
+          "invoice_443",
+          "invoice_511",
+          "invoice_523",
+          "invoice_479",
+          "invoice_571"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_407",
+          "invoice_411",
+          "invoice_423",
+          "invoice_427",
+          "invoice_435",
+          "invoice_447",
+          "invoice_547",
+          "invoice_591"
+        ]
+      }
+    },
+    {
+      "query_id": "N009",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 66.73259998206049
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_409",
+          "invoice_445",
+          "invoice_433",
+          "invoice_415",
+          "invoice_418"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_409",
+          "invoice_445",
+          "invoice_433",
+          "invoice_415",
+          "invoice_418"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_401"
+        ]
+      }
+    },
+    {
+      "query_id": "N009",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 24.87920003477484
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_445",
+          "invoice_463",
+          "invoice_457",
+          "invoice_409",
+          "invoice_433"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_445",
+          "invoice_463",
+          "invoice_457",
+          "invoice_409",
+          "invoice_433"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_401"
+        ]
+      }
+    },
+    {
+      "query_id": "N009",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 65.03269996028394
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_409",
+          "invoice_445",
+          "invoice_433",
+          "invoice_415",
+          "invoice_418",
+          "invoice_457",
+          "invoice_402"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_409",
+          "invoice_445",
+          "invoice_433",
+          "invoice_415",
+          "invoice_418",
+          "invoice_457",
+          "invoice_402"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_401"
+        ]
+      }
+    },
+    {
+      "query_id": "N009",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 25.83639998920262
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_445",
+          "invoice_463",
+          "invoice_457",
+          "invoice_409",
+          "invoice_433",
+          "invoice_517",
+          "invoice_562"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_445",
+          "invoice_463",
+          "invoice_457",
+          "invoice_409",
+          "invoice_433",
+          "invoice_517",
+          "invoice_562"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_401"
+        ]
+      }
+    },
+    {
+      "query_id": "N009",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.182300061918795
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_445",
+          "invoice_463",
+          "invoice_457",
+          "invoice_409",
+          "invoice_433",
+          "invoice_517",
+          "invoice_562",
+          "invoice_442",
+          "invoice_523",
+          "invoice_571"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_445",
+          "invoice_463",
+          "invoice_457",
+          "invoice_409",
+          "invoice_433",
+          "invoice_517",
+          "invoice_562",
+          "invoice_442",
+          "invoice_523",
+          "invoice_571"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_401"
+        ]
+      }
+    },
+    {
+      "query_id": "N009",
+      "category": "semantic_search",
+      "tenant_id": "company_003",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 72.54760002251714
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_409",
+          "invoice_445",
+          "invoice_433",
+          "invoice_415",
+          "invoice_418",
+          "invoice_457",
+          "invoice_402",
+          "invoice_442",
+          "invoice_463",
+          "invoice_412"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_409",
+          "invoice_445",
+          "invoice_433",
+          "invoice_415",
+          "invoice_418",
+          "invoice_457",
+          "invoice_402",
+          "invoice_442",
+          "invoice_463",
+          "invoice_412"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_401"
+        ]
+      }
+    },
+    {
+      "query_id": "N010",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.787200037389994
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_669",
+          "invoice_621",
+          "invoice_765",
+          "invoice_693",
+          "invoice_633"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 14,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_669",
+          "invoice_621",
+          "invoice_765",
+          "invoice_693",
+          "invoice_633"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_656",
+          "invoice_660",
+          "invoice_664",
+          "invoice_672",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788",
+          "invoice_800"
+        ]
+      }
+    },
+    {
+      "query_id": "N010",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 79.21319990418851
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_800",
+          "invoice_608",
+          "invoice_621",
+          "invoice_653",
+          "invoice_692"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 14,
+        "recall": 0.07142857142857142,
+        "irrelevant_document_ids": [
+          "invoice_608",
+          "invoice_621",
+          "invoice_653",
+          "invoice_692"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_656",
+          "invoice_660",
+          "invoice_664",
+          "invoice_672",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788"
+        ]
+      }
+    },
+    {
+      "query_id": "N010",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 28.604399994947016
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_669",
+          "invoice_621",
+          "invoice_765",
+          "invoice_693",
+          "invoice_633",
+          "invoice_741",
+          "invoice_750"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 14,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_669",
+          "invoice_621",
+          "invoice_765",
+          "invoice_693",
+          "invoice_633",
+          "invoice_741",
+          "invoice_750"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_656",
+          "invoice_660",
+          "invoice_664",
+          "invoice_672",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788",
+          "invoice_800"
+        ]
+      }
+    },
+    {
+      "query_id": "N010",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 83.1621999386698
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_800",
+          "invoice_608",
+          "invoice_621",
+          "invoice_653",
+          "invoice_692",
+          "invoice_656",
+          "invoice_669"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2857142857142857,
+        "total_relevant_documents": 14,
+        "recall": 0.14285714285714285,
+        "irrelevant_document_ids": [
+          "invoice_608",
+          "invoice_621",
+          "invoice_653",
+          "invoice_692",
+          "invoice_669"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_660",
+          "invoice_664",
+          "invoice_672",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788"
+        ]
+      }
+    },
+    {
+      "query_id": "N010",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 76.63569995202124
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_800",
+          "invoice_608",
+          "invoice_621",
+          "invoice_653",
+          "invoice_692",
+          "invoice_656",
+          "invoice_669",
+          "invoice_633",
+          "invoice_660",
+          "invoice_617"
+        ],
+        "relevant_documents_retrieved": 3,
+        "relevant_retrieved": 3,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.3,
+        "total_relevant_documents": 14,
+        "recall": 0.21428571428571427,
+        "irrelevant_document_ids": [
+          "invoice_608",
+          "invoice_621",
+          "invoice_653",
+          "invoice_692",
+          "invoice_669",
+          "invoice_633",
+          "invoice_617"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_664",
+          "invoice_672",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788"
+        ]
+      }
+    },
+    {
+      "query_id": "N010",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 37.05220005940646
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_669",
+          "invoice_621",
+          "invoice_765",
+          "invoice_693",
+          "invoice_633",
+          "invoice_741",
+          "invoice_750",
+          "invoice_666",
+          "invoice_697",
+          "invoice_717"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 14,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_669",
+          "invoice_621",
+          "invoice_765",
+          "invoice_693",
+          "invoice_633",
+          "invoice_741",
+          "invoice_750",
+          "invoice_666",
+          "invoice_697",
+          "invoice_717"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_656",
+          "invoice_660",
+          "invoice_664",
+          "invoice_672",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788",
+          "invoice_800"
+        ]
+      }
+    },
+    {
+      "query_id": "N011",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 81.63340005557984
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_608",
+          "invoice_692",
+          "invoice_656",
+          "invoice_716",
+          "invoice_740"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 14,
+        "recall": 0.07142857142857142,
+        "irrelevant_document_ids": [
+          "invoice_608",
+          "invoice_692",
+          "invoice_716",
+          "invoice_740"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_660",
+          "invoice_664",
+          "invoice_672",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788",
+          "invoice_800"
+        ]
+      }
+    },
+    {
+      "query_id": "N011",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 48.02650003693998
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_660",
+          "invoice_708",
+          "invoice_640",
+          "invoice_720",
+          "invoice_772"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 14,
+        "recall": 0.07142857142857142,
+        "irrelevant_document_ids": [
+          "invoice_708",
+          "invoice_640",
+          "invoice_720",
+          "invoice_772"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_656",
+          "invoice_664",
+          "invoice_672",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788",
+          "invoice_800"
+        ]
+      }
+    },
+    {
+      "query_id": "N011",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 90.76390007976443
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_608",
+          "invoice_692",
+          "invoice_656",
+          "invoice_716",
+          "invoice_740",
+          "invoice_660",
+          "invoice_640"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2857142857142857,
+        "total_relevant_documents": 14,
+        "recall": 0.14285714285714285,
+        "irrelevant_document_ids": [
+          "invoice_608",
+          "invoice_692",
+          "invoice_716",
+          "invoice_740",
+          "invoice_640"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_664",
+          "invoice_672",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788",
+          "invoice_800"
+        ]
+      }
+    },
+    {
+      "query_id": "N011",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 49.686199985444546
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_660",
+          "invoice_708",
+          "invoice_640",
+          "invoice_720",
+          "invoice_772",
+          "invoice_608",
+          "invoice_672"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2857142857142857,
+        "total_relevant_documents": 14,
+        "recall": 0.14285714285714285,
+        "irrelevant_document_ids": [
+          "invoice_708",
+          "invoice_640",
+          "invoice_720",
+          "invoice_772",
+          "invoice_608"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_656",
+          "invoice_664",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788",
+          "invoice_800"
+        ]
+      }
+    },
+    {
+      "query_id": "N011",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 39.38990004826337
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_660",
+          "invoice_708",
+          "invoice_640",
+          "invoice_720",
+          "invoice_772",
+          "invoice_608",
+          "invoice_672",
+          "invoice_696",
+          "invoice_784",
+          "invoice_692"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 14,
+        "recall": 0.14285714285714285,
+        "irrelevant_document_ids": [
+          "invoice_708",
+          "invoice_640",
+          "invoice_720",
+          "invoice_772",
+          "invoice_608",
+          "invoice_696",
+          "invoice_784",
+          "invoice_692"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_656",
+          "invoice_664",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788",
+          "invoice_800"
+        ]
+      }
+    },
+    {
+      "query_id": "N011",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 89.23080004751682
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_608",
+          "invoice_692",
+          "invoice_656",
+          "invoice_716",
+          "invoice_740",
+          "invoice_660",
+          "invoice_640",
+          "invoice_708",
+          "invoice_720",
+          "invoice_672"
+        ],
+        "relevant_documents_retrieved": 3,
+        "relevant_retrieved": 3,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.3,
+        "total_relevant_documents": 14,
+        "recall": 0.21428571428571427,
+        "irrelevant_document_ids": [
+          "invoice_608",
+          "invoice_692",
+          "invoice_716",
+          "invoice_740",
+          "invoice_640",
+          "invoice_708",
+          "invoice_720"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_612",
+          "invoice_616",
+          "invoice_624",
+          "invoice_664",
+          "invoice_680",
+          "invoice_700",
+          "invoice_752",
+          "invoice_756",
+          "invoice_768",
+          "invoice_788",
+          "invoice_800"
+        ]
+      }
+    },
+    {
+      "query_id": "N012",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.915600057691336
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_621",
+          "invoice_765",
+          "invoice_741",
+          "invoice_693",
+          "invoice_669"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_621",
+          "invoice_765",
+          "invoice_741",
+          "invoice_693",
+          "invoice_669"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_601"
+        ]
+      }
+    },
+    {
+      "query_id": "N012",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 70.6470999866724
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_603",
+          "invoice_641",
+          "invoice_669"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_603",
+          "invoice_641",
+          "invoice_669"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_601"
+        ]
+      }
+    },
+    {
+      "query_id": "N012",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 35.513700102455914
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_621",
+          "invoice_765",
+          "invoice_741",
+          "invoice_693",
+          "invoice_669",
+          "invoice_633",
+          "invoice_777"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_621",
+          "invoice_765",
+          "invoice_741",
+          "invoice_693",
+          "invoice_669",
+          "invoice_633",
+          "invoice_777"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_601"
+        ]
+      }
+    },
+    {
+      "query_id": "N012",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 70.63860003836453
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_603",
+          "invoice_641",
+          "invoice_669",
+          "invoice_663",
+          "invoice_666"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_603",
+          "invoice_641",
+          "invoice_669",
+          "invoice_663",
+          "invoice_666"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_601"
+        ]
+      }
+    },
+    {
+      "query_id": "N012",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 70.11870003771037
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_603",
+          "invoice_641",
+          "invoice_669",
+          "invoice_663",
+          "invoice_666",
+          "invoice_606",
+          "invoice_693",
+          "invoice_627"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_603",
+          "invoice_641",
+          "invoice_669",
+          "invoice_663",
+          "invoice_666",
+          "invoice_606",
+          "invoice_693",
+          "invoice_627"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_601"
+        ]
+      }
+    },
+    {
+      "query_id": "N012",
+      "category": "semantic_search",
+      "tenant_id": "company_004",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 27.213399996981025
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_621",
+          "invoice_765",
+          "invoice_741",
+          "invoice_693",
+          "invoice_669",
+          "invoice_633",
+          "invoice_777",
+          "invoice_666",
+          "invoice_663",
+          "invoice_687"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_621",
+          "invoice_765",
+          "invoice_741",
+          "invoice_693",
+          "invoice_669",
+          "invoice_633",
+          "invoice_777",
+          "invoice_666",
+          "invoice_663",
+          "invoice_687"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_601"
+        ]
+      }
+    },
+    {
+      "query_id": "N013",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 74.36780002899468
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_983",
+          "invoice_853",
+          "invoice_901",
+          "invoice_857",
+          "invoice_973"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.4,
+        "total_relevant_documents": 9,
+        "recall": 0.2222222222222222,
+        "irrelevant_document_ids": [
+          "invoice_983",
+          "invoice_853",
+          "invoice_901"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N013",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.514400055631995
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_857",
+          "invoice_941",
+          "invoice_821",
+          "invoice_869",
+          "invoice_905"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 9,
+        "recall": 0.1111111111111111,
+        "irrelevant_document_ids": [
+          "invoice_941",
+          "invoice_821",
+          "invoice_869",
+          "invoice_905"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_973",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N013",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 74.39229998271912
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_983",
+          "invoice_853",
+          "invoice_901",
+          "invoice_857",
+          "invoice_973",
+          "invoice_821",
+          "invoice_817"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2857142857142857,
+        "total_relevant_documents": 9,
+        "recall": 0.2222222222222222,
+        "irrelevant_document_ids": [
+          "invoice_983",
+          "invoice_853",
+          "invoice_901",
+          "invoice_821",
+          "invoice_817"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N013",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.801199911162257
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_857",
+          "invoice_941",
+          "invoice_821",
+          "invoice_869",
+          "invoice_905",
+          "invoice_861",
+          "invoice_885"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 9,
+        "recall": 0.1111111111111111,
+        "irrelevant_document_ids": [
+          "invoice_941",
+          "invoice_821",
+          "invoice_869",
+          "invoice_905",
+          "invoice_861",
+          "invoice_885"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_973",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N013",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "vendor",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 33.10070000588894
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_857",
+          "invoice_941",
+          "invoice_821",
+          "invoice_869",
+          "invoice_905",
+          "invoice_861",
+          "invoice_885",
+          "invoice_917",
+          "invoice_809",
+          "invoice_969"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.1,
+        "total_relevant_documents": 9,
+        "recall": 0.1111111111111111,
+        "irrelevant_document_ids": [
+          "invoice_941",
+          "invoice_821",
+          "invoice_869",
+          "invoice_905",
+          "invoice_861",
+          "invoice_885",
+          "invoice_917",
+          "invoice_809",
+          "invoice_969"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_973",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N013",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "vendor",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 74.88079997710884
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_983",
+          "invoice_853",
+          "invoice_901",
+          "invoice_857",
+          "invoice_973",
+          "invoice_821",
+          "invoice_817",
+          "invoice_869",
+          "invoice_941",
+          "invoice_949"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 9,
+        "recall": 0.2222222222222222,
+        "irrelevant_document_ids": [
+          "invoice_983",
+          "invoice_853",
+          "invoice_901",
+          "invoice_821",
+          "invoice_817",
+          "invoice_869",
+          "invoice_941",
+          "invoice_949"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N014",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 32.39720000419766
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_861",
+          "invoice_941",
+          "invoice_969",
+          "invoice_905",
+          "invoice_857"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 9,
+        "recall": 0.1111111111111111,
+        "irrelevant_document_ids": [
+          "invoice_861",
+          "invoice_941",
+          "invoice_969",
+          "invoice_905"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_973",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N014",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 78.39469995815307
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_901",
+          "invoice_817",
+          "invoice_853",
+          "invoice_937",
+          "invoice_949"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 9,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_901",
+          "invoice_817",
+          "invoice_853",
+          "invoice_937",
+          "invoice_949"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_857",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_973",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N014",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 33.91550004016608
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_861",
+          "invoice_941",
+          "invoice_969",
+          "invoice_905",
+          "invoice_857",
+          "invoice_885",
+          "invoice_821"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 9,
+        "recall": 0.1111111111111111,
+        "irrelevant_document_ids": [
+          "invoice_861",
+          "invoice_941",
+          "invoice_969",
+          "invoice_905",
+          "invoice_885",
+          "invoice_821"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_973",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N014",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 76.62800000980496
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_901",
+          "invoice_817",
+          "invoice_853",
+          "invoice_937",
+          "invoice_949",
+          "invoice_973",
+          "invoice_983"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.14285714285714285,
+        "total_relevant_documents": 9,
+        "recall": 0.1111111111111111,
+        "irrelevant_document_ids": [
+          "invoice_901",
+          "invoice_817",
+          "invoice_853",
+          "invoice_937",
+          "invoice_949",
+          "invoice_983"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_857",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N014",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "payment_status",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 92.05599990673363
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_901",
+          "invoice_817",
+          "invoice_853",
+          "invoice_937",
+          "invoice_949",
+          "invoice_973",
+          "invoice_983",
+          "invoice_861",
+          "invoice_857",
+          "invoice_941"
+        ],
+        "relevant_documents_retrieved": 2,
+        "relevant_retrieved": 2,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.2,
+        "total_relevant_documents": 9,
+        "recall": 0.2222222222222222,
+        "irrelevant_document_ids": [
+          "invoice_901",
+          "invoice_817",
+          "invoice_853",
+          "invoice_937",
+          "invoice_949",
+          "invoice_983",
+          "invoice_861",
+          "invoice_941"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N014",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "payment_status",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 32.603600062429905
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_861",
+          "invoice_941",
+          "invoice_969",
+          "invoice_905",
+          "invoice_857",
+          "invoice_885",
+          "invoice_821",
+          "invoice_849",
+          "invoice_869",
+          "invoice_933"
+        ],
+        "relevant_documents_retrieved": 1,
+        "relevant_retrieved": 1,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.1,
+        "total_relevant_documents": 9,
+        "recall": 0.1111111111111111,
+        "irrelevant_document_ids": [
+          "invoice_861",
+          "invoice_941",
+          "invoice_969",
+          "invoice_905",
+          "invoice_885",
+          "invoice_821",
+          "invoice_849",
+          "invoice_869",
+          "invoice_933"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801",
+          "invoice_825",
+          "invoice_845",
+          "invoice_865",
+          "invoice_909",
+          "invoice_913",
+          "invoice_973",
+          "invoice_977"
+        ]
+      }
+    },
+    {
+      "query_id": "N015",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 73.3532999875024
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_803",
+          "invoice_821",
+          "invoice_857",
+          "invoice_827",
+          "invoice_842"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_803",
+          "invoice_821",
+          "invoice_857",
+          "invoice_827",
+          "invoice_842"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801"
+        ]
+      }
+    },
+    {
+      "query_id": "N015",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 33.54940004646778
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_857",
+          "invoice_941",
+          "invoice_905",
+          "invoice_821",
+          "invoice_803"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_857",
+          "invoice_941",
+          "invoice_905",
+          "invoice_821",
+          "invoice_803"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801"
+        ]
+      }
+    },
+    {
+      "query_id": "N015",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 74.53420001547784
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_803",
+          "invoice_821",
+          "invoice_857",
+          "invoice_827",
+          "invoice_842",
+          "invoice_869",
+          "invoice_863"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_803",
+          "invoice_821",
+          "invoice_857",
+          "invoice_827",
+          "invoice_842",
+          "invoice_869",
+          "invoice_863"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801"
+        ]
+      }
+    },
+    {
+      "query_id": "N015",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 25.739800068549812
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_857",
+          "invoice_941",
+          "invoice_905",
+          "invoice_821",
+          "invoice_803",
+          "invoice_983",
+          "invoice_869"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_857",
+          "invoice_941",
+          "invoice_905",
+          "invoice_821",
+          "invoice_803",
+          "invoice_983",
+          "invoice_869"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801"
+        ]
+      }
+    },
+    {
+      "query_id": "N015",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "invoice_amount",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.659599971026182
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_857",
+          "invoice_941",
+          "invoice_905",
+          "invoice_821",
+          "invoice_803",
+          "invoice_983",
+          "invoice_869",
+          "invoice_887",
+          "invoice_863",
+          "invoice_947"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_857",
+          "invoice_941",
+          "invoice_905",
+          "invoice_821",
+          "invoice_803",
+          "invoice_983",
+          "invoice_869",
+          "invoice_887",
+          "invoice_863",
+          "invoice_947"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801"
+        ]
+      }
+    },
+    {
+      "query_id": "N015",
+      "category": "semantic_search",
+      "tenant_id": "company_005",
+      "query_type": "invoice_amount",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 69.09300002735108
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_803",
+          "invoice_821",
+          "invoice_857",
+          "invoice_827",
+          "invoice_842",
+          "invoice_869",
+          "invoice_863",
+          "invoice_836",
+          "invoice_905",
+          "invoice_887"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 1,
+        "recall": 0.0,
+        "irrelevant_document_ids": [
+          "invoice_803",
+          "invoice_821",
+          "invoice_857",
+          "invoice_827",
+          "invoice_842",
+          "invoice_869",
+          "invoice_863",
+          "invoice_836",
+          "invoice_905",
+          "invoice_887"
+        ],
+        "missing_relevant_document_ids": [
+          "invoice_801"
+        ]
+      }
+    },
+    {
+      "query_id": "Q026",
+      "category": "tenant_isolation",
+      "tenant_id": "company_001",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 27.643400011584163
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_114",
+          "invoice_030",
+          "invoice_156",
+          "invoice_018",
+          "invoice_174"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_114",
+          "invoice_030",
+          "invoice_156",
+          "invoice_018",
+          "invoice_174"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q026",
+      "category": "tenant_isolation",
+      "tenant_id": "company_001",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 67.46930000372231
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_030",
+          "invoice_018",
+          "invoice_010",
+          "invoice_114",
+          "invoice_090"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_030",
+          "invoice_018",
+          "invoice_010",
+          "invoice_114",
+          "invoice_090"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q026",
+      "category": "tenant_isolation",
+      "tenant_id": "company_001",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 24.402400013059378
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_114",
+          "invoice_030",
+          "invoice_156",
+          "invoice_018",
+          "invoice_174",
+          "invoice_180",
+          "invoice_192"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_114",
+          "invoice_030",
+          "invoice_156",
+          "invoice_018",
+          "invoice_174",
+          "invoice_180",
+          "invoice_192"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q026",
+      "category": "tenant_isolation",
+      "tenant_id": "company_001",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 63.908300013281405
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_030",
+          "invoice_018",
+          "invoice_010",
+          "invoice_114",
+          "invoice_090",
+          "invoice_042",
+          "invoice_102"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_030",
+          "invoice_018",
+          "invoice_010",
+          "invoice_114",
+          "invoice_090",
+          "invoice_042",
+          "invoice_102"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q026",
+      "category": "tenant_isolation",
+      "tenant_id": "company_001",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 66.26640004105866
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_030",
+          "invoice_018",
+          "invoice_010",
+          "invoice_114",
+          "invoice_090",
+          "invoice_042",
+          "invoice_102",
+          "invoice_174",
+          "invoice_126",
+          "invoice_002"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_030",
+          "invoice_018",
+          "invoice_010",
+          "invoice_114",
+          "invoice_090",
+          "invoice_042",
+          "invoice_102",
+          "invoice_174",
+          "invoice_126",
+          "invoice_002"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q026",
+      "category": "tenant_isolation",
+      "tenant_id": "company_001",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.404300032183528
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_114",
+          "invoice_030",
+          "invoice_156",
+          "invoice_018",
+          "invoice_174",
+          "invoice_180",
+          "invoice_192",
+          "invoice_132",
+          "invoice_072",
+          "invoice_048"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_114",
+          "invoice_030",
+          "invoice_156",
+          "invoice_018",
+          "invoice_174",
+          "invoice_180",
+          "invoice_192",
+          "invoice_132",
+          "invoice_072",
+          "invoice_048"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q027",
+      "category": "tenant_isolation",
+      "tenant_id": "company_002",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 67.47859995812178
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_400",
+          "invoice_203",
+          "invoice_275",
+          "invoice_335",
+          "invoice_212"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_400",
+          "invoice_203",
+          "invoice_275",
+          "invoice_335",
+          "invoice_212"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q027",
+      "category": "tenant_isolation",
+      "tenant_id": "company_002",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 27.24959992337972
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_392",
+          "invoice_380",
+          "invoice_374",
+          "invoice_356",
+          "invoice_314"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_392",
+          "invoice_380",
+          "invoice_374",
+          "invoice_356",
+          "invoice_314"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q027",
+      "category": "tenant_isolation",
+      "tenant_id": "company_002",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 68.10849998146296
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_400",
+          "invoice_203",
+          "invoice_275",
+          "invoice_335",
+          "invoice_212",
+          "invoice_359",
+          "invoice_287"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_400",
+          "invoice_203",
+          "invoice_275",
+          "invoice_335",
+          "invoice_212",
+          "invoice_359",
+          "invoice_287"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q027",
+      "category": "tenant_isolation",
+      "tenant_id": "company_002",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 30.735200038179755
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_392",
+          "invoice_380",
+          "invoice_374",
+          "invoice_356",
+          "invoice_314",
+          "invoice_260",
+          "invoice_212"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_392",
+          "invoice_380",
+          "invoice_374",
+          "invoice_356",
+          "invoice_314",
+          "invoice_260",
+          "invoice_212"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q027",
+      "category": "tenant_isolation",
+      "tenant_id": "company_002",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 25.57519997935742
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_392",
+          "invoice_380",
+          "invoice_374",
+          "invoice_356",
+          "invoice_314",
+          "invoice_260",
+          "invoice_212",
+          "invoice_332",
+          "invoice_365",
+          "invoice_284"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_392",
+          "invoice_380",
+          "invoice_374",
+          "invoice_356",
+          "invoice_314",
+          "invoice_260",
+          "invoice_212",
+          "invoice_332",
+          "invoice_365",
+          "invoice_284"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q027",
+      "category": "tenant_isolation",
+      "tenant_id": "company_002",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 73.30600009299815
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_400",
+          "invoice_203",
+          "invoice_275",
+          "invoice_335",
+          "invoice_212",
+          "invoice_359",
+          "invoice_287",
+          "invoice_260",
+          "invoice_227",
+          "invoice_221"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_400",
+          "invoice_203",
+          "invoice_275",
+          "invoice_335",
+          "invoice_212",
+          "invoice_359",
+          "invoice_287",
+          "invoice_260",
+          "invoice_227",
+          "invoice_221"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q028",
+      "category": "tenant_isolation",
+      "tenant_id": "company_003",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 30.18010000232607
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_592",
+          "invoice_574",
+          "invoice_460",
+          "invoice_430",
+          "invoice_562"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_592",
+          "invoice_574",
+          "invoice_460",
+          "invoice_430",
+          "invoice_562"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q028",
+      "category": "tenant_isolation",
+      "tenant_id": "company_003",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 74.09230002667755
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_412",
+          "invoice_460",
+          "invoice_448",
+          "invoice_592",
+          "invoice_424"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_412",
+          "invoice_460",
+          "invoice_448",
+          "invoice_592",
+          "invoice_424"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q028",
+      "category": "tenant_isolation",
+      "tenant_id": "company_003",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 29.532299959100783
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_592",
+          "invoice_574",
+          "invoice_460",
+          "invoice_430",
+          "invoice_562",
+          "invoice_550",
+          "invoice_448"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_592",
+          "invoice_574",
+          "invoice_460",
+          "invoice_430",
+          "invoice_562",
+          "invoice_550",
+          "invoice_448"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q028",
+      "category": "tenant_isolation",
+      "tenant_id": "company_003",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 69.94349998421967
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_412",
+          "invoice_460",
+          "invoice_448",
+          "invoice_592",
+          "invoice_424",
+          "invoice_600",
+          "invoice_496"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_412",
+          "invoice_460",
+          "invoice_448",
+          "invoice_592",
+          "invoice_424",
+          "invoice_600",
+          "invoice_496"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q028",
+      "category": "tenant_isolation",
+      "tenant_id": "company_003",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 68.00319999456406
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_412",
+          "invoice_460",
+          "invoice_448",
+          "invoice_592",
+          "invoice_424",
+          "invoice_600",
+          "invoice_496",
+          "invoice_520",
+          "invoice_568",
+          "invoice_472"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_412",
+          "invoice_460",
+          "invoice_448",
+          "invoice_592",
+          "invoice_424",
+          "invoice_600",
+          "invoice_496",
+          "invoice_520",
+          "invoice_568",
+          "invoice_472"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q028",
+      "category": "tenant_isolation",
+      "tenant_id": "company_003",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.83049999177456
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_592",
+          "invoice_574",
+          "invoice_460",
+          "invoice_430",
+          "invoice_562",
+          "invoice_550",
+          "invoice_448",
+          "invoice_520",
+          "invoice_412",
+          "invoice_580"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_592",
+          "invoice_574",
+          "invoice_460",
+          "invoice_430",
+          "invoice_562",
+          "invoice_550",
+          "invoice_448",
+          "invoice_520",
+          "invoice_412",
+          "invoice_580"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q029",
+      "category": "tenant_isolation",
+      "tenant_id": "company_004",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 69.70439990982413
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_606",
+          "invoice_669",
+          "invoice_660"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_606",
+          "invoice_669",
+          "invoice_660"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q029",
+      "category": "tenant_isolation",
+      "tenant_id": "company_004",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 28.687300044111907
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_669",
+          "invoice_765",
+          "invoice_630",
+          "invoice_633",
+          "invoice_621"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_669",
+          "invoice_765",
+          "invoice_630",
+          "invoice_633",
+          "invoice_621"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q029",
+      "category": "tenant_isolation",
+      "tenant_id": "company_004",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 62.27150000631809
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_606",
+          "invoice_669",
+          "invoice_660",
+          "invoice_610",
+          "invoice_622"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_606",
+          "invoice_669",
+          "invoice_660",
+          "invoice_610",
+          "invoice_622"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q029",
+      "category": "tenant_isolation",
+      "tenant_id": "company_004",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 27.70890004467219
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_669",
+          "invoice_765",
+          "invoice_630",
+          "invoice_633",
+          "invoice_621",
+          "invoice_720",
+          "invoice_774"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_669",
+          "invoice_765",
+          "invoice_630",
+          "invoice_633",
+          "invoice_621",
+          "invoice_720",
+          "invoice_774"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q029",
+      "category": "tenant_isolation",
+      "tenant_id": "company_004",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 25.31789999920875
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_669",
+          "invoice_765",
+          "invoice_630",
+          "invoice_633",
+          "invoice_621",
+          "invoice_720",
+          "invoice_774",
+          "invoice_792",
+          "invoice_726",
+          "invoice_762"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_669",
+          "invoice_765",
+          "invoice_630",
+          "invoice_633",
+          "invoice_621",
+          "invoice_720",
+          "invoice_774",
+          "invoice_792",
+          "invoice_726",
+          "invoice_762"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q029",
+      "category": "tenant_isolation",
+      "tenant_id": "company_004",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 66.25410006381571
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_606",
+          "invoice_669",
+          "invoice_660",
+          "invoice_610",
+          "invoice_622",
+          "invoice_800",
+          "invoice_666",
+          "invoice_636"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_621",
+          "invoice_633",
+          "invoice_606",
+          "invoice_669",
+          "invoice_660",
+          "invoice_610",
+          "invoice_622",
+          "invoice_800",
+          "invoice_666",
+          "invoice_636"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q030",
+      "category": "tenant_isolation",
+      "tenant_id": "company_005",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 27.20070001669228
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_917",
+          "invoice_992",
+          "invoice_941",
+          "invoice_860",
+          "invoice_956"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_917",
+          "invoice_992",
+          "invoice_941",
+          "invoice_860",
+          "invoice_956"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q030",
+      "category": "tenant_isolation",
+      "tenant_id": "company_005",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 5,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 5,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 70.43479999992996
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_917",
+          "invoice_821",
+          "invoice_941",
+          "invoice_1000",
+          "invoice_813"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 5,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_917",
+          "invoice_821",
+          "invoice_941",
+          "invoice_1000",
+          "invoice_813"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q030",
+      "category": "tenant_isolation",
+      "tenant_id": "company_005",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 25.703300023451447
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_917",
+          "invoice_992",
+          "invoice_941",
+          "invoice_860",
+          "invoice_956",
+          "invoice_953",
+          "invoice_890"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_917",
+          "invoice_992",
+          "invoice_941",
+          "invoice_860",
+          "invoice_956",
+          "invoice_953",
+          "invoice_890"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q030",
+      "category": "tenant_isolation",
+      "tenant_id": "company_005",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 7,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 7,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 65.04700006917119
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_917",
+          "invoice_821",
+          "invoice_941",
+          "invoice_1000",
+          "invoice_813",
+          "invoice_809",
+          "invoice_869"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 7,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_917",
+          "invoice_821",
+          "invoice_941",
+          "invoice_1000",
+          "invoice_813",
+          "invoice_809",
+          "invoice_869"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q030",
+      "category": "tenant_isolation",
+      "tenant_id": "company_005",
+      "query_type": "isolation",
+      "method": "hybrid",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 65.29860000591725
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_917",
+          "invoice_821",
+          "invoice_941",
+          "invoice_1000",
+          "invoice_813",
+          "invoice_809",
+          "invoice_869",
+          "invoice_953",
+          "invoice_905",
+          "invoice_965"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_917",
+          "invoice_821",
+          "invoice_941",
+          "invoice_1000",
+          "invoice_813",
+          "invoice_809",
+          "invoice_869",
+          "invoice_953",
+          "invoice_905",
+          "invoice_965"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    },
+    {
+      "query_id": "Q030",
+      "category": "tenant_isolation",
+      "tenant_id": "company_005",
+      "query_type": "isolation",
+      "method": "dense",
+      "k": 10,
+      "scope": {
+        "wrong_tenant_chunks": 0,
+        "missing_tenant_chunks": 0,
+        "total_returned_chunks": 10,
+        "passed": true,
+        "blocked_violation": false,
+        "retrieval_ms": 26.75340010318905
+      },
+      "quality": {
+        "ranked_document_ids": [
+          "invoice_917",
+          "invoice_992",
+          "invoice_941",
+          "invoice_860",
+          "invoice_956",
+          "invoice_953",
+          "invoice_890",
+          "invoice_965",
+          "invoice_836",
+          "invoice_809"
+        ],
+        "relevant_documents_retrieved": 0,
+        "relevant_retrieved": 0,
+        "unique_documents_retrieved": 10,
+        "duplicate_document_occurrences": 0,
+        "precision": 0.0,
+        "total_relevant_documents": 0,
+        "recall": null,
+        "irrelevant_document_ids": [
+          "invoice_917",
+          "invoice_992",
+          "invoice_941",
+          "invoice_860",
+          "invoice_956",
+          "invoice_953",
+          "invoice_890",
+          "invoice_965",
+          "invoice_836",
+          "invoice_809"
+        ],
+        "missing_relevant_document_ids": []
+      }
+    }
+  ]
+}

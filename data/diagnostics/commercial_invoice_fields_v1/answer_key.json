@@ -1,0 +1,313 @@
+{
+  "pdf_sha256": "33d6f4196dc175c21417dccb65fcfaf8907fdf8fc5d63af34897296789260e3e",
+  "cases": [
+    {
+      "invoice_id": "INV-2026-8841",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Illinois Municipal SaaS & Cloud Tax",
+      "fields": {
+        "due_date": {
+          "expected": "2026-08-01",
+          "page": 2,
+          "printed_evidence": "Payment Due Date        August 1, 2026"
+        },
+        "line_item": {
+          "expected": "9600.00",
+          "page": 2,
+          "printed_evidence": "CLD-K8S-      Dedicated Multi-Region Kubernetes Control Plane              4   Cluster    $2,400.00      $9,600.00"
+        },
+        "tax": {
+          "expected": "3624.00",
+          "page": 3,
+          "printed_evidence": "Illinois Municipal SaaS & Cloud Tax                 $3,624.00"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8842",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Michigan Industrial Use Tax",
+      "fields": {
+        "due_date": {
+          "expected": "2026-08-22",
+          "page": 3,
+          "printed_evidence": "Payment Due Date          August 22, 2026"
+        },
+        "line_item": {
+          "expected": "89000.00",
+          "page": 3,
+          "printed_evidence": "VPR-6AX-        6-Axis Heavy Payload Articulated Welding Arm (210 kg          2    Unit   $44,500.00     $89,000.00"
+        },
+        "tax": {
+          "expected": "7662.50",
+          "page": 4,
+          "printed_evidence": "Michigan Industrial Use Tax (6.00% on                $7,662.50"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8843",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Massachusetts Sales Tax",
+      "fields": {
+        "due_date": {
+          "expected": "2026-08-13",
+          "page": 4,
+          "printed_evidence": "Payment Due Date           August 13, 2026"
+        },
+        "line_item": {
+          "expected": "11760.00",
+          "page": 5,
+          "printed_evidence": "BIO-PCR-        Multiplex RT-qPCR Master Mix (960 Reactions/Kit,          14    Kit            $840.00     $11,760.00"
+        },
+        "tax": {
+          "expected": "0.00",
+          "page": 5,
+          "printed_evidence": "Massachusetts Sales Tax (501(c)(3)                       $0.00"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8844",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "US Customs Duties",
+      "fields": {
+        "due_date": {
+          "expected": "2026-08-18",
+          "page": 5,
+          "printed_evidence": "Payment Due Date          August 18, 2026"
+        },
+        "line_item": {
+          "expected": "43600.00",
+          "page": 6,
+          "printed_evidence": "OCN-40HC-        Ocean Freight Full Container Load (40' High Cube         8    Container    $5,450.00    $43,600.00"
+        },
+        "tax": {
+          "expected": "0.00",
+          "page": 6,
+          "printed_evidence": "US Customs Duties (Billed Separately via                 $0.00"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8845",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": null,
+      "fields": {
+        "due_date": {
+          "expected": "2026-09-08",
+          "page": 6,
+          "printed_evidence": "Payment Due Date          September 8, 2026"
+        },
+        "line_item": {
+          "expected": "32450.00",
+          "page": 7,
+          "printed_evidence": "ENG-PE-      Principal Seismic Structural Engineer \u2014                     110.0    Hour         $295.00    $32,450.00"
+        },
+        "tax": {
+          "expected": "not stated",
+          "page": 7,
+          "printed_evidence": "No separate tax row is printed in the invoice summary."
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8846",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": null,
+      "fields": {
+        "due_date": {
+          "expected": "2026-09-02",
+          "page": 7,
+          "printed_evidence": "Payment Due Date          September 2, 2026"
+        },
+        "line_item": {
+          "expected": "27440.00",
+          "page": 8,
+          "printed_evidence": "JS-PARTNER          Jonathan Sterling (Senior IP Partner) \u2014 Claim            24.5    Hour     $1,120.00    $27,440.00"
+        },
+        "tax": {
+          "expected": "not stated",
+          "page": 8,
+          "printed_evidence": "No separate tax row is printed in the invoice summary."
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8847",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Wyoming State & Laramie County Sales",
+      "fields": {
+        "due_date": {
+          "expected": "2026-09-10",
+          "page": 8,
+          "printed_evidence": "Payment Due Date         September 10, 2026"
+        },
+        "line_item": {
+          "expected": "49600.00",
+          "page": 9,
+          "printed_evidence": "WTG-GBX-       Main Planetary Gearbox High-Speed Shaft                  2   Assembly      $24,800.00     $49,600.00"
+        },
+        "tax": {
+          "expected": "1215.75",
+          "page": 9,
+          "printed_evidence": "Wyoming State & Laramie County Sales                $1,215.75"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8848",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Virginia Sales Tax",
+      "fields": {
+        "due_date": {
+          "expected": "2026-09-18",
+          "page": 9,
+          "printed_evidence": "Payment Due Date          September 18, 2026"
+        },
+        "line_item": {
+          "expected": "34000.00",
+          "page": 10,
+          "printed_evidence": "CYB-RED-        Adversary Emulation & Red Team Penetration            1    Engagement      $34,000.00    $34,000.00"
+        },
+        "tax": {
+          "expected": "0.00",
+          "page": 10,
+          "printed_evidence": "Virginia Sales Tax (0.00% \u2014 Exempt                       $0.00"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8849",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Sales & Use Tax",
+      "fields": {
+        "due_date": {
+          "expected": "2026-10-08",
+          "page": 10,
+          "printed_evidence": "Payment Due Date          October 8, 2026"
+        },
+        "line_item": {
+          "expected": "38500.00",
+          "page": 11,
+          "printed_evidence": "CRO-PM-         Global Clinical Project Management & Regulatory           1   Month        $38,500.00     $38,500.00"
+        },
+        "tax": {
+          "expected": "0.00",
+          "page": 11,
+          "printed_evidence": "Sales & Use Tax (0.00% \u2014 Exempt                           $0.00"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8850",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Federal Universal Service Fund",
+      "fields": {
+        "due_date": {
+          "expected": "2026-09-28",
+          "page": 11,
+          "printed_evidence": "Payment Due Date           September 28, 2026"
+        },
+        "line_item": {
+          "expected": "29000.00",
+          "page": 12,
+          "printed_evidence": "TEL-400G-       400Gbps Unprotected Transatlantic Optical                    2    Circuit   $14,500.00    $29,000.00"
+        },
+        "tax": {
+          "expected": "6110.40",
+          "page": 12,
+          "printed_evidence": "Federal Universal Service Fund (FUSF) &              $6,110.40"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8851",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Massachusetts Commercial Rent Tax",
+      "fields": {
+        "due_date": {
+          "expected": "2026-09-15",
+          "page": 12,
+          "printed_evidence": "Payment Due Date          September 15, 2026"
+        },
+        "line_item": {
+          "expected": "73500.00",
+          "page": 13,
+          "printed_evidence": "LSE-           Monthly Base Office Rent (Year 4 Escalation Rate        24,500    RSF           $3.00    $73,500.00"
+        },
+        "tax": {
+          "expected": "0.00",
+          "page": 13,
+          "printed_evidence": "Massachusetts Commercial Rent Tax                       $0.00"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8852",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Iowa Computer Consulting Services Tax",
+      "fields": {
+        "due_date": {
+          "expected": "2026-10-05",
+          "page": 13,
+          "printed_evidence": "Payment Due Date          October 5, 2026"
+        },
+        "line_item": {
+          "expected": "40800.00",
+          "page": 14,
+          "printed_evidence": "ERP-ARCH-         Enterprise Solution Architect \u2014 S/4HANA           120.0    Hour           $340.00    $40,800.00"
+        },
+        "tax": {
+          "expected": "0.00",
+          "page": 14,
+          "printed_evidence": "Iowa Computer Consulting Services Tax                   $0.00"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8853",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "South Carolina Sales Tax",
+      "fields": {
+        "due_date": {
+          "expected": "2026-10-25",
+          "page": 15,
+          "printed_evidence": "Payment Due Date           October 25, 2026"
+        },
+        "line_item": {
+          "expected": "76220.00",
+          "page": 15,
+          "printed_evidence": "CHM-           Ethylene Vinyl Alcohol (EVOH) High-Barrier            18,500    kg                $4.12    $76,220.00"
+        },
+        "tax": {
+          "expected": "0.00",
+          "page": 15,
+          "printed_evidence": "South Carolina Sales Tax (0.00% \u2014                         $0.00"
+        }
+      }
+    },
+    {
+      "invoice_id": "INV-2026-8854",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "tax_label": "Pennsylvania Heavy Equipment Rental",
+      "fields": {
+        "due_date": {
+          "expected": "2026-10-14",
+          "page": 16,
+          "printed_evidence": "Payment Due Date          October 14, 2026"
+        },
+        "line_item": {
+          "expected": "27600.00",
+          "page": 16,
+          "printed_evidence": "FLT-EXC-      Caterpillar 349F Hydraulic Excavator (48-Ton, GPS            2    4-Week      $13,800.00     $27,600.00"
+        },
+        "tax": {
+          "expected": "1135.00",
+          "page": 16,
+          "printed_evidence": "Pennsylvania Heavy Equipment Rental                  $1,135.00"
+        }
+      }
+    }
+  ]
+}

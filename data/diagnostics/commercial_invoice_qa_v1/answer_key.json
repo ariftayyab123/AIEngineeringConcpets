@@ -1,0 +1,131 @@
+{
+  "pdf_sha256": "33d6f4196dc175c21417dccb65fcfaf8907fdf8fc5d63af34897296789260e3e",
+  "cases": [
+    {
+      "invoice_id": "INV-2026-8841",
+      "question": "What is the total amount due in USD for INV-2026-8841?",
+      "expected_amount_usd": "48924.00",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 3,
+      "evidence_id": "INV-2026-8841-p3",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8842",
+      "question": "What is the total amount due in USD for INV-2026-8842?",
+      "expected_amount_usd": "142680.50",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 4,
+      "evidence_id": "INV-2026-8842-p4",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8843",
+      "question": "What is the total amount due in USD for INV-2026-8843?",
+      "expected_amount_usd": "31415.25",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 5,
+      "evidence_id": "INV-2026-8843-p5",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8844",
+      "question": "What is the total amount due in USD for INV-2026-8844?",
+      "expected_amount_usd": "67890.00",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 6,
+      "evidence_id": "INV-2026-8844-p6",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8845",
+      "question": "What is the total amount due in USD for INV-2026-8845?",
+      "expected_amount_usd": "94250.00",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 7,
+      "evidence_id": "INV-2026-8845-p7",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8846",
+      "question": "What is the total amount due in USD for INV-2026-8846?",
+      "expected_amount_usd": "53180.00",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 8,
+      "evidence_id": "INV-2026-8846-p8",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8847",
+      "question": "What is the total amount due in USD for INV-2026-8847?",
+      "expected_amount_usd": "118440.75",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 9,
+      "evidence_id": "INV-2026-8847-p9",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8848",
+      "question": "What is the total amount due in USD for INV-2026-8848?",
+      "expected_amount_usd": "76500.00",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 10,
+      "evidence_id": "INV-2026-8848-p10",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8849",
+      "question": "What is the total amount due in USD for INV-2026-8849?",
+      "expected_amount_usd": "186420.00",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 11,
+      "evidence_id": "INV-2026-8849-p11",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8850",
+      "question": "What is the total amount due in USD for INV-2026-8850?",
+      "expected_amount_usd": "62910.40",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 12,
+      "evidence_id": "INV-2026-8850-p12",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8851",
+      "question": "What is the total amount due in USD for INV-2026-8851?",
+      "expected_amount_usd": "89745.00",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 13,
+      "evidence_id": "INV-2026-8851-p13",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8852",
+      "question": "What is the total amount due in USD for INV-2026-8852?",
+      "expected_amount_usd": "164800.00",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 14,
+      "evidence_id": "INV-2026-8852-p14",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8853",
+      "question": "What is the total amount due in USD for INV-2026-8853?",
+      "expected_amount_usd": "112390.80",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 15,
+      "evidence_id": "INV-2026-8853-p15",
+      "verification": "detail total matches invoice ledger"
+    },
+    {
+      "invoice_id": "INV-2026-8854",
+      "question": "What is the total amount due in USD for INV-2026-8854?",
+      "expected_amount_usd": "58640.00",
+      "source": "Sample Multi-Page Commercial Invoice Dataset.pdf",
+      "page": 16,
+      "evidence_id": "INV-2026-8854-p16",
+      "verification": "detail total matches invoice ledger"
+    }
+  ]
+}

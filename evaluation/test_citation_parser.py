@@ -6,6 +6,11 @@ from .evaluators import evaluate_citation, extract_source_page_references
 
 
 class CitationParserTests(unittest.TestCase):
+    # Purpose: Check lists and ranges are parsed without expanding ranges.
+    # Why: Detect a regression in citation parser.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_lists_and_ranges_are_parsed_without_expanding_ranges(self) -> None:
         for answer, expected in (
             ("[sample.pdf, page 1]", [(1, 1)]),
@@ -16,6 +21,11 @@ class CitationParserTests(unittest.TestCase):
             with self.subTest(answer=answer):
                 self.assertEqual(extract_source_page_references(answer, "sample.pdf"), expected)
 
+    # Purpose: Check missing ambiguous and invalid references.
+    # Why: Detect a regression in citation parser.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_missing_ambiguous_and_invalid_references(self) -> None:
         for answer in (
             "sample.pdf. Pages reviewed: 1, 2, and 3.",
@@ -27,6 +37,11 @@ class CitationParserTests(unittest.TestCase):
 
 
 class CitationContractTests(unittest.TestCase):
+    # Purpose: Provide the check citation helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: answer (str), evidence_page (int)
+    # Output: Return dict.
+    # Design: Keep the helper local to the test scenario.
     def check_citation(self, answer: str, evidence_page: int = 1) -> dict:
         messages = [
             AIMessage(content="", tool_calls=[{
@@ -40,6 +55,11 @@ class CitationContractTests(unittest.TestCase):
         ]
         return evaluate_citation(messages, "search_invoices", "sample.pdf", "USD $37.50", "Premium Membership - Monthly")
 
+    # Purpose: Check singular source page formats.
+    # Why: Detect a regression in citation parser.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_singular_source_page_formats(self) -> None:
         for answer in (
             "The charge is USD $37.50 (sample.pdf, page 1).",
@@ -50,6 +70,11 @@ class CitationContractTests(unittest.TestCase):
             with self.subTest(answer=answer):
                 self.assertTrue(self.check_citation(answer)["passed"])
 
+    # Purpose: Check source bound plural lists support each explicit page.
+    # Why: Detect a regression in citation parser.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_source_bound_plural_lists_support_each_explicit_page(self) -> None:
         for answer in (
             "The charge is supported by sample.pdf, pages 1, 2, and 3.",
@@ -60,6 +85,11 @@ class CitationContractTests(unittest.TestCase):
             with self.subTest(answer=answer):
                 self.assertTrue(self.check_citation(answer, evidence_page=3)["passed"])
 
+    # Purpose: Check source bound ranges support an interior page.
+    # Why: Detect a regression in citation parser.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_source_bound_ranges_support_an_interior_page(self) -> None:
         for answer in (
             "The charge is supported by (sample.pdf, pages 1-3).",
@@ -68,6 +98,11 @@ class CitationContractTests(unittest.TestCase):
             with self.subTest(answer=answer):
                 self.assertTrue(self.check_citation(answer, evidence_page=2)["passed"])
 
+    # Purpose: Check no identifiable or supported source page is rejected.
+    # Why: Detect a regression in citation parser.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_no_identifiable_or_supported_source_page_is_rejected(self) -> None:
         for answer in (
             "The charge is USD $37.50.",

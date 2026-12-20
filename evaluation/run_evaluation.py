@@ -9,6 +9,11 @@ from .evaluators import evaluate_abstention, evaluate_answer_correctness, evalua
 from .test_cases import T01, T02, T05, T06
 
 
+# Purpose: Run the selected baseline evaluation.
+# Why: Allow the run evaluation workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run one invoice evaluation case.")
     parser.add_argument("--test", choices=("T01", "T02", "T05", "T06"), default="T01")

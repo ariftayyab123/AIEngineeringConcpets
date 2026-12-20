@@ -6,6 +6,11 @@ MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 VECTOR_DIMENSIONS = 384
 
 
+# Purpose: Compare embeddings using cosine similarity.
+# Why: Allow the embedding experiment workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Validation: Cosine similarity is undefined for a zero vector.
 def main() -> None:
     texts = [
         "The customer paid 37.50 dollars.",

@@ -24,6 +24,11 @@ from .verify_enriched_invoice_records import verify_enriched_invoice_records
 
 
 class EnrichedStorageTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self) -> None:
         self.document_hash = sha256(b"sample PDF").hexdigest()
         self.baseline_hash = sha256(b"baseline snapshot").hexdigest()
@@ -67,6 +72,11 @@ class EnrichedStorageTests(unittest.TestCase):
         self.client.list_collections.return_value = [SimpleNamespace(name=COLLECTION_NAME)]
         self.client.create_collection.return_value = self.collection
 
+    # Purpose: Check record validation and order independent fingerprint.
+    # Why: Detect a regression in enriched invoice records.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_record_validation_and_order_independent_fingerprint(self) -> None:
         validate_enriched_records(self.records, self.document_hash)
         self.assertEqual(records_digest(self.records), records_digest(list(reversed(self.records))))
@@ -83,6 +93,11 @@ class EnrichedStorageTests(unittest.TestCase):
             with self.subTest(field=field):
                 self.assertNotEqual(records_digest(records), records_digest(self.records))
 
+    # Purpose: Check invalid records are rejected.
+    # Why: Detect a regression in enriched invoice records.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_records_are_rejected(self) -> None:
         for field, value in (
             ("embedding", [0.0] * 383), ("embedding", [float("nan")] * 384),
@@ -112,11 +127,21 @@ class EnrichedStorageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "attributed OCR text"):
             validate_enriched_records(records, self.document_hash)
 
+    # Purpose: Check fingerprint covers baseline configuration.
+    # Why: Detect a regression in enriched invoice records.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_fingerprint_covers_baseline_configuration(self) -> None:
         before = collection_fingerprint(self.collection)
         self.collection.configuration = {"hnsw": {"space": "cosine"}}
         self.assertNotEqual(before, collection_fingerprint(self.collection))
 
+    # Purpose: Check creates only the new collection and preserves arrays.
+    # Why: Detect a regression in enriched invoice records.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_creates_only_the_new_collection_and_preserves_arrays(self) -> None:
         with (
             patch("vectorstore.store_enriched_invoice_records.chromadb.PersistentClient", return_value=self.client),
@@ -141,6 +166,11 @@ class EnrichedStorageTests(unittest.TestCase):
         for operation in ("add", "upsert", "update", "delete", "modify"):
             getattr(self.baseline, operation).assert_not_called()
 
+    # Purpose: Check existing destination stops before embedding or writes.
+    # Why: Detect a regression in enriched invoice records.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_existing_destination_stops_before_embedding_or_writes(self) -> None:
         self.client.list_collections.return_value.append(SimpleNamespace(name=OCR_COLLECTION_NAME))
         with (
@@ -154,6 +184,11 @@ class EnrichedStorageTests(unittest.TestCase):
         self.client.create_collection.assert_not_called()
         self.collection.add.assert_not_called()
 
+    # Purpose: Check invalid prepared records stop before collection creation.
+    # Why: Detect a regression in enriched invoice records.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_prepared_records_stop_before_collection_creation(self) -> None:
         with (
             patch("vectorstore.store_enriched_invoice_records.chromadb.PersistentClient", return_value=self.client),
@@ -165,6 +200,11 @@ class EnrichedStorageTests(unittest.TestCase):
                 store_enriched_invoice_records()
         self.client.create_collection.assert_not_called()
 
+    # Purpose: Check reopen checks persisted manifest and baseline.
+    # Why: Detect a regression in enriched invoice records.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_reopen_checks_persisted_manifest_and_baseline(self) -> None:
         with (
             patch("vectorstore.verify_enriched_invoice_records.chromadb.PersistentClient", return_value=self.client),
@@ -180,6 +220,11 @@ class EnrichedStorageTests(unittest.TestCase):
             {"name": OCR_COLLECTION_NAME, "embedding_function": None},
         )
 
+    # Purpose: Check reopen rejects modified data or baseline.
+    # Why: Detect a regression in enriched invoice records.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_reopen_rejects_modified_data_or_baseline(self) -> None:
         with (
             patch("vectorstore.verify_enriched_invoice_records.chromadb.PersistentClient", return_value=self.client),

@@ -14,6 +14,11 @@ from .ocr_status_search_tool import search_invoice_ocr_status
 
 
 class OcrStatusToolTests(unittest.TestCase):
+    # Purpose: Provide the evidence helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: status (str), page (int)
+    # Output: Return OcrStatusEvidence.
+    # Design: Keep the helper local to the test scenario.
     def evidence(self, status: str, page: int) -> OcrStatusEvidence:
         return {
             "id": f"sample-p{page}-c2",
@@ -31,6 +36,11 @@ class OcrStatusToolTests(unittest.TestCase):
             },
         }
 
+    # Purpose: Check name and controlled input schema.
+    # Why: Detect a regression in ocr status search tool.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_name_and_controlled_input_schema(self) -> None:
         self.assertEqual(search_invoice_ocr_status.name, "search_invoice_ocr_status")
         self.assertEqual(set(search_invoice_ocr_status.args), {"status"})
@@ -38,6 +48,11 @@ class OcrStatusToolTests(unittest.TestCase):
         self.assertEqual(search_invoice_ocr_status.args["status"]["enum"], list(SUPPORTED_STATUSES))
         self.assertIn("page", search_invoice_ocr_status.description.lower())
 
+    # Purpose: Check direct invocation for all four statuses preserves evidence.
+    # Why: Detect a regression in ocr status search tool.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_direct_invocation_for_all_four_statuses_preserves_evidence(self) -> None:
         for page, status in enumerate(SUPPORTED_STATUSES):
             with self.subTest(status=status):
@@ -61,6 +76,11 @@ class OcrStatusToolTests(unittest.TestCase):
                 self.assertNotIn("Distance:", result)
                 self.assertIn("do not establish one invoice-wide payment state", result)
 
+    # Purpose: Check multiple results keep their source pages and hashes.
+    # Why: Detect a regression in ocr status search tool.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_multiple_results_keep_their_source_pages_and_hashes(self) -> None:
         records = [self.evidence("PAID", 0), self.evidence("PAID", 7)]
         records[1]["source"] = "another.pdf"
@@ -75,6 +95,11 @@ class OcrStatusToolTests(unittest.TestCase):
             self.assertIn(record["metadata"]["document_sha256"], result)
             self.assertIn(record["metadata"]["ocr_image_sha256"], result)
 
+    # Purpose: Check invalid inputs fail before retrieval.
+    # Why: Detect a regression in ocr status search tool.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_inputs_fail_before_retrieval(self) -> None:
         with patch("agent_tools.ocr_status_search_tool.search_ocr_status_evidence") as retrieve:
             for arguments in (
@@ -87,12 +112,22 @@ class OcrStatusToolTests(unittest.TestCase):
                         search_invoice_ocr_status.invoke(arguments)
             retrieve.assert_not_called()
 
+    # Purpose: Check absent evidence has a clear result.
+    # Why: Detect a regression in ocr status search tool.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_absent_evidence_has_a_clear_result(self) -> None:
         with patch("agent_tools.ocr_status_search_tool.search_ocr_status_evidence", return_value=[]):
             result = search_invoice_ocr_status.invoke({"status": "PAID"})
         self.assertEqual(result, "No validated OCR evidence found for status PAID.")
         self.assertNotIn("Source:", result)
 
+    # Purpose: Check retrieval failures are not reported as absent evidence.
+    # Why: Detect a regression in ocr status search tool.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_retrieval_failures_are_not_reported_as_absent_evidence(self) -> None:
         for error in (ConnectionError("database unavailable"), ValueError("misaligned arrays")):
             with self.subTest(error=error):
@@ -101,6 +136,11 @@ class OcrStatusToolTests(unittest.TestCase):
                         search_invoice_ocr_status.invoke({"status": "PAID"})
                 self.assertIs(raised.exception, error)
 
+    # Purpose: Check tool is registered with the existing agent.
+    # Why: Detect a regression in ocr status search tool.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_tool_is_registered_with_the_existing_agent(self) -> None:
         self.assertIn(search_invoice_ocr_status.name, {tool.name for tool in TOOLS})
         self.assertIn("search_invoices", {tool.name for tool in TOOLS})

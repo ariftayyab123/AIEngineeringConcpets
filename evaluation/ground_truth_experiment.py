@@ -7,6 +7,11 @@ from .ground_truth import GROUND_TRUTH, QUESTION, RELEVANCE_RULE, REVIEWED_CHUNK
 from .retrieval_metrics import precision_at_k, recall_at_k
 
 
+# Purpose: Check the stored records against ground truth.
+# Why: Allow the ground truth experiment workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Validation: Evaluation error: stored text and metadata are required.
 def main() -> None:
     collection = open_invoice_collection()
     records = collection.get(include=["documents", "metadatas"])

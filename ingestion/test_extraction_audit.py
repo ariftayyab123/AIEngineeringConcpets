@@ -9,6 +9,11 @@ from .extraction_audit import audit_pdf, detect_status_terms
 
 
 class StatusTermTests(unittest.TestCase):
+    # Purpose: Check complete status words.
+    # Why: Detect a regression in extraction audit.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_complete_status_words(self) -> None:
         for case_id, text, expected in (
             ("S01", "PAID", ["PAID"]),
@@ -27,6 +32,11 @@ class StatusTermTests(unittest.TestCase):
 
 
 class AuditPdfTests(unittest.TestCase):
+    # Purpose: Check no extracted pages.
+    # Why: Detect a regression in extraction audit.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_no_extracted_pages(self) -> None:
         with TemporaryDirectory() as directory:
             pdf_path = Path(directory) / "empty.pdf"
@@ -36,6 +46,11 @@ class AuditPdfTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "extraction returned no pages"):
                     audit_pdf(pdf_path)
 
+    # Purpose: Check charge format.
+    # Why: Detect a regression in extraction audit.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_charge_format(self) -> None:
         cases = [
             ("USD $37.50", True),
@@ -58,6 +73,11 @@ class AuditPdfTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(record["amount_found"], expected)
 
+    # Purpose: Check page records.
+    # Why: Detect a regression in extraction audit.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_page_records(self) -> None:
         text = "Invoice #13594027 USD\n$37.50 UNPAID"
         pages = [
@@ -84,6 +104,11 @@ class AuditPdfTests(unittest.TestCase):
             },
         ])
 
+    # Purpose: Check invalid paths.
+    # Why: Detect a regression in extraction audit.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_paths(self) -> None:
         with TemporaryDirectory() as directory:
             root = Path(directory)

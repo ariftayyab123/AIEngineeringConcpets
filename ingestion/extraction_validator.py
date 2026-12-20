@@ -12,6 +12,11 @@ EXPECTED_AMOUNT = "37.50"
 EXPECTED_STATUSES = ("PAID", "UNPAID", "REFUNDED", "CANCELLED")
 
 
+# Purpose: Validate extracted PDF text.
+# Why: Allow the extraction validator workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and an integer exit code.
+# Design: Use the module workflow and report its result.
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate extraction from a four-page invoice PDF.")
     parser.add_argument("pdf_path", type=Path)

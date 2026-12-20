@@ -41,10 +41,20 @@ class AttemptRecord(TypedDict):
     messages: NotRequired[list[dict]]
 
 
+# Purpose: Get the logical request ID from an attempt.
+# Why: Associate retries with the same request.
+# Input: attempt (AttemptRecord)
+# Output: Request identifier string.
+# Design: Use the explicit ID or legacy round and test ID.
 def _request_key(attempt: AttemptRecord) -> str:
     return attempt.get("request_id", f"r{attempt['round']}:{attempt['test_id']}")
 
 
+# Purpose: Validate attempts and their retry relationships.
+# Why: Prevent malformed histories from distorting metrics.
+# Input: attempts (list[AttemptRecord])
+# Output: No return value; raises on invalid data.
+# Design: Check outcomes, identifiers, durations, and retry links.
 def _validate_attempts(attempts: list[AttemptRecord]) -> None:
     if not isinstance(attempts, list):
         raise ValueError("attempts must be a list.")
@@ -97,17 +107,32 @@ def _validate_attempts(attempts: list[AttemptRecord]) -> None:
                 raise ValueError("A retry must keep its model and follow an unsuccessful attempt.")
 
 
+# Purpose: Count the outcomes of recorded attempts.
+# Why: Provide consistent denominators for reliability metrics.
+# Input: attempts (list[AttemptRecord])
+# Output: Counter of outcomes.
+# Design: Count each attempt once.
 def _counts(attempts: list[AttemptRecord]) -> Counter:
     _validate_attempts(attempts)
     return Counter(attempt["outcome"] for attempt in attempts)
 
 
+# Purpose: Calculate the fraction of attempts that completed evaluation.
+# Why: Measure transport reliability independently of answer quality.
+# Input: attempts (list[AttemptRecord])
+# Output: Fraction or None for no attempts.
+# Design: Count passed and evaluation-failed attempts as completed.
 def calculate_transport_reliability(attempts: list[AttemptRecord]) -> float | None:
     """Completed evaluations / all attempts; None when there are no attempts."""
     counts = _counts(attempts)
     return (counts["passed"] + counts["evaluation_failed"]) / len(attempts) if attempts else None
 
 
+# Purpose: Calculate the fraction of completed evaluations that passed.
+# Why: Measure quality when evaluation completes.
+# Input: attempts (list[AttemptRecord])
+# Output: Fraction or None when no evaluation completed.
+# Design: Use completed evaluations as the denominator.
 def calculate_conditional_success(attempts: list[AttemptRecord]) -> float | None:
     """Passed / completed evaluations; None when no evaluation completed."""
     counts = _counts(attempts)
@@ -115,12 +140,22 @@ def calculate_conditional_success(attempts: list[AttemptRecord]) -> float | None
     return counts["passed"] / completed if completed else None
 
 
+# Purpose: Calculate the fraction of all attempts that passed.
+# Why: Measure success including failed calls.
+# Input: attempts (list[AttemptRecord])
+# Output: Fraction or None for no attempts.
+# Design: Include all attempts in the denominator.
 def calculate_end_to_end_success(attempts: list[AttemptRecord]) -> float | None:
     """Passed / all attempts, including transport errors in the denominator."""
     counts = _counts(attempts)
     return counts["passed"] / len(attempts) if attempts else None
 
 
+# Purpose: Calculate success per logical request.
+# Why: Avoid counting retries as new user requests.
+# Input: attempts (list[AttemptRecord]), first_attempt_only (bool)
+# Output: Fraction or None for no requests.
+# Design: Group by request identity and optionally use only the first attempt.
 def calculate_request_success(attempts: list[AttemptRecord], *, first_attempt_only: bool = False) -> float | None:
     """Success per explicit request ID, falling back to legacy round and test ID."""
     _validate_attempts(attempts)
@@ -132,6 +167,11 @@ def calculate_request_success(attempts: list[AttemptRecord], *, first_attempt_on
     return sum(attempt["outcome"] == "passed" for attempt in requests.values()) / len(requests) if requests else None
 
 
+# Purpose: Summarize attempt and request outcomes.
+# Why: Report reliability and quality with consistent denominators.
+# Input: attempts (list[AttemptRecord])
+# Output: Summary dictionary.
+# Design: Preserve separate request and attempt counts.
 def summarize_attempts(attempts: list[AttemptRecord]) -> dict:
     """Use the same attempt and logical-request denominators for saved and live runs."""
     counts = _counts(attempts)
@@ -151,6 +191,11 @@ def summarize_attempts(attempts: list[AttemptRecord]) -> dict:
     }
 
 
+# Purpose: Read saved reports and archived connection errors.
+# Why: Reconstruct historical execution and retry order.
+# Input: directory (Path), model (str)
+# Output: Attempts, files and provenance.
+# Design: Use the documented archive order and reject inconsistent histories.
 def import_saved_attempts(directory: Path, model: str) -> tuple[list[AttemptRecord], dict[str, str], dict]:
     """Import archived pre-response connection errors before each final case result.
 
@@ -243,6 +288,11 @@ def import_saved_attempts(directory: Path, model: str) -> tuple[list[AttemptReco
     return attempts, files, provenance
 
 
+# Purpose: Build the repeatability report from stored attempts.
+# Why: Provide reproducible historical reliability metrics.
+# Input: directory (Path), model (str)
+# Output: Report dictionary.
+# Design: Include schema version, model identity and attempt provenance.
 def build_report(directory: Path, model: str) -> dict:
     attempts, files, provenance = import_saved_attempts(directory, model)
     snapshot_path = directory / "initial_snapshot.json"
@@ -270,6 +320,11 @@ def build_report(directory: Path, model: str) -> dict:
     }
 
 
+# Purpose: Build a repeatability report.
+# Why: Allow the repeatability experiment workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and any requested diagnostic files.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description="Aggregate saved attempts without model calls.")

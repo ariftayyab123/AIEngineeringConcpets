@@ -33,11 +33,21 @@ class PageAudit(TypedDict):
     status_evidence_missing: bool
 
 
+# Purpose: Find complete payment status words.
+# Why: Prevent PAID from matching part of UNPAID.
+# Input: text (str)
+# Output: Sorted unique uppercase words.
+# Design: Use the whole-word status pattern.
 def detect_status_terms(text: str) -> list[str]:
     """Return unique complete payment-status words in uppercase, sorted by name."""
     return sorted({match.upper() for match in STATUS_PATTERN.findall(text)})
 
 
+# Purpose: Inspect extracted fields on each PDF page.
+# Why: Identify missing invoice evidence before indexing.
+# Input: pdf_path (Path)
+# Output: List of page audit records.
+# Design: Require a regular PDF file.
 def audit_pdf(pdf_path: Path) -> list[PageAudit]:
     """Inspect extracted invoice fields on each PDF page."""
     if not pdf_path.exists():
@@ -68,6 +78,11 @@ def audit_pdf(pdf_path: Path) -> list[PageAudit]:
     return records
 
 
+# Purpose: Audit the PDF extraction.
+# Why: Allow the extraction audit workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and an integer exit code.
+# Design: Use the module workflow and report its result.
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit extracted invoice fields and payment-status terms.")
     parser.add_argument("pdf_path", nargs="?", type=Path, default=DEFAULT_PDF)

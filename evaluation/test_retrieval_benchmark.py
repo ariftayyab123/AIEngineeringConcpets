@@ -7,6 +7,11 @@ from .retrieval_benchmark import benchmark_retrieval
 
 
 class RetrievalBenchmarkTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self):
         _embedding_model.cache_clear()
         self.addCleanup(_embedding_model.cache_clear)
@@ -30,6 +35,11 @@ class RetrievalBenchmarkTests(unittest.TestCase):
         self.addCleanup(opener.stop)
         self.addCleanup(factory.stop)
 
+    # Purpose: Check one cold construction and five cache hits.
+    # Why: Detect a regression in retrieval benchmark.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_B01_B02_one_cold_construction_and_five_cache_hits(self):
         report = benchmark_retrieval("Membership charge")
         self.open.assert_called_once_with()
@@ -39,6 +49,11 @@ class RetrievalBenchmarkTests(unittest.TestCase):
         self.assertEqual(self.model.embed_query.call_count, 6)
         self.assertEqual(self.collection.query.call_count, 6)
 
+    # Purpose: Check compares evidence even when ids match.
+    # Why: Detect a regression in retrieval benchmark.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_B03_compares_evidence_even_when_ids_match(self):
         report = benchmark_retrieval("Membership charge", repetitions=1)
         self.assertTrue(report["retrieval_results_equal"])
@@ -50,6 +65,11 @@ class RetrievalBenchmarkTests(unittest.TestCase):
         report = benchmark_retrieval("Membership charge", repetitions=1)
         self.assertFalse(report["retrieval_results_equal"])
 
+    # Purpose: Check timing and median.
+    # Why: Detect a regression in retrieval benchmark.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_B04_timing_and_median(self):
         readings = [0, 0.125, 0, 2, 3, 3.25, 4, 4, 5, 5.125]
         with patch("evaluation.retrieval_benchmark.perf_counter", side_effect=readings):
@@ -58,6 +78,11 @@ class RetrievalBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["warm_durations_ms"], [250, 0, 125])
         self.assertEqual(report["median_warm_ms"], 125)
 
+    # Purpose: Check empty collection skips embedding.
+    # Why: Detect a regression in retrieval benchmark.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_B05_empty_collection_skips_embedding(self):
         self.collection.count.return_value = 0
         self.collection.get.return_value = {"ids": [], "documents": []}
@@ -67,6 +92,11 @@ class RetrievalBenchmarkTests(unittest.TestCase):
         self.assertEqual((report["cache_hits"], report["cache_misses"]), (0, 0))
         self.assertEqual(report["cold_chunk_ids"], [])
 
+    # Purpose: Check rejects existing cache without clearing it.
+    # Why: Detect a regression in retrieval benchmark.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_rejects_existing_cache_without_clearing_it(self):
         _embedding_model()
         with self.assertRaisesRegex(RuntimeError, "fresh process"):

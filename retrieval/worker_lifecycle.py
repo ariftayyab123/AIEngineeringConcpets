@@ -13,6 +13,11 @@ _ready = Event()
 _initialization_lock = Lock()
 
 
+# Purpose: Initialize and check retrieval dependencies.
+# Why: Mark the worker ready only after a successful probe.
+# Input: No explicit arguments.
+# Output: No value; sets readiness on success.
+# Design: Require a finite vector and nonempty index.
 def initialize_retrieval_worker() -> None:
     """Initialize and validate retrieval dependencies for the benchmark worker."""
     with _initialization_lock:
@@ -30,6 +35,11 @@ def initialize_retrieval_worker() -> None:
         _ready.set()
 
 
+# Purpose: Read the worker readiness state.
+# Why: Check startup without querying dependencies.
+# Input: No explicit arguments.
+# Output: Dictionary with a ready boolean.
+# Design: Read the readiness event.
 def get_retrieval_readiness() -> dict[str, bool]:
     """Return startup readiness without querying dependencies."""
     return {"ready": _ready.is_set()}

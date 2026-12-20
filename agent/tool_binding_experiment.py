@@ -4,6 +4,11 @@ from agent.model_experiment import initialize_model
 from agent_tools.invoice_search_tool import search_invoices
 
 
+# Purpose: Test model tool binding.
+# Why: Allow the tool binding experiment workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Validation: Expected an AIMessage.
 def main() -> None:
     model = initialize_model()
     model_with_tools = model.bind_tools([search_invoices])

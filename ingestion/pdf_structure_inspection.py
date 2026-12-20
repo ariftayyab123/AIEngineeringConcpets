@@ -27,6 +27,11 @@ class PageStructure(TypedDict):
     expected_native_text_found: bool
 
 
+# Purpose: Inspect PDF page structures and text.
+# Why: Identify objects that affect text extraction.
+# Input: pdf_path (Path)
+# Output: List of page structure records.
+# Design: Require a PDF with at least one page.
 def inspect_pdf_structure(pdf_path: Path) -> list[PageStructure]:
     """Return structural counts and native-text findings for each page."""
     if not pdf_path.is_file():
@@ -68,6 +73,11 @@ def inspect_pdf_structure(pdf_path: Path) -> list[PageStructure]:
     return records
 
 
+# Purpose: Inspect PDF page structure.
+# Why: Allow the pdf structure inspection workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and an integer exit code.
+# Design: Use the module workflow and report its result.
 def main() -> int:
     parser = argparse.ArgumentParser(description="Inspect invoice PDF page structure.")
     parser.add_argument("pdf_path", nargs="?", type=Path, default=DEFAULT_PDF)

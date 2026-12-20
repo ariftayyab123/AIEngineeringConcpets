@@ -19,24 +19,44 @@ BATCH_SIZE = 32
 VERSIONED_NAME = r"financial_benchmark_v(?:[2-9]|[1-9][0-9]+)"
 
 
+# Purpose: Check a collection name against the versioned staging pattern.
+# Why: Bind staging data to its benchmark version.
+# Input: name (str), target (str)
+# Output: Boolean.
+# Design: Require matching target and numbered staging suffix.
 def is_staging_collection(name: str, target: str) -> bool:
     return re.fullmatch(VERSIONED_NAME, target) is not None and re.fullmatch(
         re.escape(target) + r"_stage_[0-9]{3,}", name,
     ) is not None
 
 
+# Purpose: Fingerprint the benchmark manifest.
+# Why: Detect changes to dataset identity.
+# Input: manifest (dict)
+# Output: SHA-256 fingerprint.
+# Design: Serialize the content deterministically.
 def manifest_fingerprint(manifest: dict) -> str:
     payload = {key: value for key, value in manifest.items() if key != "dataset_fingerprint"}
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
     return f"sha256:{sha256(encoded).hexdigest()}"
 
 
+# Purpose: Check vector count, size, and values.
+# Why: Prevent invalid index records.
+# Input: vectors, count (int)
+# Output: Boolean.
+# Design: Require finite values and the expected dimensions.
 def _valid_vectors(vectors, count: int) -> bool:
     return vectors is not None and len(vectors) == count and all(
         len(vector) == VECTOR_DIMENSIONS and all(map(isfinite, vector)) for vector in vectors
     )
 
 
+# Purpose: Extract expected index records from the manifest.
+# Why: Define the evidence for indexing and verification.
+# Input: manifest (dict)
+# Output: List of expected records.
+# Design: Check the declared manifest fingerprint.
 def _expected_records(manifest: dict) -> list[dict]:
     validate_benchmark_manifest(manifest)
     if manifest.get("dataset_fingerprint") != manifest_fingerprint(manifest):
@@ -51,6 +71,11 @@ def _expected_records(manifest: dict) -> list[dict]:
     ]
 
 
+# Purpose: Create benchmark records with embeddings.
+# Why: Prepare verified evidence for batch insertion.
+# Input: manifest (dict)
+# Output: Records with vectors.
+# Design: Validate embedding count and dimensions.
 def prepare_index_records(manifest: dict) -> list[dict]:
     """Prepare validated evidence records for ChromaDB."""
     records = _expected_records(manifest)
@@ -61,16 +86,31 @@ def prepare_index_records(manifest: dict) -> list[dict]:
     return [{**row, "embedding": vector} for row, vector in zip(records, vectors, strict=True)]
 
 
+# Purpose: Build metadata for dataset and model identity.
+# Why: Bind the index to its source and model.
+# Input: manifest (dict)
+# Output: Identity dictionary.
+# Design: Include the fingerprint and model configuration.
 def _index_identity(manifest: dict) -> dict:
     return {"dataset_fingerprint": manifest["dataset_fingerprint"], "embedding_model": MODEL_NAME,
             "embedding_dimensions": VECTOR_DIMENSIONS}
 
 
+# Purpose: Compare index metadata with the manifest.
+# Why: Prevent reuse for a different dataset.
+# Input: collection, manifest (dict)
+# Output: No value; raises on mismatch.
+# Design: Require matching model and dataset metadata.
 def _check_identity(collection, manifest: dict) -> None:
     if any((collection.metadata or {}).get(key) != value for key, value in _index_identity(manifest).items()):
         raise ValueError("Collection fingerprint or model differs. Use a new staging collection.")
 
 
+# Purpose: Compare persisted records with the manifest.
+# Why: Detect incomplete or changed evidence before publication.
+# Input: collection (chromadb.Collection), manifest (dict)
+# Output: Verification report.
+# Design: Check IDs, text, metadata and vector validity.
 def verify_index(collection: chromadb.Collection, manifest: dict) -> dict:
     """Compare all stored pages with the manifest without generating embeddings."""
     expected = {row["id"]: row for row in _expected_records(manifest)}
@@ -105,6 +145,11 @@ def verify_index(collection: chromadb.Collection, manifest: dict) -> dict:
             "actual_evidence_count": count, "unique_chunk_ids": len(seen), "verified": True}
 
 
+# Purpose: Build and verify the selected index.
+# Why: Publish a complete benchmark evidence set.
+# Input: manifest_path (str), collection_name (str)
+# Output: Verification report.
+# Design: Insert in batches and mark verified after read-back.
 def index_financial_benchmark(manifest_path: str, collection_name: str) -> dict:
     """Index and publish evidence only after full read-back succeeds."""
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
@@ -136,6 +181,11 @@ def index_financial_benchmark(manifest_path: str, collection_name: str) -> dict:
     return report
 
 
+# Purpose: Build the selected synthetic benchmark index.
+# Why: Allow the store financial benchmark workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and any requested diagnostic files.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", default=str(Path(__file__).resolve().parents[1] / "evaluation" / "datasets" / "financial_documents_v2.json"))

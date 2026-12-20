@@ -6,6 +6,11 @@ from .model_experiment import initialize_model
 
 
 class ModelConfigurationTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self) -> None:
         self.settings = {
             "LLM_MODEL": "qwen3.5:4b",
@@ -14,6 +19,11 @@ class ModelConfigurationTests(unittest.TestCase):
             "LLM_OUTPUT_TOKENS": "4096",
         }
 
+    # Purpose: Check ollama without api key.
+    # Why: Detect a regression in model experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_ollama_without_api_key(self) -> None:
         with (
             patch.dict(os.environ, {**self.settings, "LLM_PROVIDER": "ollama"}, clear=True),
@@ -27,6 +37,11 @@ class ModelConfigurationTests(unittest.TestCase):
                 client_kwargs={"timeout": 180},
             )
 
+    # Purpose: Check openrouter configuration.
+    # Why: Detect a regression in model experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_openrouter_configuration(self) -> None:
         settings = {
             **self.settings, "LLM_PROVIDER": "openai_compatible",
@@ -44,6 +59,11 @@ class ModelConfigurationTests(unittest.TestCase):
             self.assertEqual(model_type.call_args.kwargs["max_tokens"], 4096)
             self.assertEqual(model_type.call_args.kwargs["max_retries"], 2)
 
+    # Purpose: Check unknown provider.
+    # Why: Detect a regression in model experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_unknown_provider(self) -> None:
         with (
             patch.dict(os.environ, {**self.settings, "LLM_PROVIDER": "unknown"}, clear=True),

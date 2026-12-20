@@ -3,6 +3,11 @@ from langchain.tools import tool
 from retrieval.semantic_search import search_invoice_chunks
 
 
+# Purpose: Retrieve and format native invoice evidence.
+# Why: Give the agent text and source references.
+# Input: query (str)
+# Output: Formatted evidence text.
+# Design: Reject empty queries and display one-based pages.
 @tool
 def search_invoices(query: str) -> str:
     """Search indexed invoices and return source evidence for invoice questions."""
@@ -27,6 +32,11 @@ def search_invoices(query: str) -> str:
     return "\n\n".join(results)
 
 
+# Purpose: Run the semantic invoice tool example.
+# Why: Allow the invoice search tool workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     print(search_invoices.invoke({
         "query": "How much was charged for the monthly membership?",

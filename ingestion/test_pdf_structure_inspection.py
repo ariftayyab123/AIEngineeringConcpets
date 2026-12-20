@@ -9,6 +9,11 @@ from .pdf_structure_inspection import inspect_pdf_structure
 
 
 class PdfStructureTests(unittest.TestCase):
+    # Purpose: Check page objects.
+    # Why: Detect a regression in pdf structure inspection.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_page_objects(self) -> None:
         link = DictionaryObject({NameObject("/Subtype"): NameObject("/Link")})
         stamp = Mock()
@@ -38,6 +43,11 @@ class PdfStructureTests(unittest.TestCase):
         self.assertTrue(all(record["expected_native_text_found"] for record in records))
         self.assertTrue(all(record["native_text_length"] == len(text) for record in records))
 
+    # Purpose: Check missing content and text.
+    # Why: Detect a regression in pdf structure inspection.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_missing_content_and_text(self) -> None:
         page = Mock()
         page.get.return_value = None

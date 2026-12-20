@@ -18,6 +18,11 @@ OCR_TOOL = "search_invoice_ocr_status"
 PAGE_STATUSES = {"PAID": 1, "UNPAID": 2, "REFUNDED": 3, "CANCELLED": 4}
 
 
+# Purpose: Check the final answer for the expected OCR status and page.
+# Why: Measure whether it describes the requested stamp.
+# Input: messages (Sequence[BaseMessage]), status (str), page (int)
+# Output: Evaluation result with pass flag and reason.
+# Design: Use the controlled status and page wording.
 def evaluate_ocr_answer(messages: Sequence[BaseMessage], status: str, page: int) -> EvaluationResult:
     """Check controlled status/page wording; citation support is checked separately."""
     answer = ""
@@ -30,6 +35,11 @@ def evaluate_ocr_answer(messages: Sequence[BaseMessage], status: str, page: int)
     return {"passed": passed, "reason": f"Expected OCR-observed {status} and PDF page {page} in the final answer."}
 
 
+# Purpose: Check the OCR tool trace, answer, and citation.
+# Why: Require evidence retrieval as well as a supported response.
+# Input: messages (Sequence[BaseMessage]), status (str), page (int)
+# Output: Dictionary of evaluation checks.
+# Design: Use the expected status and source page for the case.
 def _ocr_checks(messages: Sequence[BaseMessage], status: str, page: int) -> dict[str, EvaluationResult]:
     evidence = OCR_HEADER.strip() + "\n" + status
     return {
@@ -44,6 +54,11 @@ def _ocr_checks(messages: Sequence[BaseMessage], status: str, page: int) -> dict
     }
 
 
+# Purpose: Select and run the checks for an agent test case.
+# Why: Apply the relevant quality criteria to each category of question.
+# Input: messages (Sequence[BaseMessage]), case (AgentToolCase)
+# Output: Dictionary of named evaluation results.
+# Design: Use the category and expected evidence to select checks.
 def evaluate_agent_tool_case(messages: Sequence[BaseMessage], case: AgentToolCase) -> dict[str, EvaluationResult]:
     errors = [message for message in messages if isinstance(message, ToolMessage) and message.status == "error"]
     checks: dict[str, EvaluationResult] = {

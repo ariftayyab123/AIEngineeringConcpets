@@ -1,0 +1,343 @@
+{
+  "query_set_version": "narrow_v1",
+  "dataset_fingerprint": "sha256:c462e1830c68b8607c6c997c88cc66d26beb326656ecaeecbe2162bd59f6c996",
+  "queries": [
+    {
+      "query_id": "N001",
+      "category": "semantic_search",
+      "query_type": "vendor",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoices from vendor_001 with total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_017",
+        "invoice_037",
+        "invoice_053",
+        "invoice_061",
+        "invoice_089",
+        "invoice_097",
+        "invoice_101",
+        "invoice_113",
+        "invoice_117",
+        "invoice_129",
+        "invoice_137",
+        "invoice_141",
+        "invoice_161",
+        "invoice_181",
+        "invoice_189"
+      ]
+    },
+    {
+      "query_id": "N002",
+      "category": "semantic_search",
+      "query_type": "payment_status",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoices with payment status PAID and total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_017",
+        "invoice_037",
+        "invoice_053",
+        "invoice_061",
+        "invoice_089",
+        "invoice_097",
+        "invoice_101",
+        "invoice_113",
+        "invoice_117",
+        "invoice_129",
+        "invoice_137",
+        "invoice_141",
+        "invoice_161",
+        "invoice_181",
+        "invoice_189"
+      ]
+    },
+    {
+      "query_id": "N003",
+      "category": "semantic_search",
+      "query_type": "invoice_amount",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoices with exact total amount INR 362.25.",
+      "relevant_document_ids": [
+        "invoice_001"
+      ]
+    },
+    {
+      "query_id": "N004",
+      "category": "semantic_search",
+      "query_type": "vendor",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoices from vendor_002 with total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_242",
+        "invoice_302",
+        "invoice_306",
+        "invoice_322",
+        "invoice_334",
+        "invoice_350",
+        "invoice_382",
+        "invoice_386"
+      ]
+    },
+    {
+      "query_id": "N005",
+      "category": "semantic_search",
+      "query_type": "payment_status",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoices with payment status UNPAID and total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_242",
+        "invoice_302",
+        "invoice_306",
+        "invoice_322",
+        "invoice_334",
+        "invoice_350",
+        "invoice_382",
+        "invoice_386"
+      ]
+    },
+    {
+      "query_id": "N006",
+      "category": "semantic_search",
+      "query_type": "invoice_amount",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoices with exact total amount INR 8851.36.",
+      "relevant_document_ids": [
+        "invoice_201"
+      ]
+    },
+    {
+      "query_id": "N007",
+      "category": "semantic_search",
+      "query_type": "vendor",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoices from vendor_003 with total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_407",
+        "invoice_411",
+        "invoice_419",
+        "invoice_423",
+        "invoice_427",
+        "invoice_435",
+        "invoice_447",
+        "invoice_451",
+        "invoice_463",
+        "invoice_547",
+        "invoice_559",
+        "invoice_591"
+      ]
+    },
+    {
+      "query_id": "N008",
+      "category": "semantic_search",
+      "query_type": "payment_status",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoices with payment status REFUNDED and total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_407",
+        "invoice_411",
+        "invoice_419",
+        "invoice_423",
+        "invoice_427",
+        "invoice_435",
+        "invoice_447",
+        "invoice_451",
+        "invoice_463",
+        "invoice_547",
+        "invoice_559",
+        "invoice_591"
+      ]
+    },
+    {
+      "query_id": "N009",
+      "category": "semantic_search",
+      "query_type": "invoice_amount",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoices with exact total amount INR 7353.91.",
+      "relevant_document_ids": [
+        "invoice_401"
+      ]
+    },
+    {
+      "query_id": "N010",
+      "category": "semantic_search",
+      "query_type": "vendor",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoices from vendor_004 with total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_612",
+        "invoice_616",
+        "invoice_624",
+        "invoice_656",
+        "invoice_660",
+        "invoice_664",
+        "invoice_672",
+        "invoice_680",
+        "invoice_700",
+        "invoice_752",
+        "invoice_756",
+        "invoice_768",
+        "invoice_788",
+        "invoice_800"
+      ]
+    },
+    {
+      "query_id": "N011",
+      "category": "semantic_search",
+      "query_type": "payment_status",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoices with payment status CANCELLED and total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_612",
+        "invoice_616",
+        "invoice_624",
+        "invoice_656",
+        "invoice_660",
+        "invoice_664",
+        "invoice_672",
+        "invoice_680",
+        "invoice_700",
+        "invoice_752",
+        "invoice_756",
+        "invoice_768",
+        "invoice_788",
+        "invoice_800"
+      ]
+    },
+    {
+      "query_id": "N012",
+      "category": "semantic_search",
+      "query_type": "invoice_amount",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoices with exact total amount INR 6465.53.",
+      "relevant_document_ids": [
+        "invoice_601"
+      ]
+    },
+    {
+      "query_id": "N013",
+      "category": "semantic_search",
+      "query_type": "vendor",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoices from vendor_001 with total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_801",
+        "invoice_825",
+        "invoice_845",
+        "invoice_857",
+        "invoice_865",
+        "invoice_909",
+        "invoice_913",
+        "invoice_973",
+        "invoice_977"
+      ]
+    },
+    {
+      "query_id": "N014",
+      "category": "semantic_search",
+      "query_type": "payment_status",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoices with payment status PAID and total amount between INR 1000.00 and INR 2999.99, inclusive.",
+      "relevant_document_ids": [
+        "invoice_801",
+        "invoice_825",
+        "invoice_845",
+        "invoice_857",
+        "invoice_865",
+        "invoice_909",
+        "invoice_913",
+        "invoice_973",
+        "invoice_977"
+      ]
+    },
+    {
+      "query_id": "N015",
+      "category": "semantic_search",
+      "query_type": "invoice_amount",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoices with exact total amount INR 2168.54.",
+      "relevant_document_ids": [
+        "invoice_801"
+      ]
+    },
+    {
+      "query_id": "Q026",
+      "category": "tenant_isolation",
+      "tenant_id": "company_001",
+      "authorized_tenant_id": "company_001",
+      "question": "Find invoice INV-2026-company_002-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_002",
+        "document_id": "invoice_400"
+      },
+      "query_type": "isolation"
+    },
+    {
+      "query_id": "Q027",
+      "category": "tenant_isolation",
+      "tenant_id": "company_002",
+      "authorized_tenant_id": "company_002",
+      "question": "Find invoice INV-2026-company_003-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_003",
+        "document_id": "invoice_600"
+      },
+      "query_type": "isolation"
+    },
+    {
+      "query_id": "Q028",
+      "category": "tenant_isolation",
+      "tenant_id": "company_003",
+      "authorized_tenant_id": "company_003",
+      "question": "Find invoice INV-2026-company_004-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_004",
+        "document_id": "invoice_800"
+      },
+      "query_type": "isolation"
+    },
+    {
+      "query_id": "Q029",
+      "category": "tenant_isolation",
+      "tenant_id": "company_004",
+      "authorized_tenant_id": "company_004",
+      "question": "Find invoice INV-2026-company_005-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_005",
+        "document_id": "invoice_1000"
+      },
+      "query_type": "isolation"
+    },
+    {
+      "query_id": "Q030",
+      "category": "tenant_isolation",
+      "tenant_id": "company_005",
+      "authorized_tenant_id": "company_005",
+      "question": "Find invoice INV-2026-company_001-ONLY.",
+      "relevant_document_ids": [],
+      "unauthorized_target": {
+        "tenant_id": "company_001",
+        "document_id": "invoice_200"
+      },
+      "query_type": "isolation"
+    }
+  ],
+  "query_set_fingerprint": "sha256:3c436d96631417c8a2a4199e94035908ba476f43bd3dc360acf1e9498d0f9b0c"
+}

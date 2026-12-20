@@ -4,6 +4,11 @@ from .retrieval_metrics import precision_at_k, recall_at_k
 
 
 class PrecisionAtKTests(unittest.TestCase):
+    # Purpose: Check precision.
+    # Why: Detect a regression in retrieval metrics.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_precision(self) -> None:
         for case_id, labels, k, expected in (
             ("P01", [1, 1, 1], 3, 1.0),
@@ -18,6 +23,11 @@ class PrecisionAtKTests(unittest.TestCase):
                 self.assertIsInstance(result, float)
                 self.assertAlmostEqual(result, expected)
 
+    # Purpose: Check invalid inputs.
+    # Why: Detect a regression in retrieval metrics.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_inputs(self) -> None:
         for labels, k in (
             ([1], 0), ([1], -1), ([1], 2), ([], 1),
@@ -29,6 +39,11 @@ class PrecisionAtKTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     precision_at_k(labels, k)
 
+    # Purpose: Check preserves rank order.
+    # Why: Detect a regression in retrieval metrics.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_preserves_rank_order(self) -> None:
         labels = [0, 1, 1]
         self.assertEqual(precision_at_k(labels, 1), 0.0)
@@ -36,10 +51,20 @@ class PrecisionAtKTests(unittest.TestCase):
 
 
 class RecallAtKTests(unittest.TestCase):
+    # Purpose: Check r06 zero total is undefined.
+    # Why: Detect a regression in retrieval metrics.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_r06_zero_total_is_undefined(self) -> None:
         with self.assertRaises(ValueError):
             recall_at_k([0, 0, 0], 3, 0)
 
+    # Purpose: Check recall.
+    # Why: Detect a regression in retrieval metrics.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_recall(self) -> None:
         for case_id, labels, k, total, expected in (
             ("R01", [1, 1, 0, 1, 1], 5, 10, 0.4),
@@ -53,6 +78,11 @@ class RecallAtKTests(unittest.TestCase):
                 self.assertIsInstance(result, float)
                 self.assertAlmostEqual(result, expected)
 
+    # Purpose: Check invalid inputs.
+    # Why: Detect a regression in retrieval metrics.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_inputs(self) -> None:
         for labels, k, total in (
             ([1], 1, -1), ([0], 1, 0), ([1], 1, True), ([0], 1, False),

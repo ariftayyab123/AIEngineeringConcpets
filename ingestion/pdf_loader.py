@@ -10,11 +10,21 @@ from pypdf.errors import PdfReadError
 DEFAULT_PDF = Path(__file__).resolve().parents[1] / "data" / "sample.pdf"
 
 
+# Purpose: Load native text in page mode.
+# Why: Preserve the source and page identity for citations.
+# Input: pdf_path (Path)
+# Output: List of page Documents.
+# Design: PyPDFLoader loads all pages into memory.
 def load_pdf_pages(pdf_path: Path) -> list[Document]:
     loader = PyPDFLoader(file_path=str(pdf_path), mode="page")
     return loader.load()
 
 
+# Purpose: Load and inspect PDF pages.
+# Why: Allow the pdf loader workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and an integer exit code.
+# Design: Use the module workflow and report its result.
 def main() -> int:
     parser = argparse.ArgumentParser(description="Extract and inspect PDF pages.")
     parser.add_argument("pdf_path", nargs="?", type=Path, default=DEFAULT_PDF)

@@ -7,6 +7,11 @@ from .test_cases import T02
 
 
 class InvoiceNumberTests(unittest.TestCase):
+    # Purpose: Check qwen page before filename.
+    # Why: Detect a regression in invoice number.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_qwen_page_before_filename(self) -> None:
         request = AIMessage(content="", tool_calls=[{
             "name": "search_invoices", "args": {"query": "invoice number"}, "id": "qwen-t02",
@@ -54,6 +59,11 @@ class InvoiceNumberTests(unittest.TestCase):
                 )
                 self.assertFalse(result["passed"])
 
+    # Purpose: Check final answer.
+    # Why: Detect a regression in invoice number.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_final_answer(self) -> None:
         for answer, expected in (
             ("The invoice number is **13594027** (sample.pdf, page 1).", True),
@@ -70,6 +80,11 @@ class InvoiceNumberTests(unittest.TestCase):
                 self.assertEqual(result["passed"], expected)
         self.assertFalse(evaluate_invoice_number([], T02["expected_invoice_number"])["passed"])
 
+    # Purpose: Check retrieved support.
+    # Why: Detect a regression in invoice number.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_retrieved_support(self) -> None:
         request = AIMessage(content="", tool_calls=[{
             "name": "search_invoices", "args": {"query": "invoice number"}, "id": "call-t02",
@@ -99,6 +114,11 @@ class InvoiceNumberTests(unittest.TestCase):
         trace = evaluate_tool_trace(messages, T02["expected_tool"], T02["expected_evidence"])
         self.assertFalse(trace["passed"])
 
+    # Purpose: Check captured answer citation.
+    # Why: Detect a regression in invoice number.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_captured_answer_citation(self) -> None:
         messages = [
             AIMessage(content="", tool_calls=[{
@@ -116,6 +136,11 @@ class InvoiceNumberTests(unittest.TestCase):
         )
         self.assertTrue(result["passed"], result["reason"])
 
+    # Purpose: Check exact filename citation regression.
+    # Why: Detect a regression in invoice number.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_exact_filename_citation_regression(self) -> None:
         evidence = [
             AIMessage(content="", tool_calls=[{

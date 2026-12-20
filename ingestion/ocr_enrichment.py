@@ -30,6 +30,11 @@ class PageOcrObservation(TypedDict):
     raw_text: str
 
 
+# Purpose: Copy pages and append raw OCR observations.
+# Why: Preserve native text and image evidence together.
+# Input: pages (list[Document]), observations (list[PageOcrObservation]), pdf_path (Path), document_sha256 (str)
+# Output: Enriched page Documents.
+# Design: Require an observation for every page and a valid PDF hash.
 def enrich_page_documents(
     pages: list[Document],
     observations: list[PageOcrObservation],
@@ -104,6 +109,11 @@ def enrich_page_documents(
     return enriched_pages
 
 
+# Purpose: Verify and OCR reviewed sample images.
+# Why: Associate stamps with the correct source page.
+# Input: pdf_path (Path), image_directory (Path)
+# Output: Original and enriched pages.
+# Design: Require four reviewed pages and image index 1.
 def load_enriched_sample_pages(
     pdf_path: Path = DEFAULT_PDF,
     image_directory: Path = DEFAULT_IMAGE_DIRECTORY,
@@ -169,6 +179,11 @@ def load_enriched_sample_pages(
     return pages, enriched
 
 
+# Purpose: Inspect OCR-enriched sample pages.
+# Why: Allow the ocr enrichment workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and an integer exit code.
+# Design: Use the module workflow and report its result.
 def main() -> int:
     parser = argparse.ArgumentParser(description="Preview OCR-enriched copies of sample invoice pages.")
     parser.add_argument("pdf_path", nargs="?", type=Path, default=DEFAULT_PDF)

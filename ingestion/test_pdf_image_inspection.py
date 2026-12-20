@@ -11,6 +11,11 @@ from .pdf_image_inspection import inspect_pdf_images
 
 
 class PdfImageInspectionTests(unittest.TestCase):
+    # Purpose: Check inspection without export.
+    # Why: Detect a regression in pdf image inspection.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_inspection_without_export(self) -> None:
         image_file = SimpleNamespace(
             name="logo.png", data=b"extracted bytes", image=Image.new("RGBA", (10, 5)),
@@ -32,6 +37,11 @@ class PdfImageInspectionTests(unittest.TestCase):
         self.assertEqual(records[1]["images"][0]["sha256"], details["sha256"])
         self.assertIsNone(details["output_path"])
 
+    # Purpose: Check generated filenames and cmyk export.
+    # Why: Detect a regression in pdf image inspection.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_generated_filenames_and_cmyk_export(self) -> None:
         image_file = SimpleNamespace(
             name="../../unsafe.jpg", data=b"source bytes", image=Image.new("CMYK", (10, 5)),

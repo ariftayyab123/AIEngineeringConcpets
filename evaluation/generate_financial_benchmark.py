@@ -18,19 +18,31 @@ TOPICS = (
 STATUSES = ("PAID", "UNPAID", "REFUNDED", "CANCELLED")
 
 
-def generate_financial_benchmark(tenant_count: int, documents_per_tenant: int, seed: int) -> dict:
+# Purpose: Generate reproducible synthetic invoice documents and labelled queries.
+# Why: Create controlled data for retrieval experiments.
+# Input: tenant_count (int), documents_per_tenant (int), seed (int), version (int)
+# Output: Benchmark manifest dictionary.
+# Design: Validate counts, seed and version.
+def generate_financial_benchmark(tenant_count: int, documents_per_tenant: int, seed: int, *, version: int = 2) -> dict:
     """Generate a reproducible synthetic benchmark manifest."""
     for value in (tenant_count, documents_per_tenant):
         if type(value) is not int or value < 1:
             raise ValueError("Tenant and document counts must be positive integers.")
     if type(seed) is not int:
         raise ValueError("Seed must be an integer.")
+    if type(version) is not int or version < 2:
+        raise ValueError("Benchmark version must be an integer of at least 2.")
 
     rng = Random(seed)
     documents, evidence, queries = [], [], []
     tenants = [f"company_{i:03d}" for i in range(1, tenant_count + 1)]
     exclusive = []
 
+    # Purpose: Append one labelled query to the manifest.
+    # Why: Associate each benchmark question with its expected evidence.
+    # Input: tenant, category, question, labels, **extra
+    # Output: No return value; adds a query record.
+    # Design: Use the tenant, category, question, and relevant labels.
     def add_query(tenant, category, question, labels, **extra):
         queries.append({
             "query_id": f"Q{len(queries) + 1:03d}", "category": category,
@@ -75,7 +87,7 @@ def generate_financial_benchmark(tenant_count: int, documents_per_tenant: int, s
             add_query(tenant, "tenant_isolation", f"Find invoice {foreign['invoice_number']}.", [],
                       unauthorized_target={key: foreign[key] for key in ("tenant_id", "document_id")})
 
-    manifest = {"dataset_version": "2.0", "target_collection": "financial_benchmark_v2",
+    manifest = {"dataset_version": f"{version}.0", "target_collection": f"financial_benchmark_v{version}",
                 "seed": seed, "documents": documents, "evidence": evidence, "queries": queries}
     validate_benchmark_manifest(manifest)
     payload = json.dumps(manifest, sort_keys=True, separators=(",", ":"), allow_nan=False)
@@ -83,14 +95,20 @@ def generate_financial_benchmark(tenant_count: int, documents_per_tenant: int, s
     return manifest
 
 
+# Purpose: Generate the synthetic benchmark dataset.
+# Why: Allow the generate financial benchmark workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and any requested diagnostic files.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tenants", type=int, default=5)
     parser.add_argument("--documents-per-tenant", type=int, default=20)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--version", type=int, default=2)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    manifest = generate_financial_benchmark(args.tenants, args.documents_per_tenant, args.seed)
+    manifest = generate_financial_benchmark(args.tenants, args.documents_per_tenant, args.seed, version=args.version)
     with args.output.open("x", encoding="utf-8") as file:
         json.dump(manifest, file, indent=2, allow_nan=False)
         file.write("\n")

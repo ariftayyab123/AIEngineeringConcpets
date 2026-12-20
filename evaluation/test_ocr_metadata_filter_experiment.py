@@ -8,6 +8,11 @@ from . import ocr_metadata_filter_experiment as experiment
 
 
 class ExactOcrStatusTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self) -> None:
         self.collection = Mock()
         self.metadata = {"source": "sample.pdf", "page": 0, "ocr_status_terms": "PAID", "ocr_raw_text": "PAID"}
@@ -18,6 +23,11 @@ class ExactOcrStatusTests(unittest.TestCase):
         }
         self.collection.get.return_value = self.response
 
+    # Purpose: Check exact filter preserves all page chunks without a vector query.
+    # Why: Detect a regression in ocr metadata filter experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_exact_filter_preserves_all_page_chunks_without_a_vector_query(self) -> None:
         with patch.object(experiment, "search_invoice_chunks") as semantic:
             matches = experiment.get_chunks_by_ocr_status(self.collection, "PAID")
@@ -32,6 +42,11 @@ class ExactOcrStatusTests(unittest.TestCase):
         matches[0]["metadata"]["ocr_raw_text"] = "changed copy"
         self.assertEqual(self.response["metadatas"][1]["ocr_raw_text"], "PAID")
 
+    # Purpose: Check all four statuses use equality.
+    # Why: Detect a regression in ocr metadata filter experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_all_four_statuses_use_equality(self) -> None:
         for status in experiment.STATUS_QUESTIONS:
             with self.subTest(status=status):
@@ -43,6 +58,11 @@ class ExactOcrStatusTests(unittest.TestCase):
                 self.assertEqual(matches[0]["metadata"]["ocr_status_terms"], status)
                 self.assertEqual(self.collection.get.call_args.kwargs["where"], {"ocr_status_terms": {"$eq": status}})
 
+    # Purpose: Check paid rejects unpaid metadata.
+    # Why: Detect a regression in ocr metadata filter experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_paid_rejects_unpaid_metadata(self) -> None:
         self.collection.get.return_value = {
             "ids": ["unpaid"], "documents": ["UNPAID"],
@@ -51,6 +71,11 @@ class ExactOcrStatusTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not equal requested status PAID"):
             experiment.get_chunks_by_ocr_status(self.collection, "PAID")
 
+    # Purpose: Check invalid status and empty results.
+    # Why: Detect a regression in ocr metadata filter experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_status_and_empty_results(self) -> None:
         for status in (None, True, "", "paid", "PAID UNPAID", "UNKNOWN"):
             with self.subTest(status=status):
@@ -60,6 +85,11 @@ class ExactOcrStatusTests(unittest.TestCase):
         self.collection.get.return_value = {"ids": [], "documents": [], "metadatas": []}
         self.assertEqual(experiment.get_chunks_by_ocr_status(self.collection, "PAID"), [])
 
+    # Purpose: Check invalid returned evidence.
+    # Why: Detect a regression in ocr metadata filter experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_returned_evidence(self) -> None:
         for change in (
             {"documents": None}, {"metadatas": None}, {"documents": ["missing entries"]},
@@ -75,6 +105,11 @@ class ExactOcrStatusTests(unittest.TestCase):
 
 
 class MetadataComparisonTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self) -> None:
         self.collection = Mock()
         self.collection.name = "invoice_chunks_ocr_v1"
@@ -84,7 +119,17 @@ class MetadataComparisonTests(unittest.TestCase):
         self.client = Mock()
         self.client.get_collection.side_effect = [self.collection, self.baseline]
 
+    # Purpose: Provide the run comparison helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: fingerprints (list[str] | None), empty (bool)
+    # Output: Return str.
+    # Design: Keep the helper local to the test scenario.
     def run_comparison(self, fingerprints: list[str] | None = None, empty: bool = False) -> str:
+        # Purpose: Provide the exact matches helper for this test.
+        # Why: Reuse the fixture or simulated operation.
+        # Input: collection, status
+        # Output: Return the computed result.
+        # Design: Keep the helper local to the test scenario.
         def exact_matches(collection, status):
             if empty:
                 return []
@@ -115,6 +160,11 @@ class MetadataComparisonTests(unittest.TestCase):
         self.assertEqual(exact.call_count, 4)
         return output.getvalue()
 
+    # Purpose: Check compares status text separately from inherited metadata.
+    # Why: Detect a regression in ocr metadata filter experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_compares_status_text_separately_from_inherited_metadata(self) -> None:
         report = self.run_comparison()
         self.assertIn("PAID: semantic top-3 text matches=[]; exact metadata matches=2", report)
@@ -125,10 +175,20 @@ class MetadataComparisonTests(unittest.TestCase):
             for operation in ("add", "upsert", "update", "modify", "delete"):
                 getattr(collection, operation).assert_not_called()
 
+    # Purpose: Check collection changes are reported.
+    # Why: Detect a regression in ocr metadata filter experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_collection_changes_are_reported(self) -> None:
         with self.assertRaisesRegex(ValueError, "collection changed"):
             self.run_comparison(fingerprints=["baseline", "ocr", "changed baseline", "ocr"])
 
+    # Purpose: Check empty results remain empty.
+    # Why: Detect a regression in ocr metadata filter experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_empty_results_remain_empty(self) -> None:
         report = self.run_comparison(empty=True)
         self.assertEqual(report.count("No exact metadata matches."), 4)

@@ -11,6 +11,11 @@ from .retrieval_quality import (
 
 
 class RetrievalQualityTests(unittest.TestCase):
+    # Purpose: Check duplicate chunks keep first rank and count once.
+    # Why: Detect a regression in retrieval quality.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_duplicate_chunks_keep_first_rank_and_count_once(self):
         score = evaluate_document_retrieval(
             ["invoice_001", "invoice_001", "invoice_006", "invoice_012", "invoice_006"],
@@ -24,18 +29,38 @@ class RetrievalQualityTests(unittest.TestCase):
         self.assertEqual(score["duplicate_document_occurrences"], 2)
         self.assertEqual(score["missing_relevant_document_ids"], ["invoice_009"])
 
+    # Purpose: Check unique ids preserve original rank.
+    # Why: Detect a regression in retrieval quality.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_unique_ids_preserve_original_rank(self):
         chunks = [{"document_id": item} for item in ("b", "b", "a", "c", "a")]
         self.assertEqual(unique_document_ids(chunks), ["b", "a", "c"])
 
+    # Purpose: Check scope counts wrong and missing tenants separately.
+    # Why: Detect a regression in retrieval quality.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_scope_counts_wrong_and_missing_tenants_separately(self):
         report = evaluate_tenant_scope([{"tenant_id": "company_003"}, {}, {"tenant_id": "company_001"}], "company_001")
         self.assertEqual(report, {"wrong_tenant_chunks": 1, "missing_tenant_chunks": 1,
                                   "total_returned_chunks": 3, "passed": False})
 
+    # Purpose: Check missing relevant document scores zero.
+    # Why: Detect a regression in retrieval quality.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_missing_relevant_document_scores_zero(self):
         self.assertEqual(evaluate_document_retrieval(["unrelated"], ["expected"])["recall"], 0.0)
 
+    # Purpose: Check empty ground truth makes recall undefined.
+    # Why: Detect a regression in retrieval quality.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_empty_ground_truth_makes_recall_undefined(self):
         for returned in ([], ["unrelated"]):
             with self.subTest(returned=returned):
@@ -44,6 +69,11 @@ class RetrievalQualityTests(unittest.TestCase):
                 self.assertEqual(score["precision"], 0.0 if returned else None)
                 self.assertEqual(score["irrelevant_document_ids"], returned)
 
+    # Purpose: Check pilot separates unauthorized and irrelevant results.
+    # Why: Detect a regression in retrieval quality.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_pilot_separates_unauthorized_and_irrelevant_results(self):
         path = Path(__file__).with_name("datasets") / "financial_documents_v1.json"
         manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -73,6 +103,11 @@ class RetrievalQualityTests(unittest.TestCase):
         self.assertIsNone(report["summary"]["mean_defined_precision"])
         self.assertIsNone(report["summary"]["mean_defined_recall"])
 
+    # Purpose: Check report averages only defined semantic scores and serializes strict json.
+    # Why: Detect a regression in retrieval quality.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_report_averages_only_defined_semantic_scores_and_serializes_strict_json(self):
         path = Path(__file__).with_name("datasets") / "financial_documents_v1.json"
         manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -94,6 +129,11 @@ class RetrievalQualityTests(unittest.TestCase):
             "no_match_success_rate": 1, "tenant_security_failures": 0,
         })
 
+    # Purpose: Check blocked violation is distinct from exposure and no match.
+    # Why: Detect a regression in retrieval quality.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_blocked_violation_is_distinct_from_exposure_and_no_match(self):
         path = Path(__file__).with_name("datasets") / "financial_documents_v1.json"
         manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -110,6 +150,11 @@ class RetrievalQualityTests(unittest.TestCase):
             self.assertEqual(isolation[f"{path}_outcome"], "security_blocked")
             self.assertEqual(isolation[f"{path}_leakage_count"], 0)
 
+    # Purpose: Check operational error is distinct from a retrieval miss.
+    # Why: Detect a regression in retrieval quality.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_operational_error_is_distinct_from_a_retrieval_miss(self):
         path = Path(__file__).with_name("datasets") / "financial_documents_v1.json"
         manifest = json.loads(path.read_text(encoding="utf-8"))

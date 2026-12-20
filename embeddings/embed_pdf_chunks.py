@@ -37,6 +37,11 @@ class ChunkRecord(TypedDict):
     metadata: ChunkMetadata
 
 
+# Purpose: Pair chunks, vectors, and metadata.
+# Why: Keep each vector traceable to its text.
+# Input: chunks (list[Document]), vectors (list[list[float]])
+# Output: List of ChunkRecords.
+# Design: Require matching counts, valid metadata and finite vectors of the expected size.
 def build_records(chunks: list[Document], vectors: list[list[float]]) -> list[ChunkRecord]:
     if len(vectors) != len(chunks):
         raise ValueError(f"Expected {len(chunks)} vectors, received {len(vectors)}.")
@@ -77,6 +82,11 @@ def build_records(chunks: list[Document], vectors: list[list[float]]) -> list[Ch
     return records
 
 
+# Purpose: Split and embed page Documents.
+# Why: Prepare source-linked evidence for retrieval.
+# Input: pages (list[Document])
+# Output: List of ChunkRecords.
+# Design: Validate pages and chunks before embedding.
 def embed_page_documents(pages: list[Document]) -> list[ChunkRecord]:
     """Split pages and embed the exact chunk text, retaining its page metadata."""
     if not pages:
@@ -112,11 +122,21 @@ def embed_page_documents(pages: list[Document]) -> list[ChunkRecord]:
     return build_records(chunks, vectors)
 
 
+# Purpose: Load and embed native sample pages.
+# Why: Prepare evidence for the baseline index.
+# Input: No explicit arguments.
+# Output: Page count and chunk records.
+# Design: Use the shared page embedding pipeline.
 def generate_invoice_records() -> tuple[int, list[ChunkRecord]]:
     pages = load_pdf_pages(DEFAULT_PDF)
     return len(pages), embed_page_documents(pages)
 
 
+# Purpose: Generate native embedding records.
+# Why: Allow the embed pdf chunks workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and an integer exit code.
+# Design: Use the module workflow and report its result.
 def main() -> int:
     try:
         page_count, records = generate_invoice_records()

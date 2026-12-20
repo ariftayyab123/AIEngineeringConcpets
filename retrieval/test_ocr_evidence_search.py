@@ -13,12 +13,22 @@ from . import ocr_evidence_search as evidence_search
 
 
 class OcrEvidenceSearchTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self) -> None:
         self.collection = Mock()
         opener_patch = patch("retrieval.ocr_evidence_search.open_collection", return_value=self.collection)
         self.addCleanup(opener_patch.stop)
         self.open_collection = opener_patch.start()
 
+    # Purpose: Provide the candidate helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: status (str), page (int)
+    # Output: Return dict.
+    # Design: Keep the helper local to the test scenario.
     def candidate(self, status: str = "PAID", page: int = 0) -> dict:
         return {
             "id": f"sample-p{page}-c2", "text": (OCR_HEADER + status).strip(),
@@ -33,6 +43,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
             },
         }
 
+    # Purpose: Provide the respond helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: *candidates
+    # Output: No return value.
+    # Design: Keep the helper local to the test scenario.
     def respond(self, *candidates: dict) -> None:
         self.collection.get.return_value = {
             "ids": [candidate["id"] for candidate in candidates],
@@ -40,6 +55,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
             "metadatas": [candidate["metadata"] for candidate in candidates],
         }
 
+    # Purpose: Check to O04 pages sources and provenance.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_O01_to_O04_pages_sources_and_provenance(self) -> None:
         for page, status in enumerate(SUPPORTED_STATUSES):
             with self.subTest(case=f"O{page + 1:02d}", status=status):
@@ -64,6 +84,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
                 self.assertEqual(candidate["metadata"]["ocr_raw_text"], status)
         self.collection.query.assert_not_called()
 
+    # Purpose: Check paid does not match unpaid or ambiguous text.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_O05_paid_does_not_match_unpaid_or_ambiguous_text(self) -> None:
         for text in (
             (OCR_HEADER + "UNPAID").strip(), (OCR_HEADER + "PREPAID").strip(),
@@ -75,12 +100,22 @@ class OcrEvidenceSearchTests(unittest.TestCase):
         self.respond(self.candidate("UNPAID", 1))
         self.assertEqual(search_ocr_status_evidence("PAID"), [])
 
+    # Purpose: Check inherited metadata is not ocr text.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_O06_inherited_metadata_is_not_ocr_text(self) -> None:
         for text in ("Invoice #13594027", "The invoice says PAID", OCR_HEADER.strip(), OCR_HEADER + "unknown"):
             with self.subTest(text=text):
                 self.respond({**self.candidate(), "text": text})
                 self.assertEqual(search_ocr_status_evidence("PAID"), [])
 
+    # Purpose: Check matching metadata does not override inconsistent ocr text.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_matching_metadata_does_not_override_inconsistent_ocr_text(self) -> None:
         for page, status in enumerate(SUPPORTED_STATUSES):
             other_status = SUPPORTED_STATUSES[(page + 1) % len(SUPPORTED_STATUSES)]
@@ -99,6 +134,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
                     self.respond(candidate)
                     self.assertEqual(search_ocr_status_evidence(status), [])
 
+    # Purpose: Check inconsistent candidates do not discard valid evidence.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_inconsistent_candidates_do_not_discard_valid_evidence(self) -> None:
         valid = self.candidate("PAID", 7)
         wrong_text = {**self.candidate(), "id": "wrong-text", "text": (OCR_HEADER + "UNPAID").strip()}
@@ -124,6 +164,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
                     self.assertEqual(records[0]["metadata"], valid["metadata"])
                 self.assertEqual(self.collection.get.return_value, before)
 
+    # Purpose: Check consistent ocr observations preserve original text.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_consistent_ocr_observations_preserve_original_text(self) -> None:
         for page, status in enumerate(SUPPORTED_STATUSES):
             with self.subTest(status=status):
@@ -138,12 +183,22 @@ class OcrEvidenceSearchTests(unittest.TestCase):
                 self.assertEqual(records[0]["metadata"]["ocr_raw_text"], raw_text)
                 self.assertEqual(records[0]["ocr_status"], status)
 
+    # Purpose: Check duplicate observation markers reject candidate.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_duplicate_observation_markers_reject_candidate(self) -> None:
         candidate = self.candidate()
         candidate["text"] = (OCR_HEADER + "PAID" + OCR_HEADER + "PAID").strip()
         self.respond(candidate)
         self.assertEqual(search_ocr_status_evidence("PAID"), [])
 
+    # Purpose: Check missing source or invalid page rejects candidate.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_O07_missing_source_or_invalid_page_rejects_candidate(self) -> None:
         for key, value in (("source", None), ("source", " "), ("page", None), ("page", -1), ("page", True), ("page", "0")):
             with self.subTest(key=key, value=value):
@@ -157,6 +212,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
             self.respond(candidate)
             self.assertEqual(search_ocr_status_evidence("PAID"), [])
 
+    # Purpose: Check unsupported status rejected before connection.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_O08_unsupported_status_rejected_before_connection(self) -> None:
         for status in (None, True, {}, [], "", "paid", " PAID ", "PAID UNPAID", "APPROVED", '{"$ne": "PAID"}'):
             with self.subTest(status=status):
@@ -165,6 +225,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
         self.open_collection.assert_not_called()
         self.collection.get.assert_not_called()
 
+    # Purpose: Check invalid ocr provenance rejects candidate.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_invalid_ocr_provenance_rejects_candidate(self) -> None:
         for key, value in (
             ("ocr_engine", None), ("ocr_engine", "OtherOCR"),
@@ -179,6 +244,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
                 self.respond(candidate)
                 self.assertEqual(search_ocr_status_evidence("PAID"), [])
 
+    # Purpose: Check empty lookup and all invalid candidates.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_empty_lookup_and_all_invalid_candidates(self) -> None:
         self.respond()
         self.assertEqual(search_ocr_status_evidence("PAID"), [])
@@ -186,6 +256,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
             self.respond({**self.candidate(), **change})
             self.assertEqual(search_ocr_status_evidence("PAID"), [])
 
+    # Purpose: Check misaligned arrays and duplicate ids raise.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_misaligned_arrays_and_duplicate_ids_raise(self) -> None:
         self.respond(self.candidate())
         for field in ("documents", "metadatas"):
@@ -200,11 +275,21 @@ class OcrEvidenceSearchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             search_ocr_status_evidence("PAID")
 
+    # Purpose: Check database errors propagate.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_database_errors_propagate(self) -> None:
         self.collection.get.side_effect = ConnectionError("database unavailable")
         with self.assertRaisesRegex(ConnectionError, "database unavailable"):
             search_ocr_status_evidence("PAID")
 
+    # Purpose: Check does not assume one page per status or one invoice state.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_does_not_assume_one_page_per_status_or_one_invoice_state(self) -> None:
         first, later = self.candidate("PAID", 0), self.candidate("PAID", 7)
         later["metadata"]["document_sha256"] = sha256(b"different document snapshot").hexdigest()
@@ -213,6 +298,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
         self.assertEqual([record["page"] for record in records], [0, 7])
         self.assertEqual(records[1]["metadata"]["document_sha256"], later["metadata"]["document_sha256"])
 
+    # Purpose: Release the test resources.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run after the test scope.
     def tearDown(self) -> None:
         for operation in ("add", "upsert", "update", "delete", "modify"):
             getattr(self.collection, operation).assert_not_called()
@@ -220,6 +310,11 @@ class OcrEvidenceSearchTests(unittest.TestCase):
 
 
 class ExistingCollectionConnectionTests(unittest.TestCase):
+    # Purpose: Check opens existing collections without creating them.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_opens_existing_collections_without_creating_them(self) -> None:
         with patch("vectorstore.chroma_experiment.chromadb.PersistentClient") as client_type:
             client = client_type.return_value
@@ -232,6 +327,11 @@ class ExistingCollectionConnectionTests(unittest.TestCase):
 
 
 class OcrEvidenceCliTests(unittest.TestCase):
+    # Purpose: Check no arguments checks all four statuses.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_no_arguments_checks_all_four_statuses(self) -> None:
         with (
             patch("sys.argv", ["ocr_evidence_search"]),
@@ -242,6 +342,11 @@ class OcrEvidenceCliTests(unittest.TestCase):
         self.assertEqual([call.args for call in search.call_args_list], [(status,) for status in SUPPORTED_STATUSES])
         self.assertEqual(output.getvalue().count("Validated evidence records: 0"), 4)
 
+    # Purpose: Check explicit status only queries that status.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_explicit_status_only_queries_that_status(self) -> None:
         with (
             patch("sys.argv", ["ocr_evidence_search", "UNPAID"]),
@@ -251,6 +356,11 @@ class OcrEvidenceCliTests(unittest.TestCase):
             evidence_search.main()
         search.assert_called_once_with("UNPAID")
 
+    # Purpose: Check invalid cli status stops before lookup.
+    # Why: Detect a regression in ocr evidence search.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_cli_status_stops_before_lookup(self) -> None:
         with (
             patch("sys.argv", ["ocr_evidence_search", "UNKNOWN"]),

@@ -51,6 +51,11 @@ source-page citation.
 """
 
 
+# Purpose: Create the invoice agent.
+# Why: Allow the model to retrieve invoice evidence and cite pages.
+# Input: No explicit arguments.
+# Output: LangChain agent.
+# Design: Register both search tools and the system prompt.
 def build_invoice_agent():
     return create_agent(
         model=initialize_model(),
@@ -59,6 +64,11 @@ def build_invoice_agent():
     )
 
 
+# Purpose: Run the invoice agent membership question.
+# Why: Allow the invoice agent workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Validation: Agent did not request search_invoices.
 def main() -> None:
     agent = build_invoice_agent()
     result = agent.invoke({

@@ -13,6 +13,11 @@ RUNNER = "evaluation.live_attempt_runner"
 
 
 class AgentLatencyProfilerTests(unittest.TestCase):
+    # Purpose: Check model duration and duplicate start.
+    # Why: Detect a regression in agent latency profiler.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_model_duration_and_duplicate_start(self):
         profiler = AgentLatencyProfiler("qwen3.5:4b")
         run, parent = uuid4(), uuid4()
@@ -25,6 +30,11 @@ class AgentLatencyProfilerTests(unittest.TestCase):
         self.assertEqual(event["parent_run_id"], str(parent))
         self.assertEqual(event["name"], "qwen3.5:4b")
 
+    # Purpose: Check tool duration and name.
+    # Why: Detect a regression in agent latency profiler.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_tool_duration_and_name(self):
         profiler = AgentLatencyProfiler()
         run = uuid4()
@@ -36,6 +46,11 @@ class AgentLatencyProfilerTests(unittest.TestCase):
         self.assertEqual(event["name"], "search_invoices")
         self.assertEqual(event["outcome"], "completed")
 
+    # Purpose: Check overlapping runs keep independent durations.
+    # Why: Detect a regression in agent latency profiler.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_overlapping_runs_keep_independent_durations(self):
         profiler = AgentLatencyProfiler()
         first, second = uuid4(), uuid4()
@@ -47,6 +62,11 @@ class AgentLatencyProfilerTests(unittest.TestCase):
         self.assertEqual({event["run_id"]: event["duration_ms"] for event in profiler.events},
                          {str(first): 500, str(second): 750})
 
+    # Purpose: Check model and tool errors retain durations.
+    # Why: Detect a regression in agent latency profiler.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_model_and_tool_errors_retain_durations(self):
         for component in ("llm", "tool"):
             with self.subTest(component=component), patch(CLOCK, side_effect=[1.0, 1.25]):
@@ -59,6 +79,11 @@ class AgentLatencyProfilerTests(unittest.TestCase):
                 self.assertEqual(event["error_type"], "ValueError")
                 self.assertEqual(event["duration_ms"], 250)
 
+    # Purpose: Check unmatched completion is ignored.
+    # Why: Detect a regression in agent latency profiler.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_unmatched_completion_is_ignored(self):
         profiler = AgentLatencyProfiler()
         with patch(CLOCK) as clock:
@@ -66,6 +91,11 @@ class AgentLatencyProfilerTests(unittest.TestCase):
         clock.assert_not_called()
         self.assertEqual(profiler.events, [])
 
+    # Purpose: Check attempt records separate durations and passes callback.
+    # Why: Detect a regression in agent latency profiler.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_attempt_records_separate_durations_and_passes_callback(self):
         agent = Mock()
         agent.invoke.return_value = {"messages": [AIMessage(content="synthetic")]}

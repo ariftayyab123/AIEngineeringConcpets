@@ -17,6 +17,11 @@ from .embedding_experiment import MODEL_NAME, VECTOR_DIMENSIONS
 
 
 class ChunkEmbeddingTests(unittest.TestCase):
+    # Purpose: Prepare the test fixtures.
+    # Why: Keep the tests independent and repeatable.
+    # Input: Test instance or class from unittest.
+    # Output: No return value; updates test resources.
+    # Design: Run before the test scope.
     def setUp(self) -> None:
         self.pdf_path = Path("data/sample.pdf").resolve()
         self.originals = [
@@ -49,6 +54,11 @@ class ChunkEmbeddingTests(unittest.TestCase):
             [float(index)] * VECTOR_DIMENSIONS for index in range(len(texts))
         ]
 
+    # Purpose: Check enriched text metadata offsets and vectors stay associated.
+    # Why: Detect a regression in embed pdf chunks.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_enriched_text_metadata_offsets_and_vectors_stay_associated(self) -> None:
         before_originals = deepcopy(self.originals)
         before_enriched = deepcopy(self.enriched)
@@ -73,6 +83,11 @@ class ChunkEmbeddingTests(unittest.TestCase):
         self.assertEqual(self.originals, before_originals)
         self.assertEqual(self.enriched, before_enriched)
 
+    # Purpose: Check native pipeline remains native.
+    # Why: Detect a regression in embed pdf chunks.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_native_pipeline_remains_native(self) -> None:
         with patch("embeddings.embed_pdf_chunks.load_pdf_pages", return_value=self.originals) as loader:
             count, records = generate_invoice_records()
@@ -81,6 +96,11 @@ class ChunkEmbeddingTests(unittest.TestCase):
         self.assertTrue(records)
         self.assertTrue(all("ocr_raw_text" not in record["metadata"] for record in records))
 
+    # Purpose: Check enriched entry point reuses enrichment and shared pipeline.
+    # Why: Detect a regression in embed pdf chunks.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_enriched_entry_point_reuses_enrichment_and_shared_pipeline(self) -> None:
         with patch("embeddings.embed_enriched_pdf_chunks.load_enriched_sample_pages") as loader:
             loader.return_value = (self.originals, self.enriched)
@@ -89,6 +109,11 @@ class ChunkEmbeddingTests(unittest.TestCase):
         self.assertEqual(count, len(self.originals))
         self.assertEqual({record["metadata"]["ocr_status_terms"] for record in records}, {"PAID", "UNPAID"})
 
+    # Purpose: Check report distinguishes page observations from chunk text.
+    # Why: Detect a regression in embed pdf chunks.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_report_distinguishes_page_observations_from_chunk_text(self) -> None:
         records = embed_page_documents(self.enriched)
         output = StringIO()
@@ -102,6 +127,11 @@ class ChunkEmbeddingTests(unittest.TestCase):
         self.assertIn(f"Generated chunks: {len(records)}", report)
         self.assertIn("No records were written to ChromaDB", report)
 
+    # Purpose: Check bad chunks fail before model initialization.
+    # Why: Detect a regression in embed pdf chunks.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_bad_chunks_fail_before_model_initialization(self) -> None:
         for chunks, message in (
             ([], "no text chunks"),
@@ -117,6 +147,11 @@ class ChunkEmbeddingTests(unittest.TestCase):
                         embed_page_documents(self.originals)
                 self.model_type.assert_not_called()
 
+    # Purpose: Check invalid pages fail before embedding.
+    # Why: Detect a regression in embed pdf chunks.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_invalid_pages_fail_before_embedding(self) -> None:
         for pages in ([], [self.originals[0], self.originals[0]], [Document(page_content="text", metadata={})]):
             with self.subTest(pages=pages):
@@ -124,6 +159,11 @@ class ChunkEmbeddingTests(unittest.TestCase):
                     embed_page_documents(pages)
                 self.model_type.assert_not_called()
 
+    # Purpose: Check rejects invalid vectors and count mismatches.
+    # Why: Detect a regression in embed pdf chunks.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_rejects_invalid_vectors_and_count_mismatches(self) -> None:
         chunk = Document(page_content="text", metadata={"source": "sample.pdf", "page": 0, "start_index": 0})
         for vectors in (

@@ -15,6 +15,11 @@ from .embed_pdf_chunks import ChunkRecord, embed_page_documents
 from .embedding_experiment import MODEL_NAME
 
 
+# Purpose: Embed OCR-enriched page copies.
+# Why: Prepare image-enriched evidence for a separate index.
+# Input: pdf_path (Path), image_directory (Path)
+# Output: Page count and chunk records.
+# Design: Use the shared page embedding pipeline.
 def generate_enriched_invoice_records(
     pdf_path: Path = DEFAULT_PDF,
     image_directory: Path = DEFAULT_IMAGE_DIRECTORY,
@@ -25,6 +30,11 @@ def generate_enriched_invoice_records(
     return len(originals), records
 
 
+# Purpose: Generate OCR-enriched embedding records.
+# Why: Allow the embed enriched pdf chunks workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and an integer exit code.
+# Design: Use the module workflow and report its result.
 def main() -> int:
     parser = argparse.ArgumentParser(description="Print OCR-enriched chunk records without storing them.")
     parser.add_argument("pdf_path", nargs="?", type=Path, default=DEFAULT_PDF)

@@ -9,6 +9,11 @@ from ollama import ResponseError
 DEFAULT_MODEL = "qwen3:0.6b"
 
 
+# Purpose: Test a direct Ollama chat call.
+# Why: Allow the chat model experiment workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Validation: Expected an AIMessage containing a nonempty text response.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Test a local Ollama chat model.")
     parser.add_argument("--model", default=DEFAULT_MODEL)

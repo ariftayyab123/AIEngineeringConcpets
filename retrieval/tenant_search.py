@@ -12,11 +12,21 @@ class TenantScopeError(PermissionError):
     """The backend returned evidence outside the authorized tenant."""
 
 
+# Purpose: Validate a required identifier.
+# Why: Prevent ambiguous retrieval filters.
+# Input: value (str), field (str)
+# Output: No value; raises if invalid.
+# Design: Reject empty or nonstring values and surrounding whitespace.
 def _require_text(value: str, field: str) -> None:
     if not isinstance(value, str) or not value.strip() or value != value.strip():
         raise ValueError(f"{field} must be a nonempty string without surrounding whitespace.")
 
 
+# Purpose: Check tenant metadata on every result.
+# Why: Prevent exposure of another tenant's evidence.
+# Input: ids (list[str]), metadata (list[Metadata | None] | None), tenant (str)
+# Output: No value; raises TenantScopeError on failure.
+# Design: Require metadata for every ID and the authorized tenant.
 def _validate_scope(ids: list[str], metadata: list[Metadata | None] | None, tenant: str) -> None:
     if metadata is None or len(metadata) != len(ids):
         raise TenantScopeError("Lookup returned evidence without verifiable tenant metadata.")
@@ -25,6 +35,11 @@ def _validate_scope(ids: list[str], metadata: list[Metadata | None] | None, tena
             raise TenantScopeError("Lookup returned evidence outside the authorized tenant.")
 
 
+# Purpose: Search one authorized tenant by vector similarity.
+# Why: Restrict evidence to the authorized scope.
+# Input: question (str), authorized_tenant_id (str), limit (int), collection (Collection | None)
+# Output: Scoped chunk records.
+# Design: Apply tenant filter and verify returned metadata.
 def search_tenant_documents(
     question: str, *, authorized_tenant_id: str, limit: int = 5, collection: Collection | None = None,
 ) -> list[dict]:
@@ -65,6 +80,11 @@ def search_tenant_documents(
     return evidence
 
 
+# Purpose: Find invoice chunks by exact tenant and invoice number.
+# Why: Prevent wrong-tenant or wrong-invoice matches.
+# Input: collection (Collection), authorized_tenant_id (str), invoice_number (str)
+# Output: Chroma get response.
+# Design: Verify tenant and invoice identity in the results.
 def lookup_tenant_invoice(
     collection: Collection, *, authorized_tenant_id: str, invoice_number: str,
 ) -> GetResult:

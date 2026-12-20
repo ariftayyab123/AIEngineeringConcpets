@@ -14,6 +14,11 @@ else:
 CHUNK_SIZE = 500
 
 
+# Purpose: Divide each page into overlapping chunks.
+# Why: Keep retrieval context small and traceable.
+# Input: documents (list[Document])
+# Output: List of chunk Documents.
+# Design: Use 500 characters, 100 characters of overlap, and start offsets.
 def split_pdf_pages(documents: list[Document]) -> list[Document]:
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHUNK_SIZE,
@@ -24,6 +29,11 @@ def split_pdf_pages(documents: list[Document]) -> list[Document]:
     return splitter.split_documents(documents)
 
 
+# Purpose: Split and inspect invoice chunks.
+# Why: Allow the text splitter workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and an integer exit code.
+# Design: Use the module workflow and report its result.
 def main() -> int:
     try:
         documents = load_pdf_pages(DEFAULT_PDF)

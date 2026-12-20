@@ -7,6 +7,11 @@ from . import ocr_retrieval_experiment as experiment
 
 
 class OcrRetrievalExperimentTests(unittest.TestCase):
+    # Purpose: Check queries only ocr collection and does not confuse paid with unpaid.
+    # Why: Detect a regression in ocr retrieval experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_queries_only_ocr_collection_and_does_not_confuse_paid_with_unpaid(self) -> None:
         collection = Mock()
         collection.name = "invoice_chunks_ocr_v1"
@@ -40,6 +45,11 @@ class OcrRetrievalExperimentTests(unittest.TestCase):
         self.assertIn('"ocr_raw_text": "UNPAID"', output.getvalue())
         self.assertIn("Agent search_invoices still defaults to invoice_chunks", output.getvalue())
 
+    # Purpose: Check empty retrieval does not invent evidence.
+    # Why: Detect a regression in ocr retrieval experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_empty_retrieval_does_not_invent_evidence(self) -> None:
         collection = Mock()
         collection.name = "invoice_chunks_ocr_v1"

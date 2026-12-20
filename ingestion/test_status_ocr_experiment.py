@@ -7,6 +7,11 @@ from .status_ocr_experiment import inspect_status_images
 
 
 class StatusOcrExperimentTests(unittest.TestCase):
+    # Purpose: Check raw results and status detection.
+    # Why: Detect a regression in status ocr experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_raw_results_and_status_detection(self) -> None:
         with TemporaryDirectory() as directory:
             image_dir = Path(directory)
@@ -34,6 +39,11 @@ class StatusOcrExperimentTests(unittest.TestCase):
             [["PAID"], ["UNPAID"], [], ["PAID", "REFUNDED"]],
         )
 
+    # Purpose: Check missing image before model initialization.
+    # Why: Detect a regression in status ocr experiment.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Require the expected exception for invalid input or state.
     def test_missing_image_before_model_initialization(self) -> None:
         with TemporaryDirectory() as directory:
             with patch("ingestion.status_ocr_experiment.RapidOCR") as engine_type:

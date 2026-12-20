@@ -7,6 +7,11 @@ from .generate_financial_benchmark import generate_financial_benchmark
 
 
 class GeneratorTests(unittest.TestCase):
+    # Purpose: Check five document schema matches pilot.
+    # Why: Detect a regression in generate financial benchmark.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_five_document_schema_matches_pilot(self):
         path = Path(__file__).with_name("datasets") / "financial_documents_v1.json"
         pilot = json.loads(path.read_text(encoding="utf-8"))
@@ -16,6 +21,11 @@ class GeneratorTests(unittest.TestCase):
             self.assertEqual({frozenset(row) for row in generated[kind]},
                              {frozenset(row) for row in pilot[kind]})
 
+    # Purpose: Check scale and reproducibility.
+    # Why: Detect a regression in generate financial benchmark.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_scale_and_reproducibility(self):
         manifest = generate_financial_benchmark(5, 20, 42)
         self.assertEqual(manifest, generate_financial_benchmark(5, 20, 42))

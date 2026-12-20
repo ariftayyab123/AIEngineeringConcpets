@@ -7,6 +7,11 @@ from .test_cases import T01
 
 
 class ToolTraceTests(unittest.TestCase):
+    # Purpose: Check synthetic histories.
+    # Why: Detect a regression in evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_synthetic_histories(self) -> None:
         request = AIMessage(content="", tool_calls=[{
             "name": T01["expected_tool"], "args": {"query": "monthly membership"}, "id": "call-a",
@@ -31,6 +36,11 @@ class ToolTraceTests(unittest.TestCase):
 
 
 class AnswerAndCitationTests(unittest.TestCase):
+    # Purpose: Check correctness.
+    # Why: Detect a regression in evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_correctness(self) -> None:
         for answer, expected in (
             ("The monthly membership charge was USD $37.50.", True),
@@ -47,6 +57,11 @@ class AnswerAndCitationTests(unittest.TestCase):
                 result = evaluate_answer_correctness([AIMessage(content=answer)], T01["expected_amount"])
                 self.assertEqual(result["passed"], expected)
 
+    # Purpose: Check no final answer.
+    # Why: Detect a regression in evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_no_final_answer(self) -> None:
         request = AIMessage(content="", tool_calls=[{
             "name": "search_invoices", "args": {"query": "monthly membership"}, "id": "call-a",
@@ -68,6 +83,11 @@ class AnswerAndCitationTests(unittest.TestCase):
         self.assertFalse(answer["passed"])
         self.assertFalse(citation["passed"])
 
+    # Purpose: Check citation.
+    # Why: Detect a regression in evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_citation(self) -> None:
         request = AIMessage(content="", tool_calls=[{
             "name": "search_invoices", "args": {"query": "monthly membership"}, "id": "call-a",
@@ -108,6 +128,11 @@ class AnswerAndCitationTests(unittest.TestCase):
 
 
 class AbstentionTests(unittest.TestCase):
+    # Purpose: Check qwen no information indicating.
+    # Why: Detect a regression in evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_qwen_no_information_indicating(self) -> None:
         captured_answer = (
             "Based on the extracted text from the invoice, there is no information indicating whether "
@@ -125,6 +150,11 @@ class AbstentionTests(unittest.TestCase):
                 result = evaluate_abstention([AIMessage(content=answer)])
                 self.assertEqual(result["passed"], expected, result["reason"])
 
+    # Purpose: Check payment status answers.
+    # Why: Detect a regression in evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_payment_status_answers(self) -> None:
         cases = [
             ("A01", "The available text does not establish payment status.", True),

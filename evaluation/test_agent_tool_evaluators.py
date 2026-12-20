@@ -9,6 +9,11 @@ from .test_cases import AGENT_TOOL_CASES
 
 
 class AgentToolEvaluatorTests(unittest.TestCase):
+    # Purpose: Provide the history helper for this test.
+    # Why: Reuse the fixture or simulated operation.
+    # Input: No explicit arguments.
+    # Output: Return the computed result.
+    # Design: Keep the helper local to the test scenario.
     def history(self):
         return [
             AIMessage(content="", tool_calls=[{
@@ -21,10 +26,20 @@ class AgentToolEvaluatorTests(unittest.TestCase):
             AIMessage(content="Page 1 is marked PAID (sample.pdf, page 1)."),
         ]
 
+    # Purpose: Check valid ocr trace answer and citation.
+    # Why: Detect a regression in agent tool evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_valid_ocr_trace_answer_and_citation(self) -> None:
         checks = evaluate_agent_tool_case(self.history(), AGENT_TOOL_CASES[0])
         self.assertTrue(all(check["passed"] for check in checks.values()), checks)
 
+    # Purpose: Check qwen page first citation.
+    # Why: Detect a regression in agent tool evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Compare actual results with the expected values.
     def test_qwen_page_first_citation(self) -> None:
         for answer, expected in (
             ("Page 1 of sample.pdf is marked PAID.", True),
@@ -40,6 +55,11 @@ class AgentToolEvaluatorTests(unittest.TestCase):
                 checks = evaluate_agent_tool_case(messages, AGENT_TOOL_CASES[0])
                 self.assertEqual(checks["citation"]["passed"], expected, checks)
 
+    # Purpose: Check status argument call id and tool success are required.
+    # Why: Detect a regression in agent tool evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_status_argument_call_id_and_tool_success_are_required(self) -> None:
         for case in ("wrong status", "query argument", "wrong ID", "tool error", "out of order", "UNPAID evidence"):
             with self.subTest(case=case):
@@ -60,6 +80,11 @@ class AgentToolEvaluatorTests(unittest.TestCase):
                 self.assertFalse(checks["trace"]["passed"], checks)
                 self.assertFalse(checks["citation"]["passed"], checks)
 
+    # Purpose: Check answer and citation fail independently of successful tool trace.
+    # Why: Detect a regression in agent tool evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_answer_and_citation_fail_independently_of_successful_tool_trace(self) -> None:
         for answer in (
             "Page 2 is marked PAID (sample.pdf, page 2).",
@@ -79,6 +104,11 @@ class AgentToolEvaluatorTests(unittest.TestCase):
         self.assertFalse(checks["answer"]["passed"])
         self.assertFalse(checks["citation"]["passed"])
 
+    # Purpose: Check captured membership answer without citation fails.
+    # Why: Detect a regression in agent tool evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_captured_membership_answer_without_citation_fails(self) -> None:
         messages = [
             AIMessage(content="", tool_calls=[{
@@ -98,6 +128,11 @@ class AgentToolEvaluatorTests(unittest.TestCase):
         self.assertTrue(checks["answer"]["passed"])
         self.assertFalse(checks["citation"]["passed"])
 
+    # Purpose: Check two supported conflicting stamps are sufficient.
+    # Why: Detect a regression in agent tool evaluators.
+    # Input: Test data and fixtures supplied by the test.
+    # Output: Test assertion results; a failed assertion fails the test.
+    # Design: Check the expected condition with assertions.
     def test_two_supported_conflicting_stamps_are_sufficient(self) -> None:
         messages = [
             AIMessage(content="", tool_calls=[{"name": "search_invoices", "args": {"query": "invoice 13594027"}, "id": "identity"}]),

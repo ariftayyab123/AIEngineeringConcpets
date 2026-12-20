@@ -19,6 +19,11 @@ STATUS_QUESTIONS = {
 }
 
 
+# Purpose: Inspect OCR-enriched semantic retrieval.
+# Why: Allow the ocr retrieval experiment workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Validation: A collection changed during the retrieval experiment.
 def main() -> None:
     # Verify the persisted snapshot before inspecting query rankings.
     verify_enriched_invoice_records()

@@ -4,6 +4,11 @@ from decimal import Decimal, InvalidOperation
 import re
 
 
+# Purpose: Read a required list of objects from the manifest.
+# Why: Validate the container before checking individual records.
+# Input: manifest (dict), key (str)
+# Output: Nonempty list of dictionaries.
+# Design: Reject missing, empty, or non-object lists.
 def _objects(manifest: dict, key: str) -> list[dict]:
     values = manifest.get(key)
     if not isinstance(values, list) or not values or any(not isinstance(value, dict) for value in values):
@@ -11,6 +16,11 @@ def _objects(manifest: dict, key: str) -> list[dict]:
     return values
 
 
+# Purpose: Read a required text field from a manifest record.
+# Why: Ensure identifiers and labels are usable.
+# Input: record (dict), key (str)
+# Output: Validated string.
+# Design: Reject missing or invalid values.
 def _text(record: dict, key: str) -> str:
     value = record.get(key)
     if not isinstance(value, str) or not value.strip() or value != value.strip():
@@ -18,10 +28,20 @@ def _text(record: dict, key: str) -> str:
     return value
 
 
+# Purpose: Read the tenant and document identifiers together.
+# Why: Distinguish documents belonging to different tenants.
+# Input: record (dict)
+# Output: Tuple of tenant ID and document ID.
+# Design: Validate both fields with the text reader.
 def _identity(record: dict) -> tuple[str, str]:
     return _text(record, "tenant_id"), _text(record, "document_id")
 
 
+# Purpose: Validate the printed benchmark amount.
+# Why: Keep monetary reference values precise.
+# Input: record (dict)
+# Output: No return value; raises ValueError for invalid amounts.
+# Design: Require a nonnegative decimal string with two decimal places.
 def _validate_amount(record: dict) -> None:
     # Pilot policy: nonnegative, fixed two-place amount, in plain decimal notation.
     value = _text(record, "total_amount")
@@ -33,6 +53,11 @@ def _validate_amount(record: dict) -> None:
         raise ValueError("Invalid total_amount: expected a nonnegative two-place decimal string.")
 
 
+# Purpose: Validate the financial benchmark manifest.
+# Why: Protect the consistency of reference labels and retrieved evidence.
+# Input: manifest (dict)
+# Output: No return value; raises ValueError for invalid data.
+# Design: Check document identities, amounts, evidence references, and tenant scope.
 def validate_benchmark_manifest(manifest: dict) -> None:
     """Validate the synthetic financial benchmark."""
     if not isinstance(manifest, dict):

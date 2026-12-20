@@ -14,6 +14,11 @@ from .repeatability_experiment import summarize_attempts
 from .test_cases import AGENT_TOOL_CASES
 
 
+# Purpose: Run an evaluation case through the shared coordinator.
+# Why: Reuse the retry logic from the CLI.
+# Input: agent (Runnable), case (dict), model (str), round_number (int), max_attempts (int), retry_delay_seconds (float), profile (bool)
+# Output: Logical request result.
+# Design: Construct the request ID from the round and case identifier.
 def run_case_attempts(
     agent: Runnable, case: dict, *, model: str, round_number: int = 1,
     max_attempts: int = 2, retry_delay_seconds: float = 1.0,
@@ -28,6 +33,11 @@ def run_case_attempts(
     )
 
 
+# Purpose: Run agent tool evaluation cases.
+# Why: Allow the run agent tool evaluation workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output and any requested diagnostic files.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate the existing two-tool invoice agent.")
     parser.add_argument("--test", choices=["all", *[case["id"] for case in AGENT_TOOL_CASES]], default="all")

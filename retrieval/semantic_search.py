@@ -27,17 +27,32 @@ class InvoiceChunk(TypedDict):
     metadata: NotRequired[ChunkMetadata]
 
 
+# Purpose: Create or reuse the CPU embedding model.
+# Why: Keep query and document vectors compatible.
+# Input: No explicit arguments.
+# Output: Embedding model instance.
+# Design: Use the configured model and cache.
 @cache
 @traceable(name="embedding-initialization", run_type="chain", process_outputs=lambda _: {})
 def _embedding_model() -> HuggingFaceEmbeddings:
     return HuggingFaceEmbeddings(model_name=MODEL_NAME, model_kwargs={"device": "cpu"})
 
 
+# Purpose: Convert a question to a vector.
+# Why: Represent the query in the indexed vector space.
+# Input: model (HuggingFaceEmbeddings), question (str)
+# Output: Query vector.
+# Design: Use the supplied embedding model.
 @traceable(name="query-embedding", run_type="chain", process_inputs=lambda _: {}, process_outputs=lambda _: {})
 def _embed_query(model: HuggingFaceEmbeddings, question: str) -> list[float]:
     return model.embed_query(question)
 
 
+# Purpose: Send a vector query to Chroma.
+# Why: Retrieve relevant evidence and distances.
+# Input: collection (Collection), vector (list[float]), limit (int), where (Where | None)
+# Output: Chroma query response.
+# Design: Pass the optional metadata filter.
 @traceable(name="chromadb-lookup", run_type="chain", process_inputs=lambda _: {}, process_outputs=lambda _: {})
 def _query_collection(collection: Collection, vector: list[float], limit: int, *, where: Where | None = None):
     filters = {"where": where} if where is not None else {}
@@ -49,6 +64,11 @@ def _query_collection(collection: Collection, vector: list[float], limit: int, *
     )
 
 
+# Purpose: Generate and validate a question vector.
+# Why: Prevent invalid input to vector search.
+# Input: question (str)
+# Output: Finite 384-dimensional vector.
+# Design: Check dimensions and finite values.
 def _query_vector(question: str) -> list[float]:
     vector = _embed_query(_embedding_model(), question)
     if len(vector) != VECTOR_DIMENSIONS or not all(map(isfinite, vector)):
@@ -56,6 +76,11 @@ def _query_vector(question: str) -> list[float]:
     return vector
 
 
+# Purpose: Search invoice chunks by vector similarity.
+# Why: Retrieve text evidence for a natural-language question.
+# Input: question (str), limit (int), collection (Collection | None)
+# Output: Ranked invoice chunks.
+# Design: Reject empty questions and invalid limits.
 def search_invoice_chunks(
     question: str,
     limit: int = 3,
@@ -79,6 +104,11 @@ def search_invoice_chunks(
     return _parse_chunks(results)
 
 
+# Purpose: Convert a Chroma response into evidence records.
+# Why: Provide a consistent text and source format.
+# Input: results (QueryResult)
+# Output: List of invoice chunks.
+# Design: Validate text, metadata, and distances.
 def _parse_chunks(results: QueryResult) -> list[InvoiceChunk]:
     ids = results["ids"]
     if not ids or not ids[0]:
@@ -111,6 +141,11 @@ def _parse_chunks(results: QueryResult) -> list[InvoiceChunk]:
     return chunks
 
 
+# Purpose: Inspect semantic invoice search results.
+# Why: Allow the semantic search workflow to run independently.
+# Input: Command-line options or module defaults.
+# Output: Console output.
+# Design: Use the module workflow and report its result.
 def main() -> None:
     parser = argparse.ArgumentParser(description="Search the stored invoice chunks.")
     parser.add_argument("questions", nargs="*", default=[DEFAULT_QUESTION], metavar="QUESTION")
