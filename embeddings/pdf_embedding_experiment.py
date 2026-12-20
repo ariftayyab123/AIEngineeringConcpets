@@ -9,11 +9,9 @@ from .embedding_experiment import MODEL_NAME, VECTOR_DIMENSIONS
 EXPECTED_CHUNKS = 8
 
 
-# Purpose: Embed the sample PDF chunks.
-# Why: Allow the pdf embedding experiment workflow to run independently.
-# Input: Command-line options or module defaults.
-# Output: Console output.
-# Design: Use the module workflow and report its result.
+# Load and split the sample PDF, collect the chunk text, and generate an
+# embedding for each passage. Inspect counts and vector dimensions to establish
+# that document chunking and embedding are compatible.
 def main() -> None:
     pages = load_pdf_pages(DEFAULT_PDF)
     chunks = split_pdf_pages(pages)

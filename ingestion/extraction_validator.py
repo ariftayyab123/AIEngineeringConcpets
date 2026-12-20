@@ -12,11 +12,10 @@ EXPECTED_AMOUNT = "37.50"
 EXPECTED_STATUSES = ("PAID", "UNPAID", "REFUNDED", "CANCELLED")
 
 
-# Purpose: Validate extracted PDF text.
-# Why: Allow the extraction validator workflow to run independently.
-# Input: Command-line options or module defaults.
-# Output: Console output and an integer exit code.
-# Design: Use the module workflow and report its result.
+# Check each extracted page against the known fixture invoice number, amount
+# and page-specific expected status. Compare exact page text to reveal
+# duplicated extraction. The report is diagnostic: substring checks are
+# limited, especially when PAID is part of UNPAID.
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate extraction from a four-page invoice PDF.")
     parser.add_argument("pdf_path", type=Path)

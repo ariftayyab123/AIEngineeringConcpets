@@ -7,11 +7,10 @@ import json
 from .benchmark_manifest import validate_benchmark_manifest
 
 
-# Purpose: Derive focused benchmark questions from the manifest.
-# Why: Test retrieval of specific facts with known relevant documents.
-# Input: manifest (dict)
-# Output: Query set dictionary.
-# Design: Require relevant documents for each generated question.
+# Derive narrower questions from existing structured invoice records. Decimal
+# comparison defines amount ranges and exact matches, and tenant ownership
+# determines which IDs can be relevant. Preserve the original index fingerprint
+# and assign a separate fingerprint to this query set.
 def build_narrow_queries(manifest: dict) -> dict:
     validate_benchmark_manifest(manifest)
     cases = []

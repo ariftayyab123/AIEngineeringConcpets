@@ -1,11 +1,9 @@
 from .verify_chroma_collection import read_collection_status
 
 
-# Purpose: Check persistent vector storage.
-# Why: Allow the verify persistence workflow to run independently.
-# Input: Command-line options or module defaults.
-# Output: Console output.
-# Design: Use the module workflow and report its result.
+# Open the existing collection in a separate Python process and report its
+# count. This verifies persisted collection identity rather than recreating a
+# new empty collection with the same name.
 def main() -> None:
     name, count = read_collection_status()
     print("Persistence verification: PASSED")

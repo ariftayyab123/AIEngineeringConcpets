@@ -13,11 +13,10 @@ from vectorstore.chroma_experiment import FINANCIAL_BENCHMARK_COLLECTION, open_c
 from .benchmark_manifest import validate_benchmark_manifest
 
 
-# Purpose: Remove duplicate document IDs in rank order.
-# Why: Avoid counting multiple chunks from one document more than once.
-# Input: retrieved_chunks (list[dict])
-# Output: Ordered unique IDs.
-# Design: Require a nonempty document ID per chunk.
+# The top K results are chunks. Multiple chunks may belong to the same
+# document, so preserve the first occurrence of each document ID in the ranked
+# list. Apply the cutoff before deduplication and compare IDs only within
+# verified tenant scope.
 def unique_document_ids(retrieved_chunks: list[dict]) -> list[str]:
     """Keep unique document IDs in retrieval order within a verified tenant."""
     ids = [chunk.get("document_id") for chunk in retrieved_chunks]
@@ -26,11 +25,11 @@ def unique_document_ids(retrieved_chunks: list[dict]) -> list[str]:
     return list(dict.fromkeys(ids))
 
 
-# Purpose: Score retrieved document IDs.
-# Why: Measure retrieval coverage and relevance.
-# Input: retrieved_document_ids (list[str]), relevant_document_ids (list[str])
-# Output: Metrics dictionary.
-# Design: Validate IDs and compare against ground truth.
+# Compare unique retrieved documents against reviewed relevant IDs. Precision
+# divides relevant hits by unique retrieved count, while recall divides hits by
+# expected relevant count. Return None for an undefined denominator and retain
+# missed and irrelevant IDs for diagnosis. Repeated chunks cannot inflate
+# document-level recall.
 def evaluate_document_retrieval(
     retrieved_document_ids: list[str], relevant_document_ids: list[str],
 ) -> dict:
@@ -55,11 +54,9 @@ def evaluate_document_retrieval(
     }
 
 
-# Purpose: Count wrong and missing tenant identities.
-# Why: Measure whether evidence respects the authorized scope.
-# Input: retrieved_chunks (list[dict]), authorized_tenant_id (str)
-# Output: Scope report.
-# Design: Count missing metadata and wrong tenant values.
+# Tenant scope is an independent correctness check. Count wrong-tenant chunks
+# and chunks without usable tenant metadata separately. An empty result may be
+# valid; the caller separately records blocked scope violations.
 def evaluate_tenant_scope(retrieved_chunks: list[dict], authorized_tenant_id: str) -> dict:
     """Count wrong and unverifiable tenant identities in returned evidence."""
     if not isinstance(authorized_tenant_id, str) or not authorized_tenant_id.strip():
@@ -115,11 +112,11 @@ def _outcome(ids: list[str], relevant: list[str], scope: dict, *, exact: bool = 
     return "no_match_success" if exact else "no_results"
 
 
-# Purpose: Evaluate retrieval for the financial benchmark.
-# Why: Measure retrieval quality, scope and latency.
-# Input: manifest (dict), limit (int), collection_name (str | None)
-# Output: Benchmark report dictionary.
-# Design: Require a valid cutoff and compatible collection.
+# Read the manifest as the fixed ground truth, then execute its exact, semantic
+# and negative isolation questions against the selected verified index. Record
+# scope before quality scores, suppress scores for blocked or failed searches,
+# and aggregate only defined values. Measure exact and semantic latency
+# independently.
 def run_pilot(manifest: dict, limit: int = 5, *, collection_name: str | None = None) -> dict:
     validate_benchmark_manifest(manifest)
     if type(limit) is not int or limit < 1:

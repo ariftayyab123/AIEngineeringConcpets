@@ -30,21 +30,18 @@ class AgentLatencyProfiler(BaseCallbackHandler):
         self._finished: set[UUID] = set()
         self._lock = Lock()
 
-    # Purpose: Record start for an agent component.
-    # Why: Measure model and tool latency and preserve outcomes.
-    # Input: run_id, parent_run_id, component, name
-    # Output: No return value; updates timing state.
-    # Design: Associate timing with the callback run ID.
+    # Callbacks can arrive for multiple overlapping model and tool runs. Store
+    # start times by run_id and retain parent_run_id to preserve nesting. A
+    # lock protects shared state, and duplicate starts are ignored.
     def _start(self, run_id, parent_run_id, component, name):
         with self._lock:
             if run_id not in self._active and run_id not in self._finished:
                 self._active[run_id] = _Start(perf_counter(), parent_run_id, component, name)
 
-    # Purpose: Record finish for an agent component.
-    # Why: Measure model and tool latency and preserve outcomes.
-    # Input: run_id, outcome, error_type
-    # Output: No return value; updates timing state.
-    # Design: Associate timing with the callback run ID.
+    # Pair the terminal callback with the matching start, calculate wall
+    # duration, and retain outcome and exception type. Removing the active
+    # entry prevents repeated end events from double-counting spans.
+    # Overlapping spans cannot simply be summed to obtain exclusive time.
     def _finish(self, run_id, outcome, error_type=None):
         with self._lock:
             start = self._active.pop(run_id, None)

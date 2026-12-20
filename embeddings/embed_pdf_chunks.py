@@ -37,17 +37,23 @@ class ChunkRecord(TypedDict):
     metadata: ChunkMetadata
 
 
-# Purpose: Pair chunks, vectors, and metadata.
-# Why: Keep each vector traceable to its text.
-# Input: chunks (list[Document]), vectors (list[list[float]])
-# Output: List of ChunkRecords.
-# Design: Require matching counts, valid metadata and finite vectors of the expected size.
+# The embedding model returns one vector per input string in the same order.
+# Pair that vector with its chunk and validate count, dimension, finiteness and
+# page metadata before constructing storage records. The Counter maintains a
+# per-page chunk number; IDs such as sample-p0-c1 identify a chunk within this
+# fixture. Copy metadata to preserve OCR provenance without mutating the
+# original Documents. Input is chunks and aligned vectors; output is
+# dictionaries ready for ChromaDB.
 def build_records(chunks: list[Document], vectors: list[list[float]]) -> list[ChunkRecord]:
     if len(vectors) != len(chunks):
         raise ValueError(f"Expected {len(chunks)} vectors, received {len(vectors)}.")
 
     records: list[ChunkRecord] = []
     chunks_per_page: Counter[tuple[str, int]] = Counter()
+    # zip associates entries at the same positions; strict=True raises on
+    # unequal lengths. enumerate adds a human-readable number starting at 1.
+    # Nested tuple unpacking assigns the chunk and its corresponding vector
+    # without changing their order.
     for number, (chunk, vector) in enumerate(zip(chunks, vectors, strict=True), start=1):
         if len(vector) != VECTOR_DIMENSIONS:
             raise ValueError(f"Vector {number} has {len(vector)} dimensions. Expected {VECTOR_DIMENSIONS}.")
@@ -82,11 +88,11 @@ def build_records(chunks: list[Document], vectors: list[list[float]]) -> list[Ch
     return records
 
 
-# Purpose: Split and embed page Documents.
-# Why: Prepare source-linked evidence for retrieval.
-# Input: pages (list[Document])
-# Output: List of ChunkRecords.
-# Design: Validate pages and chunks before embedding.
+# This function connects ingestion to vector storage. Index each original page
+# by source and page, split the pages, and verify each chunk's exact text and
+# inherited metadata against its parent before calling the embedding model.
+# embed_documents returns one 384-dimensional vector per chunk. build_records
+# then associates vectors with their corresponding text and metadata.
 def embed_page_documents(pages: list[Document]) -> list[ChunkRecord]:
     """Split pages and embed the exact chunk text, retaining its page metadata."""
     if not pages:
@@ -122,11 +128,9 @@ def embed_page_documents(pages: list[Document]) -> list[ChunkRecord]:
     return build_records(chunks, vectors)
 
 
-# Purpose: Load and embed native sample pages.
-# Why: Prepare evidence for the baseline index.
-# Input: No explicit arguments.
-# Output: Page count and chunk records.
-# Design: Use the shared page embedding pipeline.
+# Run the native sample PDF through the reusable loader and embedding pipeline.
+# Return the number of page Documents together with the records so the caller
+# can report the actual extraction and indexing counts.
 def generate_invoice_records() -> tuple[int, list[ChunkRecord]]:
     pages = load_pdf_pages(DEFAULT_PDF)
     return len(pages), embed_page_documents(pages)

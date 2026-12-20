@@ -30,11 +30,11 @@ DATE = re.compile(r"Payment Due Date\s+([A-Za-z]+ \d{1,2}, \d{4})")
 PRICE = re.compile(r"\$([\d,]+\.\d{2})")
 
 
-# Purpose: Derive questions and evidence records from the commercial PDF.
-# Why: Create reference answers for specific invoice fields.
-# Input: pdf (Path)
-# Output: Tuple of cases and records.
-# Design: Reject ambiguous due date and tax rows.
+# Build expected due dates, named tax or assessment amounts, and first
+# line-item totals using printed invoice evidence. Join fields across page
+# boundaries through the invoice identifier. Preserve the supporting physical
+# page and original evidence in the key so evaluation can independently assess
+# values and citations.
 def derive_fields(pdf: Path):
     totals, records = derive_key(pdf)
     cases = []
@@ -83,11 +83,11 @@ def score_value(field, value, expected):
         return False
 
 
-# Purpose: Format evidence for the requested invoice with source pages.
-# Why: Give the model precise evidence for financial fields.
-# Input: invoice_id (str), result (dict), structured (bool)
-# Output: Formatted evidence string.
-# Design: Reject another invoice and use the selected raw or structured format.
+# Order retrieved page segments by physical page and verify the invoice
+# identity. Format structured table rows with explicit quantity, unit price and
+# line total. Omit heading-only excerpts and attach each row's source page
+# directly, avoiding ambiguous citations when invoices begin near a page
+# boundary.
 def format_invoice_evidence(invoice_id: str, result: dict, *, structured: bool) -> str:
     excerpts = []
     for text, metadata in sorted(zip(result["documents"], result["metadatas"], strict=True),

@@ -53,11 +53,12 @@ def _validate_amount(record: dict) -> None:
         raise ValueError("Invalid total_amount: expected a nonnegative two-place decimal string.")
 
 
-# Purpose: Validate the financial benchmark manifest.
-# Why: Protect the consistency of reference labels and retrieved evidence.
-# Input: manifest (dict)
-# Output: No return value; raises ValueError for invalid data.
-# Design: Check document identities, amounts, evidence references, and tenant scope.
+# Validate structured documents, evidence and query labels before indexing.
+# Document identity is the tenant/document pair, while chunk IDs must be
+# globally unique within a collection. Decimal strings preserve financial
+# amounts. An expected document must belong to the authorized tenant, and
+# negative isolation questions keep the unauthorized target separate from
+# expected results.
 def validate_benchmark_manifest(manifest: dict) -> None:
     """Validate the synthetic financial benchmark."""
     if not isinstance(manifest, dict):

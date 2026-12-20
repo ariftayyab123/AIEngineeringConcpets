@@ -28,11 +28,10 @@ TOTAL = re.compile(r"TOTAL AMOUNT DUE \(USD\)\s+\$([\d,]+\.\d{2})")
 MONEY = re.compile(r"(?:USD\s*\$?\s*|\$)([\d,]+(?:\.\d{1,2})?)(?!\d|[.,]\d)", re.I)
 
 
-# Purpose: Create invoice total reference cases from the commercial PDF.
-# Why: Cross-check ledger and detail values before evaluating an agent.
-# Input: pdf (Path)
-# Output: Tuple of cases and source records.
-# Design: Require matching invoice identities and totals across sources.
+# Read layout text and identify invoice headings, continuation segments and the
+# reconciliation boundary. Associate each segment with an invoice and physical
+# page. Cross-check each printed total due against the ledger to produce an
+# independently verifiable question and answer key.
 def derive_key(pdf: Path) -> tuple[list[dict], list[dict]]:
     pages = [page.extract_text(extraction_mode="layout") for page in PdfReader(pdf).pages]
     ledger = {}
@@ -76,11 +75,10 @@ def derive_key(pdf: Path) -> tuple[list[dict], list[dict]]:
     return cases, records
 
 
-# Purpose: Build or verify the commercial invoice index.
-# Why: Provide persisted evidence for exact invoice lookup.
-# Input: records (list[dict]), fingerprint (str)
-# Output: Chroma Collection.
-# Design: Check index identity, valid vectors, and read-back evidence.
+# Use the PDF fingerprint to select a separate collection and retain model
+# identity. Embed invoice-page segments, then verify stored IDs, text and
+# metadata against the intended segment set. Exact invoice retrieval can use
+# the identity metadata while retaining original evidence text.
 def index_records(records: list[dict], fingerprint: str):
     client = chromadb.PersistentClient(path=CHROMA_DIRECTORY)
     identity = {"pdf_sha256": fingerprint, "embedding_model": MODEL_NAME}
@@ -105,11 +103,9 @@ def index_records(records: list[dict], fingerprint: str):
     return collection
 
 
-# Purpose: Run the commercial invoice total questions.
-# Why: Measure model answers against the extracted reference values.
-# Input: cases (list[dict]), collection
-# Output: List of evaluation results.
-# Design: Use exact invoice lookup and retain diagnostic evidence.
+# Construct a local evaluation agent with an exact invoice total lookup tool.
+# Ask one question per invoice and score the returned amount and source-page
+# reference separately. The answer key is independent of model output.
 def evaluate(cases: list[dict], collection) -> list[dict]:
     # Purpose: Retrieve the printed total for one invoice ID.
     # Why: Give the model the correct total and supporting source page.

@@ -25,11 +25,9 @@ class StatusMetadataMatch(TypedDict):
     metadata: ChunkMetadata
 
 
-# Purpose: Find chunks with an exact OCR metadata status.
-# Why: Compare metadata lookup with semantic search.
-# Input: collection (Collection), status (str)
-# Output: Sorted list of metadata matches.
-# Design: Use equality and require complete unique records.
+# Read candidates with exact OCR status metadata. Preserve page-level chunks so
+# the diagnostic comparison can distinguish inherited labels from chunks that
+# actually contain the OCR observation.
 def get_chunks_by_ocr_status(collection: Collection, status: str) -> list[StatusMetadataMatch]:
     """Return unranked exact metadata matches for a known uppercase status term.
 

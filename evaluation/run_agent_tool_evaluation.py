@@ -14,11 +14,9 @@ from .repeatability_experiment import summarize_attempts
 from .test_cases import AGENT_TOOL_CASES
 
 
-# Purpose: Run an evaluation case through the shared coordinator.
-# Why: Reuse the retry logic from the CLI.
-# Input: agent (Runnable), case (dict), model (str), round_number (int), max_attempts (int), retry_delay_seconds (float), profile (bool)
-# Output: Logical request result.
-# Design: Construct the request ID from the round and case identifier.
+# Adapt the CLI's round and case identifiers into one logical request and
+# delegate to the shared timed retry coordinator. Preserve the original
+# evaluation checks and report format for callers.
 def run_case_attempts(
     agent: Runnable, case: dict, *, model: str, round_number: int = 1,
     max_attempts: int = 2, retry_delay_seconds: float = 1.0,

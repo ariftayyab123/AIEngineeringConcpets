@@ -29,11 +29,10 @@ class PageImages(TypedDict):
     images: list[ImageDetails]
 
 
-# Purpose: Inspect images on each PDF page.
-# Why: Locate image evidence for OCR.
-# Input: pdf_path (Path), output_directory (Path | None)
-# Output: List of image inspection records.
-# Design: Export only when an output directory is supplied.
+# Examine images exposed by pypdf for each page, retaining their dimensions and
+# byte fingerprints. Generated output names prevent unsafe paths derived from
+# embedded image names. Repeated hashes reveal reused bytes, and extracted
+# images allow visual inspection before attempting targeted OCR.
 def inspect_pdf_images(
     pdf_path: Path, output_directory: Path | None = None
 ) -> list[PageImages]:

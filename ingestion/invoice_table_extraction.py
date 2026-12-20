@@ -11,11 +11,12 @@ ROW = re.compile(
 )
 
 
-# Purpose: Read printed table columns from layout text.
-# Why: Keep quantity, unit rate and total associated with each item.
-# Input: layout_text (str)
-# Output: List of row dictionaries.
-# Design: Check arithmetic with Decimal; keep the printed total.
+# Layout-aware extraction retains the whitespace separating table columns. The
+# regular expression captures a row's identifier, description, quantity, unit,
+# price and extended total. Convert numeric strings to Decimal for arithmetic
+# verification while preserving the printed total even when it differs from the
+# calculation. Keep row order so first-item queries refer to the actual first
+# item. This parser is tailored to the commercial fixture's layout.
 def extract_line_items(layout_text: str) -> list[dict]:
     """Preserve row order and printed quantity, unit price and extended total."""
     items = []
@@ -32,11 +33,11 @@ def extract_line_items(layout_text: str) -> list[dict]:
     return items
 
 
-# Purpose: Label financial table columns.
-# Why: Make the meaning of each number clear to the model.
-# Input: layout_text (str)
-# Output: List of evidence lines.
-# Design: Retain other monetary and payment due date lines.
+# Turn recognized table rows into labelled evidence such as unit price and line
+# total, helping the model distinguish two different monetary fields. Preserve
+# other printed monetary and due-date lines. The returned list is used by the
+# tool formatter, which supplies the source filename and physical page
+# separately.
 def structured_money_lines(layout_text: str) -> list[str]:
     """Label table columns while retaining other monetary and date evidence."""
     items = {row["printed_evidence"]: row for row in extract_line_items(layout_text)}

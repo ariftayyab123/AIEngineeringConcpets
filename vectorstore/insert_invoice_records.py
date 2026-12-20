@@ -6,11 +6,11 @@ from .chroma_experiment import open_invoice_collection
 EXPECTED_RECORD_COUNT = 8
 
 
-# Purpose: Insert native invoice records into an empty index.
-# Why: Allow the insert invoice records workflow to run independently.
-# Input: Command-line options or module defaults.
-# Output: Console output.
-# Design: Validation: Pre-insertion validation failed: chunk IDs must be unique.
+# Initial ingestion writes four positionally aligned arrays: IDs, document
+# text, vectors, and metadata. The model has already produced vectors before
+# storage. Validate count, uniqueness and finite 384-dimensional vectors before
+# add, and require an empty baseline collection to prevent accidental
+# reinsertion. Count verifies the resulting record total.
 def main() -> None:
     collection = open_invoice_collection()
     existing_count = collection.count()

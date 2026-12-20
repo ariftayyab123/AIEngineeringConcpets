@@ -15,11 +15,10 @@ from .embed_pdf_chunks import ChunkRecord, embed_page_documents
 from .embedding_experiment import MODEL_NAME
 
 
-# Purpose: Embed OCR-enriched page copies.
-# Why: Prepare image-enriched evidence for a separate index.
-# Input: pdf_path (Path), image_directory (Path)
-# Output: Page count and chunk records.
-# Design: Use the shared page embedding pipeline.
+# Reuse the OCR-enriched page loader and common embedding pipeline. The OCR
+# observation becomes part of the chunk text, and its page-level provenance
+# travels with each chunk. The resulting records use the same vector dimensions
+# as the native pipeline.
 def generate_enriched_invoice_records(
     pdf_path: Path = DEFAULT_PDF,
     image_directory: Path = DEFAULT_IMAGE_DIRECTORY,

@@ -20,11 +20,10 @@ from .retrieval_metrics import precision_at_k, recall_at_k
 QUERY_LIMIT = 3
 
 
-# Purpose: Measure retrieval worker initialization.
-# Why: Report the time until the worker is ready.
-# Input: No explicit arguments.
-# Output: Startup measurement report.
-# Design: Require a fresh process and a successful readiness probe.
+# Measure worker initialization after module imports, from collection opening
+# through loading and validating a model probe. A nonfinite or
+# wrong-dimensional vector prevents readiness. Report startup duration
+# separately from warm query latency.
 def benchmark_startup() -> dict:
     """Measure worker initialization through a successful readiness probe."""
     if _embedding_model.cache_info().currsize:
@@ -41,11 +40,11 @@ def benchmark_startup() -> dict:
             "collection_count": count, "startup_to_ready_ms": elapsed}
 
 
-# Purpose: Measure cold and warm retrieval.
-# Why: Compare first-use latency with cached retrieval.
-# Input: question (str), repetitions (int)
-# Output: Timing and evidence report.
-# Design: Require an empty cache and check evidence consistency across repetitions.
+# Require a fresh in-process embedding cache, open the collection once, then
+# time the cold search and repeated warm searches on the same question. Compare
+# full evidence and ranked IDs. Cache counters verify reuse; median summarizes
+# warm observations, while reviewed labels establish precision and recall when
+# the fixture matches.
 def benchmark_retrieval(question: str, repetitions: int = 5) -> dict:
     """Measure cold and warm retrieval in one process."""
     if not isinstance(question, str) or not question.strip():

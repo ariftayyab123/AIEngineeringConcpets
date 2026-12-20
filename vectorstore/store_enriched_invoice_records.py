@@ -22,11 +22,9 @@ EXPECTED_RECORD_COUNT = 12
 EXPECTED_PAGE_STATUSES = {0: "PAID", 1: "UNPAID", 2: "REFUNDED", 3: "CANCELLED"}
 
 
-# Purpose: Compute a stable content fingerprint.
-# Why: Detect changes to stored evidence.
-# Input: records (list[ChunkRecord])
-# Output: SHA-256 digest.
-# Design: Sort by ID and use float32 vector values.
+# Serialize records in a stable order and hash their content, vector and
+# metadata representation. A digest can detect an unexpected change in a
+# collection without comparing human-readable outputs.
 def records_digest(records: list[ChunkRecord]) -> str:
     """Fingerprint IDs, text, metadata and vectors independent of retrieval order."""
     # Chroma stores vectors as float32; compare the representation that persists.
@@ -38,11 +36,9 @@ def records_digest(records: list[ChunkRecord]) -> str:
     return sha256(encoded.encode("utf-8")).hexdigest()
 
 
-# Purpose: Read complete records from Chroma.
-# Why: Check persisted evidence after indexing.
-# Input: collection (chromadb.Collection)
-# Output: List of ChunkRecords.
-# Design: Require aligned arrays and the expected count.
+# Fetch documents, metadata and embeddings from ChromaDB and reconstruct the
+# aligned record dictionaries. Validate the record set and count before
+# computing a fingerprint from it.
 def read_records(collection: chromadb.Collection) -> list[ChunkRecord]:
     result = collection.get(include=["documents", "metadatas", "embeddings"])
     documents, metadata, vectors = result["documents"], result["metadatas"], result["embeddings"]
@@ -61,11 +57,9 @@ def read_records(collection: chromadb.Collection) -> list[ChunkRecord]:
     return records
 
 
-# Purpose: Fingerprint evidence and collection settings.
-# Why: Detect changes in records or configuration.
-# Input: collection (chromadb.Collection)
-# Output: SHA-256 digest.
-# Design: Use deterministic JSON serialization.
+# Combine the record digest with collection metadata and configuration to
+# fingerprint the whole index. Before-and-after comparisons establish whether
+# diagnostic experiments changed existing records or configuration.
 def collection_fingerprint(collection: chromadb.Collection) -> str:
     payload = {
         "records": records_digest(read_records(collection)),
@@ -75,11 +69,10 @@ def collection_fingerprint(collection: chromadb.Collection) -> str:
     return sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest()
 
 
-# Purpose: Check the reviewed OCR sample records.
-# Why: Protect source and image provenance.
-# Input: records (list[ChunkRecord]), document_sha256 (str)
-# Output: No value; raises if invalid.
-# Design: Require 12 expected IDs, valid vectors, hashes and status metadata.
+# Validate the expected OCR-enriched fixture's chunk IDs and source-document
+# fingerprint, along with its metadata and observations. The checks establish
+# that the new collection contains the intended evidence and that the original
+# page relationships remain traceable.
 def validate_enriched_records(records: list[ChunkRecord], document_sha256: str) -> None:
     """Validate this reviewed four-page fixture before insertion and after reopening."""
     expected_ids = {f"sample-p{page}-c{chunk}" for page in EXPECTED_PAGE_STATUSES for chunk in range(3)}
@@ -136,11 +129,9 @@ def validate_enriched_records(records: list[ChunkRecord], document_sha256: str) 
         page_metadata[page] = inherited
 
 
-# Purpose: Create and verify the enriched index.
-# Why: Preserve the native baseline and store new evidence.
-# Input: No explicit arguments.
-# Output: Verified Chroma Collection.
-# Design: Require the eight baseline records and a new destination.
+# Generate and validate OCR-enriched records and write them into the dedicated
+# versioned index. Read back stored data and compare the intended record
+# identity so the original invoice collection can remain a separate baseline.
 def store_enriched_invoice_records() -> chromadb.Collection:
     if OCR_COLLECTION_NAME == COLLECTION_NAME:
         raise ValueError("The enriched collection must be separate from the baseline.")

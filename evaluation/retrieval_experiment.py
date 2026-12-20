@@ -51,11 +51,10 @@ CASES = [
 ]
 
 
-# Purpose: Evaluate sample invoice retrieval.
-# Why: Allow the retrieval experiment workflow to run independently.
-# Input: Command-line options or module defaults.
-# Output: Console output.
-# Design: Validation: Collection did not return document text for reference validation.
+# Compare answerable and unrelated queries using the same vector retriever.
+# Validate stored chunk fingerprints against reviewed labels before calculating
+# precision or recall. This illustrates the difference between retrieval
+# distance and actual relevance.
 def main() -> None:
     print("T07: Retrieval observation with manual relevance labels")
     print("Page values below are zero-based metadata indexes.")

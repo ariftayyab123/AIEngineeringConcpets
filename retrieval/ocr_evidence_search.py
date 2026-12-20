@@ -26,11 +26,11 @@ class OcrStatusEvidence(TypedDict):
     metadata: ChunkMetadata
 
 
-# Purpose: Retrieve actual stamp evidence by exact status.
-# Why: Provide page-level observations with verified provenance.
-# Input: status (str)
-# Output: List of validated OCR evidence.
-# Design: Reject unsupported statuses and skip invalid candidates; propagate database failures.
+# Use exact metadata equality for a requested status in the controlled
+# vocabulary. Candidate chunks can inherit page-level OCR metadata even when
+# their own text contains no OCR observation. Validate the observation marker,
+# complete status term, source, page and provenance before returning only
+# usable status evidence.
 def search_ocr_status_evidence(status: str) -> list[OcrStatusEvidence]:
     """Return validated OCR evidence for a controlled uppercase status term.
 

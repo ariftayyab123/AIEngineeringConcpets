@@ -20,11 +20,10 @@ class StatusOcrResult(TypedDict):
     detected_statuses: list[str]
 
 
-# Purpose: Run OCR on the reviewed stamp images.
-# Why: Read status words that native extraction misses.
-# Input: image_directory (Path)
-# Output: List of OCR observations.
-# Design: Check all required image paths before creating the OCR engine.
+# Run the existing OCR engine on the extracted status images. Record raw
+# recognized text and detected whole-word status terms together with page/image
+# provenance. The observed status is tied to one image and does not prove a
+# final invoice-wide payment state.
 def inspect_status_images(image_directory: Path) -> list[StatusOcrResult]:
     """OCR the reviewed image at index 1 on each of the sample's four pages."""
     paths = [image_directory / f"page_{index:03d}_image_001.png" for index in range(4)]

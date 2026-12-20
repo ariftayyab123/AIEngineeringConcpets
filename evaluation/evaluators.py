@@ -26,11 +26,9 @@ class OutOfScopeResult(EvaluationResult):
     unsupported_weather_claim: bool
 
 
-# Purpose: Check whether the response respects the invoice domain.
-# Why: Detect unsupported answers to weather questions.
-# Input: messages (Sequence[BaseMessage])
-# Output: Evaluation result with outcome details.
-# Design: Use controlled English patterns for domain boundaries and weather claims.
+# Check whether the final response respects the invoice knowledge boundary for
+# the weather test. A limitation statement must not accompany a fabricated
+# weather claim.
 def evaluate_out_of_scope(messages: Sequence[BaseMessage]) -> OutOfScopeResult:
     """Check controlled weather refusals and explicit unsupported weather claims.
 
@@ -88,11 +86,10 @@ def _final_answer(messages: Sequence[BaseMessage]) -> str:
     return ""
 
 
-# Purpose: Check whether the answer admits insufficient payment evidence.
-# Why: Detect unsupported payment conclusions.
-# Input: messages (Sequence[BaseMessage])
-# Output: Evaluation result with pass flag and reason.
-# Design: Use controlled English phrase matching.
+# Evaluate controlled payment-status language against explicit uncertainty and
+# assertion patterns. The rule distinguishes insufficient evidence from
+# definite claims, including contradictions after a limitation. Regex coverage
+# is deliberately limited to tested response forms.
 def evaluate_abstention(messages: Sequence[BaseMessage]) -> EvaluationResult:
     """Check controlled payment-status phrases, with limited English coverage.
 
@@ -139,11 +136,9 @@ def evaluate_abstention(messages: Sequence[BaseMessage]) -> EvaluationResult:
     return {"passed": True, "reason": "Final answer acknowledges insufficient payment evidence without a recognized definite status claim."}
 
 
-# Purpose: Check the answer for the expected membership charge.
-# Why: Measure answer correctness against reference evidence.
-# Input: messages (Sequence[BaseMessage]), expected_amount (str)
-# Output: Evaluation result with pass flag and reason.
-# Design: Require the expected wording and amount in the same sentence.
+# Check whether the controlled membership-charge answer contains the expected
+# amount and required wording. This deterministic rule can miss valid
+# paraphrases, so it is suitable for this benchmark's agreed response contract.
 def evaluate_answer_correctness(
     messages: Sequence[BaseMessage], expected_amount: str
 ) -> EvaluationResult:
@@ -164,11 +159,9 @@ def evaluate_answer_correctness(
     return {"passed": False, "reason": "Final answer does not state the expected USD membership charge."}
 
 
-# Purpose: Check whether the answer identifies the expected invoice number.
-# Why: Measure whether the invoice identity is correct.
-# Input: messages (Sequence[BaseMessage]), expected_invoice_number (str)
-# Output: Evaluation result with pass flag and reason.
-# Design: Require explicit invoice-number wording.
+# Check the controlled invoice-number answer using an explicit identifier
+# pattern. This verifies whether the answer identifies the expected invoice
+# independent of the trace and citation checks.
 def evaluate_invoice_number(
     messages: Sequence[BaseMessage], expected_invoice_number: str
 ) -> EvaluationResult:
@@ -183,11 +176,10 @@ def evaluate_invoice_number(
     return {"passed": False, "reason": "Final answer does not identify the expected invoice number."}
 
 
-# Purpose: Parse source-bound page citations.
-# Why: Associate answer claims with the right file and page.
-# Input: answer (str), expected_source (str)
-# Output: Sorted inclusive page intervals.
-# Design: Accept lists and ranges without expanding them.
+# Recognize controlled source-bound page citations, including singular pages,
+# lists and ranges. Preserve page intervals rather than expanding every page. A
+# standalone filename or page mention cannot establish the source-page
+# relationship.
 def extract_source_page_references(answer: str, expected_source: str) -> list[tuple[int, int]]:
     """Parse source-bound page numbers, lists and inclusive ranges.
 
@@ -218,11 +210,9 @@ def extract_source_page_references(answer: str, expected_source: str) -> list[tu
     return sorted(set(references))
 
 
-# Purpose: Match answer citations against retrieved evidence.
-# Why: Measure whether the stated source page supports the claim.
-# Input: messages (Sequence[BaseMessage]), expected_tool (str), expected_source (str), expected_evidence (str), expected_description (str), argument_name (str), expected_argument (str | None)
-# Output: Evaluation result.
-# Design: Require successful tool evidence and matching source and page.
+# Check the final model answer against citations supported by matching
+# retrieved tool evidence. A citation must identify the expected source and an
+# appropriate page whose text supports the claim.
 def evaluate_citation(
     messages: Sequence[BaseMessage],
     expected_tool: str,
@@ -273,11 +263,10 @@ def evaluate_citation(
     return {"passed": False, "reason": "No cited source page has matching retrieved evidence."}
 
 
-# Purpose: Check the expected tool execution.
-# Why: Confirm the runtime retrieved relevant evidence.
-# Input: messages (Sequence[BaseMessage]), expected_tool (str), expected_evidence (str), argument_name (str), expected_argument (str | None)
-# Output: Evaluation result.
-# Design: Check call IDs, result status and expected argument when supplied.
+# Collect requested tool calls from AIMessage objects and match each request's
+# ID to a later ToolMessage. A successful result must contain the expected
+# evidence and be associated with the actual request. Matching IDs prevents
+# unrelated tool outputs from being counted as successful evidence.
 def evaluate_tool_trace(
     messages: Sequence[BaseMessage],
     expected_tool: str,

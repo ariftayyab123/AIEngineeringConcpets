@@ -27,32 +27,29 @@ class InvoiceChunk(TypedDict):
     metadata: NotRequired[ChunkMetadata]
 
 
-# Purpose: Create or reuse the CPU embedding model.
-# Why: Keep query and document vectors compatible.
-# Input: No explicit arguments.
-# Output: Embedding model instance.
-# Design: Use the configured model and cache.
+# Model initialization is expensive, so the outer functools.cache stores the
+# loaded HuggingFaceEmbeddings object for subsequent calls in this Python
+# process. A cache hit bypasses the inner traceable initialization wrapper.
+# Each worker has its own cache. Document and query embedding models must agree
+# on vector space, not merely dimension.
 @cache
 @traceable(name="embedding-initialization", run_type="chain", process_outputs=lambda _: {})
 def _embedding_model() -> HuggingFaceEmbeddings:
     return HuggingFaceEmbeddings(model_name=MODEL_NAME, model_kwargs={"device": "cpu"})
 
 
-# Purpose: Convert a question to a vector.
-# Why: Represent the query in the indexed vector space.
-# Input: model (HuggingFaceEmbeddings), question (str)
-# Output: Query vector.
-# Design: Use the supplied embedding model.
+# Convert one question to a vector using the existing embedding model. The
+# traceable wrapper measures actual inference while suppressing raw query
+# inputs and vector outputs in this custom span.
 @traceable(name="query-embedding", run_type="chain", process_inputs=lambda _: {}, process_outputs=lambda _: {})
 def _embed_query(model: HuggingFaceEmbeddings, question: str) -> list[float]:
     return model.embed_query(question)
 
 
-# Purpose: Send a vector query to Chroma.
-# Why: Retrieve relevant evidence and distances.
-# Input: collection (Collection), vector (list[float]), limit (int), where (Where | None)
-# Output: Chroma query response.
-# Design: Pass the optional metadata filter.
+# Pass a precomputed query vector, result limit and optional metadata filter to
+# ChromaDB. Query results are nested because the API accepts a batch of
+# vectors. Distances are determined by the collection's configured metric;
+# lower distances represent nearer results.
 @traceable(name="chromadb-lookup", run_type="chain", process_inputs=lambda _: {}, process_outputs=lambda _: {})
 def _query_collection(collection: Collection, vector: list[float], limit: int, *, where: Where | None = None):
     filters = {"where": where} if where is not None else {}
@@ -64,11 +61,9 @@ def _query_collection(collection: Collection, vector: list[float], limit: int, *
     )
 
 
-# Purpose: Generate and validate a question vector.
-# Why: Prevent invalid input to vector search.
-# Input: question (str)
-# Output: Finite 384-dimensional vector.
-# Design: Check dimensions and finite values.
+# Use the cached model to embed the question and reject vectors with the wrong
+# dimension or nonfinite values before contacting ChromaDB. This protects the
+# database query boundary and ensures consistent input shape.
 def _query_vector(question: str) -> list[float]:
     vector = _embed_query(_embedding_model(), question)
     if len(vector) != VECTOR_DIMENSIONS or not all(map(isfinite, vector)):
@@ -76,11 +71,10 @@ def _query_vector(question: str) -> list[float]:
     return vector
 
 
-# Purpose: Search invoice chunks by vector similarity.
-# Why: Retrieve text evidence for a natural-language question.
-# Input: question (str), limit (int), collection (Collection | None)
-# Output: Ranked invoice chunks.
-# Design: Reject empty questions and invalid limits.
+# Validate the question and result limit, open the original invoice collection
+# when none is supplied, then check for an empty collection. Embed the question
+# and request the nearest chunks. The parser restores each result to a readable
+# evidence record for the agent.
 def search_invoice_chunks(
     question: str,
     limit: int = 3,
@@ -104,11 +98,11 @@ def search_invoice_chunks(
     return _parse_chunks(results)
 
 
-# Purpose: Convert a Chroma response into evidence records.
-# Why: Provide a consistent text and source format.
-# Input: results (QueryResult)
-# Output: List of invoice chunks.
-# Design: Validate text, metadata, and distances.
+# ChromaDB returns parallel arrays for IDs, documents, metadata and distances,
+# nested by input query. Zip the first result batch with strict=True so
+# mismatched array lengths cannot silently truncate results. Validate nonempty
+# text, source, zero-based page and finite distance. Return evidence
+# dictionaries preserving a copy of the metadata.
 def _parse_chunks(results: QueryResult) -> list[InvoiceChunk]:
     ids = results["ids"]
     if not ids or not ids[0]:

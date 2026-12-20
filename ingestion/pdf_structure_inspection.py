@@ -27,11 +27,11 @@ class PageStructure(TypedDict):
     expected_native_text_found: bool
 
 
-# Purpose: Inspect PDF page structures and text.
-# Why: Identify objects that affect text extraction.
-# Input: pdf_path (Path)
-# Output: List of page structure records.
-# Design: Require a PDF with at least one page.
+# Inspect each page's underlying PDF objects using PdfReader. Count exposed
+# images and annotations, resolve indirect annotation references to inspect
+# their subtype, and check for a content stream and native text. A page may
+# contain vector drawings even when the image count is zero. These observations
+# guide the choice of OCR strategy.
 def inspect_pdf_structure(pdf_path: Path) -> list[PageStructure]:
     """Return structural counts and native-text findings for each page."""
     if not pdf_path.is_file():

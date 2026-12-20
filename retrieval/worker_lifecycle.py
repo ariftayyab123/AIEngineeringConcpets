@@ -13,11 +13,11 @@ _ready = Event()
 _initialization_lock = Lock()
 
 
-# Purpose: Initialize and check retrieval dependencies.
-# Why: Mark the worker ready only after a successful probe.
-# Input: No explicit arguments.
-# Output: No value; sets readiness on success.
-# Design: Require a finite vector and nonempty index.
+# A worker should only report ready once its dependencies are usable. Serialize
+# initialization with a lock so repeated calls cannot race, reuse the cached
+# embedding model, validate a 384-value probe, and check the sample collection
+# has documents. Set the readiness event only after success. This measures
+# startup readiness rather than continuous health.
 def initialize_retrieval_worker() -> None:
     """Initialize and validate retrieval dependencies for the benchmark worker."""
     with _initialization_lock:
@@ -35,11 +35,9 @@ def initialize_retrieval_worker() -> None:
         _ready.set()
 
 
-# Purpose: Read the worker readiness state.
-# Why: Check startup without querying dependencies.
-# Input: No explicit arguments.
-# Output: Dictionary with a ready boolean.
-# Design: Read the readiness event.
+# Read the process-local readiness event without running an embedding or
+# database query. Before successful startup the worker can be alive while
+# returning ready=False.
 def get_retrieval_readiness() -> dict[str, bool]:
     """Return startup readiness without querying dependencies."""
     return {"ready": _ready.is_set()}

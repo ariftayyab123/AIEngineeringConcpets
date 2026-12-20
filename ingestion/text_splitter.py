@@ -14,11 +14,14 @@ else:
 CHUNK_SIZE = 500
 
 
-# Purpose: Divide each page into overlapping chunks.
-# Why: Keep retrieval context small and traceable.
-# Input: documents (list[Document])
-# Output: List of chunk Documents.
-# Design: Use 500 characters, 100 characters of overlap, and start offsets.
+# Long PDF pages can exceed the useful context size for semantic retrieval.
+# RecursiveCharacterTextSplitter attempts to split on natural separators before
+# falling back to shorter character boundaries. Here a chunk has a target
+# maximum of 500 characters and a target overlap of 100 characters. Overlap
+# helps retain context across boundaries, and split_documents copies the
+# original page metadata. add_start_index records the offset inside the
+# original page text, which supports evidence verification. Input is page-level
+# Documents; output is smaller Documents.
 def split_pdf_pages(documents: list[Document]) -> list[Document]:
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHUNK_SIZE,
@@ -29,11 +32,11 @@ def split_pdf_pages(documents: list[Document]) -> list[Document]:
     return splitter.split_documents(documents)
 
 
-# Purpose: Split and inspect invoice chunks.
-# Why: Allow the text splitter workflow to run independently.
-# Input: Command-line options or module defaults.
-# Output: Console output and an integer exit code.
-# Design: Use the module workflow and report its result.
+# This command runs the existing loader and splitter, then checks each chunk
+# against the original page. Source and page together identify the parent
+# Document, while start_index and length identify the original substring. A
+# failed check exits with a nonzero status so broken provenance is visible
+# before embedding.
 def main() -> int:
     try:
         documents = load_pdf_pages(DEFAULT_PDF)

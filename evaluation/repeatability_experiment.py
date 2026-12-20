@@ -117,22 +117,18 @@ def _counts(attempts: list[AttemptRecord]) -> Counter:
     return Counter(attempt["outcome"] for attempt in attempts)
 
 
-# Purpose: Calculate the fraction of attempts that completed evaluation.
-# Why: Measure transport reliability independently of answer quality.
-# Input: attempts (list[AttemptRecord])
-# Output: Fraction or None for no attempts.
-# Design: Count passed and evaluation-failed attempts as completed.
+# Count completed attempts, including evaluation failures, relative to all
+# attempts. A transport or execution failure does not complete evaluation.
+# Return an undefined rate when no attempts exist.
 def calculate_transport_reliability(attempts: list[AttemptRecord]) -> float | None:
     """Completed evaluations / all attempts; None when there are no attempts."""
     counts = _counts(attempts)
     return (counts["passed"] + counts["evaluation_failed"]) / len(attempts) if attempts else None
 
 
-# Purpose: Calculate the fraction of completed evaluations that passed.
-# Why: Measure quality when evaluation completes.
-# Input: attempts (list[AttemptRecord])
-# Output: Fraction or None when no evaluation completed.
-# Design: Use completed evaluations as the denominator.
+# Divide successful evaluations by completed evaluations. This measures quality
+# among responses that reached evaluation. If no attempt completed, the rate is
+# undefined.
 def calculate_conditional_success(attempts: list[AttemptRecord]) -> float | None:
     """Passed / completed evaluations; None when no evaluation completed."""
     counts = _counts(attempts)
@@ -140,22 +136,18 @@ def calculate_conditional_success(attempts: list[AttemptRecord]) -> float | None
     return counts["passed"] / completed if completed else None
 
 
-# Purpose: Calculate the fraction of all attempts that passed.
-# Why: Measure success including failed calls.
-# Input: attempts (list[AttemptRecord])
-# Output: Fraction or None for no attempts.
-# Design: Include all attempts in the denominator.
+# Divide successful attempts by all attempts, retaining transport and runtime
+# failures in the denominator. This captures attempt-level success rather than
+# eventual success after retry.
 def calculate_end_to_end_success(attempts: list[AttemptRecord]) -> float | None:
     """Passed / all attempts, including transport errors in the denominator."""
     counts = _counts(attempts)
     return counts["passed"] / len(attempts) if attempts else None
 
 
-# Purpose: Calculate success per logical request.
-# Why: Avoid counting retries as new user requests.
-# Input: attempts (list[AttemptRecord]), first_attempt_only (bool)
-# Output: Fraction or None for no requests.
-# Design: Group by request identity and optionally use only the first attempt.
+# Group attempts by logical request and select the first or final attempt as
+# requested. This distinguishes success on the first try from eventual success
+# after retry.
 def calculate_request_success(attempts: list[AttemptRecord], *, first_attempt_only: bool = False) -> float | None:
     """Success per explicit request ID, falling back to legacy round and test ID."""
     _validate_attempts(attempts)
@@ -167,11 +159,9 @@ def calculate_request_success(attempts: list[AttemptRecord], *, first_attempt_on
     return sum(attempt["outcome"] == "passed" for attempt in requests.values()) / len(requests) if requests else None
 
 
-# Purpose: Summarize attempt and request outcomes.
-# Why: Report reliability and quality with consistent denominators.
-# Input: attempts (list[AttemptRecord])
-# Output: Summary dictionary.
-# Design: Preserve separate request and attempt counts.
+# Validate attempt identities and retry relationships, count outcomes and
+# compute rates with their appropriate denominators. Preserve first-attempt and
+# eventual request success independently.
 def summarize_attempts(attempts: list[AttemptRecord]) -> dict:
     """Use the same attempt and logical-request denominators for saved and live runs."""
     counts = _counts(attempts)

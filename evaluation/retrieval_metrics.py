@@ -12,11 +12,10 @@ def _validate_labels_and_k(relevance_labels: list[int], k: int) -> None:
         raise ValueError("Each relevance label must be an integer equal to 0 or 1.")
 
 
-# Purpose: Calculate the fraction of relevant results in the first k ranks.
-# Why: Measure retrieval relevance.
-# Input: relevance_labels (list[int]), k (int)
-# Output: Precision fraction.
-# Design: Validate binary labels and cutoff.
+# Precision measures how many of the first K ranked results are relevant.
+# Validate binary labels and K before slicing the original order. The sum
+# counts relevant entries and dividing by K yields a fraction between zero and
+# one.
 def precision_at_k(relevance_labels: list[int], k: int) -> float:
     """Return the fraction of relevant results in the first k positions."""
     _validate_labels_and_k(relevance_labels, k)
@@ -25,11 +24,10 @@ def precision_at_k(relevance_labels: list[int], k: int) -> float:
     return relevant_count / k
 
 
-# Purpose: Calculate the fraction of all relevant chunks found in the first k ranks.
-# Why: Measure retrieval coverage.
-# Input: relevance_labels (list[int]), k (int), total_relevant (int)
-# Output: Recall fraction.
-# Design: Require a positive total relevant count and valid labels.
+# Recall measures how much of the complete relevant set was retrieved in the
+# first K results. The denominator comes from reviewed ground truth, not the
+# returned list length. Reject zero total relevant under this contract because
+# the fraction is undefined.
 def recall_at_k(relevance_labels: list[int], k: int, total_relevant: int) -> float:
     """Return the fraction of all relevant chunks found in the first k results."""
     _validate_labels_and_k(relevance_labels, k)

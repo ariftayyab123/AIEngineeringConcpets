@@ -18,11 +18,11 @@ TOPICS = (
 STATUSES = ("PAID", "UNPAID", "REFUNDED", "CANCELLED")
 
 
-# Purpose: Generate reproducible synthetic invoice documents and labelled queries.
-# Why: Create controlled data for retrieval experiments.
-# Input: tenant_count (int), documents_per_tenant (int), seed (int), version (int)
-# Output: Benchmark manifest dictionary.
-# Design: Validate counts, seed and version.
+# A seeded random generator produces reproducible synthetic invoices containing
+# tenant identities, repeated vendors, amounts and payment statuses. Build
+# ground-truth labels from generated facts, validate the resulting manifest and
+# fingerprint its canonical JSON. This supplies an independent oracle for
+# retrieval evaluation.
 def generate_financial_benchmark(tenant_count: int, documents_per_tenant: int, seed: int, *, version: int = 2) -> dict:
     """Generate a reproducible synthetic benchmark manifest."""
     for value in (tenant_count, documents_per_tenant):

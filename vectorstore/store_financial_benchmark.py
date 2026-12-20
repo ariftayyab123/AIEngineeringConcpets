@@ -30,11 +30,10 @@ def is_staging_collection(name: str, target: str) -> bool:
     ) is not None
 
 
-# Purpose: Fingerprint the benchmark manifest.
-# Why: Detect changes to dataset identity.
-# Input: manifest (dict)
-# Output: SHA-256 fingerprint.
-# Design: Serialize the content deterministically.
+# Canonical JSON ordering makes the same manifest produce the same SHA-256
+# fingerprint across runs. Exclude the fingerprint field itself so the stored
+# digest can be recomputed. This ties a collection to a specific dataset and
+# query definition.
 def manifest_fingerprint(manifest: dict) -> str:
     payload = {key: value for key, value in manifest.items() if key != "dataset_fingerprint"}
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -71,11 +70,10 @@ def _expected_records(manifest: dict) -> list[dict]:
     ]
 
 
-# Purpose: Create benchmark records with embeddings.
-# Why: Prepare verified evidence for batch insertion.
-# Input: manifest (dict)
-# Output: Records with vectors.
-# Design: Validate embedding count and dimensions.
+# Join each evidence chunk to its owning document and carry tenant, document,
+# invoice and page identities into metadata. Generate embeddings using the same
+# model used by retrieval. Reject wrong vector count, dimension or nonfinite
+# values before returning records for indexing.
 def prepare_index_records(manifest: dict) -> list[dict]:
     """Prepare validated evidence records for ChromaDB."""
     records = _expected_records(manifest)
@@ -106,11 +104,11 @@ def _check_identity(collection, manifest: dict) -> None:
         raise ValueError("Collection fingerprint or model differs. Use a new staging collection.")
 
 
-# Purpose: Compare persisted records with the manifest.
-# Why: Detect incomplete or changed evidence before publication.
-# Input: collection (chromadb.Collection), manifest (dict)
-# Output: Verification report.
-# Design: Check IDs, text, metadata and vector validity.
+# Read stored IDs, documents, metadata and embeddings back in pages. Compare
+# the complete record set to the expected manifest and reject wrong IDs,
+# duplicate IDs, mismatched text, tenant metadata or invalid vectors. A correct
+# count alone cannot establish completeness. The verification report records
+# data and model identity.
 def verify_index(collection: chromadb.Collection, manifest: dict) -> dict:
     """Compare all stored pages with the manifest without generating embeddings."""
     expected = {row["id"]: row for row in _expected_records(manifest)}
@@ -145,11 +143,11 @@ def verify_index(collection: chromadb.Collection, manifest: dict) -> dict:
             "actual_evidence_count": count, "unique_chunk_ids": len(seen), "verified": True}
 
 
-# Purpose: Build and verify the selected index.
-# Why: Publish a complete benchmark evidence set.
-# Input: manifest_path (str), collection_name (str)
-# Output: Verification report.
-# Design: Insert in batches and mark verified after read-back.
+# A stage begins with verified=False. Validate manifest identity before
+# writing, batch records into a dedicated collection, and read everything back
+# before publishing readiness. Existing verified collections can be reused
+# after validation. An unverified stage from a failed write must be preserved
+# and a fresh stage used.
 def index_financial_benchmark(manifest_path: str, collection_name: str) -> dict:
     """Index and publish evidence only after full read-back succeeds."""
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))

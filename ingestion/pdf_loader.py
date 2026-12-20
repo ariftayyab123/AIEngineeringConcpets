@@ -10,11 +10,11 @@ from pypdf.errors import PdfReadError
 DEFAULT_PDF = Path(__file__).resolve().parents[1] / "data" / "sample.pdf"
 
 
-# Purpose: Load native text in page mode.
-# Why: Preserve the source and page identity for citations.
-# Input: pdf_path (Path)
-# Output: List of page Documents.
-# Design: PyPDFLoader loads all pages into memory.
+# A page-level Document bundles extracted text with metadata such as source and
+# zero-based page. Keeping pages separate allows later evidence citations to
+# reference the original PDF. Validate the file path and extension before
+# invoking PyPDFLoader. The result is a list of Documents; text extraction
+# alone cannot recover every visual label.
 def load_pdf_pages(pdf_path: Path) -> list[Document]:
     loader = PyPDFLoader(file_path=str(pdf_path), mode="page")
     return loader.load()

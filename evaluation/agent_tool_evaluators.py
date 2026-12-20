@@ -54,11 +54,9 @@ def _ocr_checks(messages: Sequence[BaseMessage], status: str, page: int) -> dict
     }
 
 
-# Purpose: Select and run the checks for an agent test case.
-# Why: Apply the relevant quality criteria to each category of question.
-# Input: messages (Sequence[BaseMessage]), case (AgentToolCase)
-# Output: Dictionary of named evaluation results.
-# Design: Use the category and expected evidence to select checks.
+# Apply the checks appropriate to each invoice-agent case: tool trace, expected
+# evidence, answer, citation and abstention as applicable. Keep each check's
+# pass flag and reason so the runner can identify why a case failed.
 def evaluate_agent_tool_case(messages: Sequence[BaseMessage], case: AgentToolCase) -> dict[str, EvaluationResult]:
     errors = [message for message in messages if isinstance(message, ToolMessage) and message.status == "error"]
     checks: dict[str, EvaluationResult] = {

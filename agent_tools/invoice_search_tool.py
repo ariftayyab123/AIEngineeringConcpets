@@ -3,11 +3,11 @@ from langchain.tools import tool
 from retrieval.semantic_search import search_invoice_chunks
 
 
-# Purpose: Retrieve and format native invoice evidence.
-# Why: Give the agent text and source references.
-# Input: query (str)
-# Output: Formatted evidence text.
-# Design: Reject empty queries and display one-based pages.
+# The @tool decorator exposes the query parameter and docstring as a schema the
+# chat model can use when selecting an action. Input is a question string;
+# internally call the existing semantic retriever and render its evidence with
+# chunk identity, distance, source and human-readable one-based page. Return
+# evidence for the model to reason over.
 @tool
 def search_invoices(query: str) -> str:
     """Search indexed invoices and return source evidence for invoice questions."""

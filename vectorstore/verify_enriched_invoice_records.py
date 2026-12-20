@@ -20,11 +20,9 @@ from .store_enriched_invoice_records import (
 )
 
 
-# Purpose: Verify the enriched snapshot and baseline.
-# Why: Detect changes to saved evidence.
-# Input: No explicit arguments.
-# Output: List of verified records.
-# Design: Check configuration, manifest, and record fingerprints.
+# Reopen the OCR-specific index and validate the stored records against the
+# expected enriched fixture. Verify OCR provenance and chunk identity to ensure
+# persistence retained the observations and their associated source references.
 def verify_enriched_invoice_records() -> list[ChunkRecord]:
     client = chromadb.PersistentClient(path=CHROMA_DIRECTORY)
     collection = client.get_collection(name=OCR_COLLECTION_NAME, embedding_function=None)

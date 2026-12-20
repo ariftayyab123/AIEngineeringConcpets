@@ -3,11 +3,10 @@ from langchain_community.document_loaders import PyPDFLoader
 from pdf_loader import DEFAULT_PDF
 
 
-# Purpose: Demonstrate incremental page loading.
-# Why: Allow the lazy loader experiment workflow to run independently.
-# Input: Command-line options or module defaults.
-# Output: Console output.
-# Design: Use the module workflow and report its result.
+# A lazy loader yields one page Document at a time. Iterate through the
+# generator, inspect the page index and character count, and increment a
+# counter without building a list. This reduces peak memory during extraction
+# of large PDFs; the later splitter may still require materialized documents.
 def main() -> None:
     loader = PyPDFLoader(file_path=str(DEFAULT_PDF), mode="page")
     total_pages = 0

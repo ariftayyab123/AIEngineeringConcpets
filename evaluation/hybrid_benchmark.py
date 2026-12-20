@@ -17,11 +17,11 @@ from vectorstore.chroma_experiment import open_collection
 from vectorstore.store_financial_benchmark import verify_index
 
 
-# Purpose: Compare retrieval methods over a benchmark dataset.
-# Why: Measure quality and tenant isolation using the same queries.
-# Input: manifest (dict), collection_name (str), query_set (dict | None)
-# Output: Benchmark report dictionary.
-# Design: Require a verified index and matching query labels.
+# Compare dense and hybrid methods on the same verified corpus and labelled
+# queries. Warm the embedding model before measuring, alternate method order to
+# reduce timing bias, and evaluate each K independently. Scope failures exclude
+# normal relevance scores. Report median and nearest-rank p95 latency,
+# precision, recall, ranking misses and exact isolation probes.
 def benchmark(manifest: dict, collection_name: str, *, query_set: dict | None = None) -> dict:
     collection = open_collection(collection_name)
     if (collection.metadata or {}).get("verified") is not True:

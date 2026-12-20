@@ -30,11 +30,11 @@ class PageOcrObservation(TypedDict):
     raw_text: str
 
 
-# Purpose: Copy pages and append raw OCR observations.
-# Why: Preserve native text and image evidence together.
-# Input: pages (list[Document]), observations (list[PageOcrObservation]), pdf_path (Path), document_sha256 (str)
-# Output: Enriched page Documents.
-# Design: Require an observation for every page and a valid PDF hash.
+# Native PDF text and image OCR represent different evidence sources. Join
+# observations to pages using page identity and keep the original extracted
+# text intact, then append the OCR observation with its provenance. Validation
+# prevents observations from silently being attached to the wrong page. Return
+# new page Documents so the original text remains available for comparison.
 def enrich_page_documents(
     pages: list[Document],
     observations: list[PageOcrObservation],
@@ -109,11 +109,10 @@ def enrich_page_documents(
     return enriched_pages
 
 
-# Purpose: Verify and OCR reviewed sample images.
-# Why: Associate stamps with the correct source page.
-# Input: pdf_path (Path), image_directory (Path)
-# Output: Original and enriched pages.
-# Design: Require four reviewed pages and image index 1.
+# Load the sample PDF and its associated OCR observations, then pass them
+# through the enrichment boundary. Source and image fingerprints identify the
+# evidence used to reproduce the observation. The returned Documents can enter
+# the same splitter and embedding pipeline as native pages.
 def load_enriched_sample_pages(
     pdf_path: Path = DEFAULT_PDF,
     image_directory: Path = DEFAULT_IMAGE_DIRECTORY,

@@ -1,11 +1,9 @@
 from .chroma_experiment import open_invoice_collection
 
 
-# Purpose: Verify the native invoice records.
-# Why: Allow the verify invoice records workflow to run independently.
-# Input: Command-line options or module defaults.
-# Output: Console output.
-# Design: Use the module workflow and report its result.
+# Inspect the stored baseline records using exact IDs and their document,
+# metadata and embedding fields. Verify the count, source identity and vector
+# dimension instead of printing hundreds of numerical values.
 def main() -> None:
     collection = open_invoice_collection()
     count = collection.count()

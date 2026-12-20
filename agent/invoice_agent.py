@@ -51,11 +51,12 @@ source-page citation.
 """
 
 
-# Purpose: Create the invoice agent.
-# Why: Allow the model to retrieve invoice evidence and cite pages.
-# Input: No explicit arguments.
-# Output: LangChain agent.
-# Design: Register both search tools and the system prompt.
+# create_agent connects the configured chat model, tool schemas and system
+# instructions into a LangChain orchestration loop. When the model emits a
+# structured tool request, the runtime executes the corresponding tool and
+# feeds its ToolMessage back to the model. The returned agent can be invoked
+# with a message history. System instructions require evidence, citations, and
+# abstention on unsupported payment conclusions.
 def build_invoice_agent():
     return create_agent(
         model=initialize_model(),

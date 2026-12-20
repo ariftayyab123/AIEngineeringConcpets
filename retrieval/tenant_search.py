@@ -22,11 +22,11 @@ def _require_text(value: str, field: str) -> None:
         raise ValueError(f"{field} must be a nonempty string without surrounding whitespace.")
 
 
-# Purpose: Check tenant metadata on every result.
-# Why: Prevent exposure of another tenant's evidence.
-# Input: ids (list[str]), metadata (list[Metadata | None] | None), tenant (str)
-# Output: No value; raises TenantScopeError on failure.
-# Design: Require metadata for every ID and the authorized tenant.
+# Metadata filtering restricts the backend query to the authorized tenant, but
+# a returned record must still be checked at the application boundary. Missing
+# or mismatched tenant metadata raises TenantScopeError before evidence is
+# exposed. The authorized tenant must originate from verified server-side
+# authorization.
 def _validate_scope(ids: list[str], metadata: list[Metadata | None] | None, tenant: str) -> None:
     if metadata is None or len(metadata) != len(ids):
         raise TenantScopeError("Lookup returned evidence without verifiable tenant metadata.")
@@ -35,11 +35,10 @@ def _validate_scope(ids: list[str], metadata: list[Metadata | None] | None, tena
             raise TenantScopeError("Lookup returned evidence outside the authorized tenant.")
 
 
-# Purpose: Search one authorized tenant by vector similarity.
-# Why: Restrict evidence to the authorized scope.
-# Input: question (str), authorized_tenant_id (str), limit (int), collection (Collection | None)
-# Output: Scoped chunk records.
-# Design: Apply tenant filter and verify returned metadata.
+# Run dense retrieval within a single authorized tenant. The query's text can
+# affect the embedding but cannot change the metadata filter. Validate all
+# returned tenant identities before parsing records and return document IDs
+# alongside chunk IDs. Empty authorized results are valid.
 def search_tenant_documents(
     question: str, *, authorized_tenant_id: str, limit: int = 5, collection: Collection | None = None,
 ) -> list[dict]:
@@ -80,11 +79,10 @@ def search_tenant_documents(
     return evidence
 
 
-# Purpose: Find invoice chunks by exact tenant and invoice number.
-# Why: Prevent wrong-tenant or wrong-invoice matches.
-# Input: collection (Collection), authorized_tenant_id (str), invoice_number (str)
-# Output: Chroma get response.
-# Design: Verify tenant and invoice identity in the results.
+# Invoice identifiers require exact equality rather than nearest-vector
+# matching. Combine the authorized tenant and invoice number with an AND
+# metadata filter, then verify both fields in the result. A foreign invoice
+# number with no authorized match returns an empty result.
 def lookup_tenant_invoice(
     collection: Collection, *, authorized_tenant_id: str, invoice_number: str,
 ) -> GetResult:

@@ -18,11 +18,10 @@ from .repeatability_experiment import AttemptRecord, Outcome
 from .test_cases import AGENT_TOOL_CASES
 
 
-# Purpose: Classify an exception and retry eligibility.
-# Why: Distinguish transport failures from execution failures.
-# Input: error (Exception)
-# Output: Outcome and retry boolean.
-# Design: Use the transient transport retry allowlist.
+# Classify the actual exception and its causal chain. Connection errors and
+# selected timeouts are transient transport failures; other exceptions must
+# remain distinct so implementation or evaluator defects are visible. Preserve
+# the original exception class in the report.
 def classify_runtime_failure(error: Exception) -> tuple[Outcome, bool]:
     """Keep transport classification separate from the narrower retry allowlist."""
     current: BaseException | None = error
@@ -89,11 +88,13 @@ def _model_duration_ms(messages: list[dict]) -> float | None:
     return sum(durations) / 1_000_000
 
 
-# Purpose: Execute and time one agent attempt.
-# Why: Capture outcome and evidence for diagnosis.
-# Input: request_id (str), test_id (str), attempt_number (int), agent (Runnable | None), model (str | None), case (dict | None), round_number (int), profile (bool)
-# Output: Attempt record.
-# Design: Complete setup first; record failures and do not retry here.
+# An attempt corresponds to one agent invocation. Prepare dependencies outside
+# the timed boundary, allocate a unique run identifier, and attach request,
+# attempt and case metadata to RunnableConfig for LangSmith correlation.
+# Measure elapsed wall time using perf_counter and preserve it even if
+# execution or evaluation raises. Evaluate the returned message history with
+# the existing checks; classify transport, execution and quality failures
+# separately.
 def execute_instrumented_attempt(
     request_id: str, test_id: str, attempt_number: int, *,
     agent: Runnable | None = None, model: str | None = None,
@@ -189,11 +190,11 @@ def execute_instrumented_attempt(
     return attempt
 
 
-# Purpose: Coordinate retries for a logical request.
-# Why: Recover from permitted transient errors and retain attempt history.
-# Input: request_id (str), test_id (str), max_attempts (int), agent (Runnable | None), model (str | None), case (dict | None), round_number (int), retry_delay_seconds (float), profile (bool)
-# Output: Logical request result.
-# Design: Limit attempts and retry eligible transport errors only.
+# A logical request may include multiple individual attempts. Reuse the agent
+# and invoke the single-attempt boundary until it succeeds or reaches the
+# configured bound. Retry only recognized transient transport failures.
+# Preserve every failed attempt so eventual success cannot hide first-attempt
+# reliability.
 def execute_request_with_retries(
     request_id: str, test_id: str, max_attempts: int = 2, *,
     agent: Runnable | None = None, model: str | None = None,

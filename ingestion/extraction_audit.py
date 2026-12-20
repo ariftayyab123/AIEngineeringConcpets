@@ -33,21 +33,19 @@ class PageAudit(TypedDict):
     status_evidence_missing: bool
 
 
-# Purpose: Find complete payment status words.
-# Why: Prevent PAID from matching part of UNPAID.
-# Input: text (str)
-# Output: Sorted unique uppercase words.
-# Design: Use the whole-word status pattern.
+# The extracted native text may contain status words, but PAID is also part of
+# UNPAID. Whole-word matching avoids that substring error. The returned list
+# records recognized text observations; even a recognized term does not
+# establish an invoice-wide business status.
 def detect_status_terms(text: str) -> list[str]:
     """Return unique complete payment-status words in uppercase, sorted by name."""
     return sorted({match.upper() for match in STATUS_PATTERN.findall(text)})
 
 
-# Purpose: Inspect extracted fields on each PDF page.
-# Why: Identify missing invoice evidence before indexing.
-# Input: pdf_path (Path)
-# Output: List of page audit records.
-# Design: Require a regular PDF file.
+# Inspect each page independently and record native text length, invoice
+# identity, charge and detected status words. These checks compare against the
+# known sample fixture. Missing OCR words are an extraction-quality signal, and
+# a completely empty extraction is an error.
 def audit_pdf(pdf_path: Path) -> list[PageAudit]:
     """Inspect extracted invoice fields on each PDF page."""
     if not pdf_path.exists():
